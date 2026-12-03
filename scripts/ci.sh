@@ -113,5 +113,7 @@ case $phase in
       python3 tests/pty/a18.py
     "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
       python3 tests/pty/resume.py
+    "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
+      python3 tests/pty/a10.py
     ;;
 esac
