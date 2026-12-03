@@ -1,0 +1,5 @@
+{
+ "ask": "/private/tmp/ask-registry.GRxEpq/node_modules/@jackice/pi-ask/dist/index.js",
+ "ui": "/private/tmp/ask-registry.GRxEpq/node_modules/@jackice/pi-ui/dist/index.js",
+ "gate": "/private/tmp/ask-registry.GRxEpq/node_modules/@jackice/pi-approval-gate/index.ts"
+}

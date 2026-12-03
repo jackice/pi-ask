@@ -1,0 +1,201 @@
+{
+  "_id": "@jackice/pi-ui@0.10.0",
+  "_rev": "26-3e04a50cf3de9c53c8362f722480c543",
+  "name": "@jackice/pi-ui",
+  "dist-tags": {
+    "next": "0.10.0",
+    "latest": "0.10.0"
+  },
+  "versions": [
+    "0.0.0-stage",
+    "0.4.2",
+    "0.5.0",
+    "0.5.1",
+    "0.6.0",
+    "0.6.1",
+    "0.6.2",
+    "0.6.3",
+    "0.6.4",
+    "0.6.5",
+    "0.6.7",
+    "0.6.8",
+    "0.6.9",
+    "0.7.0",
+    "0.7.1",
+    "0.7.2",
+    "0.7.3",
+    "0.8.0",
+    "0.8.1",
+    "0.9.0",
+    "0.9.1",
+    "0.9.2",
+    "0.9.3",
+    "0.10.0"
+  ],
+  "time": {
+    "created": "2026-11-24T12:17:58.084Z",
+    "modified": "2026-12-03T09:40:36.725Z",
+    "0.0.0-stage": "2026-11-24T12:17:58.084Z",
+    "0.4.2": "2026-11-24T12:24:07.162Z",
+    "0.5.0": "2026-11-25T05:23:33.826Z",
+    "0.5.1": "2026-11-25T08:01:10.904Z",
+    "0.6.0": "2026-11-26T04:35:16.667Z",
+    "0.6.1": "2026-11-26T05:40:53.436Z",
+    "0.6.2": "2026-11-26T06:08:44.879Z",
+    "0.6.3": "2026-11-26T06:28:38.512Z",
+    "0.6.4": "2026-11-26T07:02:41.738Z",
+    "0.6.5": "2026-11-26T07:58:37.752Z",
+    "0.6.7": "2026-11-26T11:28:29.004Z",
+    "0.6.8": "2026-11-26T12:45:28.894Z",
+    "0.6.9": "2026-11-26T13:03:36.987Z",
+    "0.7.0": "2026-11-26T13:26:54.215Z",
+    "0.7.1": "2026-11-26T14:14:48.579Z",
+    "0.7.2": "2026-11-27T00:41:59.580Z",
+    "0.7.3": "2026-11-27T02:21:39.532Z",
+    "0.8.0": "2026-11-27T03:36:37.992Z",
+    "0.8.1": "2026-11-27T04:30:57.718Z",
+    "0.9.0": "2026-11-27T09:10:42.961Z",
+    "0.9.1": "2026-11-30T05:39:31.368Z",
+    "0.9.2": "2026-11-30T13:11:51.240Z",
+    "0.9.3": "2026-12-01T09:02:03.913Z",
+    "0.10.0": "2026-12-03T09:38:51.228Z"
+  },
+  "bugs": {
+    "url": "https://github.com/jackice/pi-ui/issues"
+  },
+  "author": "jackice",
+  "license": "MIT",
+  "homepage": "https://github.com/jackice/pi-ui#readme",
+  "repository": {
+    "url": "git+https://github.com/jackice/pi-ui.git",
+    "type": "git"
+  },
+  "description": "Terminal UI components for Pi extensions: theme mapping, ANSI-safe layout, panels, status lines, segment bars, gauges, diff frames, Edit/TODO/Approval views.",
+  "maintainers": [
+    "jackice <275500122@qq.com>"
+  ],
+  "readmeFilename": "README.md",
+  "_contentLength": 76396,
+  "version": "0.10.0",
+  "dist": {
+    "shasum": "b6cff23045fbbc7eddb9f90789594349ec679cf4",
+    "tarball": "https://registry.npmjs.org/@jackice/pi-ui/-/pi-ui-0.10.0.tgz",
+    "fileCount": 137,
+    "integrity": "sha512-PzGjRuHcqbB3X4ANw5DGUyMsQx3yTUYFu2RUey4qa5fvd+eG970Vb9XEquIkcIDXgg8nHzN7iF2LEQ2pLTzZVQ==",
+    "signatures": [
+      {
+        "sig": "MEUCIQC6ZRp4oOHsVHtW5FuVPog9h/jnKqsfofMNhv0EXFIGfAIgXsCW7HDjdXSaGC7/VB0z6tnMEA3iik201PTRMAOPjPA=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIQDNnTI2VAV8dT5f4R+z+hKsWCTiZHhVe+bfV49HIBqCxwIgO+TPySbj30GUcYUaaZbXNw2ieH7V0pkqlqaW8JfgcF0=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 569964
+  },
+  "main": "./dist/index.js",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./diff": {
+      "types": "./dist/diff/index.d.ts",
+      "import": "./dist/diff/index.js",
+      "default": "./dist/diff/index.js"
+    },
+    "./views/ask": {
+      "types": "./dist/views/ask.d.ts",
+      "import": "./dist/views/ask.js",
+      "default": "./dist/views/ask.js"
+    },
+    "./views/lsp": {
+      "types": "./dist/views/lsp.d.ts",
+      "import": "./dist/views/lsp.js",
+      "default": "./dist/views/lsp.js"
+    },
+    "./core/theme": {
+      "types": "./dist/core/theme.d.ts",
+      "import": "./dist/core/theme.js",
+      "default": "./dist/core/theme.js"
+    },
+    "./views/bash": {
+      "types": "./dist/views/bash.d.ts",
+      "import": "./dist/views/bash.js",
+      "default": "./dist/views/bash.js"
+    },
+    "./views/edit": {
+      "types": "./dist/views/edit.d.ts",
+      "import": "./dist/views/edit.js",
+      "default": "./dist/views/edit.js"
+    },
+    "./views/read": {
+      "types": "./dist/views/read.d.ts",
+      "import": "./dist/views/read.js",
+      "default": "./dist/views/read.js"
+    },
+    "./views/todo": {
+      "types": "./dist/views/todo.d.ts",
+      "import": "./dist/views/todo.js",
+      "default": "./dist/views/todo.js"
+    },
+    "./views/debug": {
+      "types": "./dist/views/debug.d.ts",
+      "import": "./dist/views/debug.js",
+      "default": "./dist/views/debug.js"
+    },
+    "./views/write": {
+      "types": "./dist/views/write.d.ts",
+      "import": "./dist/views/write.js",
+      "default": "./dist/views/write.js"
+    },
+    "./views/approval": {
+      "types": "./dist/views/approval.d.ts",
+      "import": "./dist/views/approval.js",
+      "default": "./dist/views/approval.js"
+    },
+    "./views/ask-result": {
+      "types": "./dist/views/ask-result.d.ts",
+      "import": "./dist/views/ask-result.js",
+      "default": "./dist/views/ask-result.js"
+    }
+  },
+  "gitHead": "6debdac8302fc3c4506881554070d321edb9a1aa",
+  "scripts": {
+    "test": "vitest run",
+    "bench": "tsx scripts/bench.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "stress": "tsx scripts/stress.ts",
+    "gallery": "tsx examples/gallery.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bench:heap": "node --expose-gc scripts/heap-bench.mjs",
+    "test:watch": "vitest",
+    "test:compat": "vitest run --config compatibility/vitest.config.ts",
+    "bench:startup": "node compatibility/scripts/startup-bench.mjs",
+    "test:viewport": "vitest run tests/unit/viewport.test.ts tests/unit/limits.test.ts tests/unit/code-block.test.ts tests/unit/write-view.test.ts",
+    "bench:viewport": "tsx scripts/viewport-bench.ts",
+    "bench:coldstart": "node scripts/coldstart-bench.mjs"
+  },
+  "_npmUser": "jackice <275500122@qq.com>",
+  "_npmVersion": "11.15.0",
+  "directories": {},
+  "_nodeVersion": "25.9.0",
+  "dependencies": {
+    "get-east-asian-width": "1.6.0"
+  },
+  "_hasShrinkwrap": false,
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "vitest": "^3.2.0",
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0"
+  },
+  "_npmOperationalInternal": {
+    "tmp": "tmp/pi-ui_0.10.0_1796290731111_0.8000828435572475",
+    "host": "s3://npm-registry-packages-npm-production"
+  }
+}
