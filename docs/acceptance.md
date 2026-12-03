@@ -94,7 +94,7 @@
 | APP-02 | Esc、提前 Enter、明确确认、超时、宿主 Abort、翻页逐条核对授权、执行数及编辑器恢复 | [`approval-review/`](../evidence/p6/0.10.0/approval-review/) 的 `escape` 拒绝、`unarmed` 提前 Enter 保持面板后二次操作拒绝、`allow` 执行恰一次且下一次仍审批、`timeout`/`abort` 未执行、`scroll` PageDown/PageUp 后拒绝；每案有输入、帧、结果及进程/标记证据。早期 `approval/` 不含最终补测；旧依赖未跑同一套面板案例，不声明全面等价。 | PASS（本地六项） / R-app |
 | REV-01 | 独立规格与质量/安全审查，P1 ApprovalView 隔离单审，所有 blocker/high 关闭才签署 | R-spec 指出版本冲突、审批候选和 §11 等缺口；版本已改用 C；R-sec 四项经定向回归处理，R-deps 单审隔离；Linux CI、依赖替换、人工与完整追溯证据不能用审查替代。 | NOT RUN（全量签署） / R-spec、R-deps、R-sec |
 | REV-02 | T16 对相同 SHA 的本地产物、安装与审批做独立终审 | R-art 复核归档、实际解析和本地安装/回滚；R-app 重审 `unarmed` 后关闭提前 Enter 的高风险证据缺口。对应 APP-01/02、DEP-01/02、A22。 | PASS（本地终审） / R-art、R-app |
-| SRC-01 | 固定源码与构建依赖，从空目录重建两份原归档 | [源码追溯与复现](../evidence/p6/0.10.0/source-provenance.md)，[重建输出](../evidence/p6/0.10.0/source-rebuild.txt)：两份 tarball 与原件逐字节相同。原始 Git 提交绑定仍缺失，不将快照伪作历史提交。 | PASS（本地重建） / — |
+| SRC-01 | 固定源码与构建依赖，从空目录重建两份原归档 | [源码追溯与复现](../evidence/p6/0.10.0/source-provenance.md)，[重建输出](../evidence/p6/0.10.0/source-rebuild.txt)：`pi-ui` 提交 `1c5e2414…` 与 `pi-ask` 提交 `60179744…` 经 `git archive` 导出后重建，两份 tarball 均与原件逐字节相同。本地提交未推送。 | PASS（本地提交重建） / — |
 | REV-03 | §11 完整签署：全部门禁通过，双候选有源码追溯，获授权后才可发布 | REV-02 不等于 V1 或发布批准。保留上表所有 `NOT RUN`，没有最终发布签名；源码追溯另记。 | NOT RUN / — |
 | MAN-01 | macOS Ghostty + tmux，真实 IME、缩放、焦点、审批和恢复 | 未运行。装 C 并同时启用 5 个扩展，触发固定 3 问，用 IME 输入「兼容旧数据👨‍👩‍👧‍👦」，改选/备注，缩小扩大 pane 后 Review；Esc 后立即输入、拒绝无害标记命令、`/new` 或 `/reload` 后读历史。须留脱敏 transcript/视频与签名；编辑器恢复、无持续闪动、命令不执行。 | NOT RUN / — |
 | MAN-02 | 实机透明/普通主题和 8 问分片压力帧，卡片与底栏共存 | 未运行。在 MAN-01 同一候选上分别换主题并触发固定 8 问，录制等待到提交、compact/expanded、每题摘要，取消后立即输入；预期无双框、背景强制覆盖、闪动或重复卡片，文档审批不误批准。 | NOT RUN / — |
