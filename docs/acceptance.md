@@ -34,12 +34,12 @@
 
 | ID | 期望 | 实际、证据或待补复跑 | 结论 / 审阅 |
 |---|---|---|---|
-| A01 | 推荐不预选；显式单选 Enter 返回正确 label，一次结果 | C 正式安装帧与 [`session.jsonl`](../evidence/p6/0.10.0/raw/session.jsonl) 记录单选 Blue 后返回一次；S 的 `schema`/`state` A01 明确核对推荐默认不选，但未见同 C 的该项逐例日志。 | NOT RUN / R-core、R-art（各自子范围） |
-| A02 | 多选可切换或取消、Other 独立、按索引排序无重复，空集不提交 | S `state`/`result` A02 断言 Other、备注和索引；M 的 `note` 确认多选带备注结果。无 Other/空集错误的产品 PTY 终态证据。 | NOT RUN / R-core |
-| A03 | 多题切换保留草稿、Review 返回修改、确认后一次完整结果 | S `state` A03、`host` A05/A16 有回访及更改；M 的 `three` 有三题结果，未留产品 PTY Review 返回修改并提交的完整记录。 | NOT RUN / R-core、R-host |
+| A01 | 推荐不预选；显式单选 Enter 返回正确 label，一次结果 | 安装候选的 `acceptance.py single`：初始焦点在推荐项但未选中，Enter 后模型恰好收到一次 `{"q0":{"selected":["Beta"]}}`；[证据](../evidence/p6/0.10.0/acceptance/run.txt)。S 的 `state` A01 同向。 | PASS（Unit + 候选 PTY） / R-core、R-art | C 正式安装帧与 [`session.jsonl`](../evidence/p6/0.10.0/raw/session.jsonl) 记录单选 Blue 后返回一次；S 的 `schema`/`state` A01 明确核对推荐默认不选，但未见同 C 的该项逐例日志。 | NOT RUN / R-core、R-art（各自子范围） |
+| A02 | 多选可切换或取消、Other 独立、按索引排序无重复，空集不提交 | `acceptance.py multi` 键盘选中 A/B 后按索引返回；`other` 独立返回 `other`；空集拒绝由 S `state`/`result` 断言，未见候选 PTY 空集用例。 | PASS（Unit + 候选 PTY，空集见 Unit） / R-core | S `state`/`result` A02 断言 Other、备注和索引；M 的 `note` 确认多选带备注结果。无 Other/空集错误的产品 PTY 终态证据。 | NOT RUN / R-core |
+| A03 | 多题切换保留草稿、Review 返回修改、确认后一次完整结果 | `acceptance.py three` 三题（单选/多选/文本）逐题确认，Review 后提交，模型一次收到完整答案；[证据](../evidence/p6/0.10.0/acceptance/run.txt)。 | PASS（候选 PTY） / R-core、R-host | S `state` A03、`host` A05/A16 有回访及更改；M 的 `three` 有三题结果，未留产品 PTY Review 返回修改并提交的完整记录。 | NOT RUN / R-core、R-host |
 | A04 | 缺答或非法编辑定位错误，UI 留存且无成功结果 | S `result`/`state` A04 校验缺答、未选备注与首个未答；M `perf-pty.json` 记录错误帧；未留非法编辑整条 PTY 判定。 | NOT RUN / R-core |
-| A05 | Unicode/LF 原义、备注绑到选项，取消保留旧值 | S `result`/`state` A05 及 `host` 键盘夹具；M `note` 核对备注结果。缺同一样本在真实 PTY 的 Unicode/LF 和取消编辑证据。 | NOT RUN / R-core、R-host |
-| A06 | 仅显式发送讨论文字，不夹带草稿、不另发消息 | S `state`/`host` A06 覆盖保存/发送分离和取消；M 有 Discuss 帧，没有真实产品 PTY 发出讨论后的模型请求断言。 | NOT RUN / R-core、R-host |
+| A05 | Unicode/LF 原义、备注绑到选项，取消保留旧值 | `acceptance.py text` 在编辑态粘贴 emoji ZWJ、LF 后经 Ctrl+Enter 保存，模型收到原文；`note` 将备注绑定到所选 A；取消编辑保留旧值见 S `state`/`host`。 | PASS（Unit + 候选 PTY） / R-core、R-host | S `result`/`state` A05 及 `host` 键盘夹具；M `note` 核对备注结果。缺同一样本在真实 PTY 的 Unicode/LF 和取消编辑证据。 | NOT RUN / R-core、R-host |
+| A06 | 仅显式发送讨论文字，不夹带草稿、不另发消息 | `acceptance.py discuss` 保存讨论后仅显式 Send Discuss 才返回 `{"status":"discuss","text":"讨论内容"}`，未带任何选项草稿；模型每轮只有一次工具结果。 | PASS（候选 PTY） / R-core、R-host | S `state`/`host` A06 覆盖保存/发送分离和取消；M 有 Discuss 帧，没有真实产品 PTY 发出讨论后的模型请求断言。 | NOT RUN / R-core、R-host |
 | A07 | 0/1/8/9 题、非法/重复 ID/label、无效索引和未知字段；参数及结果 32767/32768/32769 UTF-8 字节（含转义），超限可继续编辑 | `bash scripts/ci.sh coverage` 的核心测试通过，覆盖这组输入/结果边界、嵌套字段错误路径及超限后编辑；见 [Ask 覆盖率原始输出](../evidence/p6/0.10.0/ci-ask-coverage.txt) 与 SRC-01 对应源码。 | PASS（本地单测） / R-core（历史审查范围） |
 | A08 | ESC/OSC52/OSC8/APC/C0/C1/bidi、原型及深对象不注入、不抛出；固定种子 fuzz | T14 静态复核及 S `schema`/`state`/`host`/`history` 的定向断言定位了控制字符、粘贴、原型和坏历史；未见 §9 的 10,000 输入与随机 action 日志。 | NOT RUN / R-sec |
 | A09 | 打开前后、factory、编辑/Review 及提交竞态取消，无残留/默认答案 | C 产品 Esc、G 宿主 Abort/重置已留证；T06 `controller.py` 有 `abort/factory-abort/host-dispose`，S `controller` A09 有编辑、Review、提交竞态断言；缺该矩阵与 C 一起的运行记录。 | NOT RUN / R-core |

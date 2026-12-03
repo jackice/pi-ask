@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from '@earendil-works/pi-ai';
+
+type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
+type Case = {
+  questions: Json[];
+  expected: Json;
+};
+
+const CASES: Record<string, Case> = {
+  single: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_SINGLE', options: [{ label: 'Alpha' }, { label: 'Beta' }], recommended: [1] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['Beta'] } } },
+  },
+  multi: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_MULTI', type: 'multi', options: [{ label: 'A' }, { label: 'B' }, { label: 'C' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A', 'B'] } } },
+  },
+  other: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_OTHER', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'submitted', answers: { q0: { other: '自定义' } } },
+  },
+  note: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_NOTE', type: 'multi', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A'], notes: [{ option: 'A', text: '备注' }] } } },
+  },
+  text: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_TEXT', type: 'text' }],
+    expected: { status: 'submitted', answers: { q0: { text: '兼容旧数据👨‍👩‍👧‍👦\n继续' } } },
+  },
+  discuss: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_DISCUSS', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'discuss', text: '讨论内容' },
+  },
+  three: {
+    questions: [
+      { id: 'q0', question: 'ASK_ACCEPT_THREE_1', options: [{ label: 'A' }, { label: 'B' }] },
+      { id: 'q1', question: 'ASK_ACCEPT_THREE_2', type: 'multi', options: [{ label: 'C' }, { label: 'D' }] },
+      { id: 'q2', question: 'ASK_ACCEPT_THREE_3', type: 'text' },
+    ],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A'] }, q1: { selected: ['C', 'D'] }, q2: { text: '完成' } } },
+  },
+};
+
+export default function fixture(pi: ExtensionAPI): void {
+  const faux = fauxProvider();
+  pi.registerProvider(faux.provider);
+  pi.on('before_agent_start', (event) => {
+    if (event.messageType !== 'user') return;
+    const name = event.prompt;
+    const current = CASES[name];
+    assert.ok(current, name);
+    faux.setResponses([
+      fauxAssistantMessage([fauxToolCall('ask', { questions: current.questions })]),
+      (context) => {
+        const results = context.messages.filter((message) => message.role === 'toolResult')
+          .filter((message) => message.toolName === 'ask');
+        assert.equal(results.length, 1, `${name}: tool result count`);
+        const block = results[0]?.content?.[0];
+        assert.ok(block && block.type === 'text', `${name}: text result`);
+        assert.deepEqual(JSON.parse(block.text), current.expected, name);
+        process.stderr.write(`ASK_ACCEPT_${name}_DONE\n`);
+        return fauxAssistantMessage(`ASK_ACCEPT_${name}_TURN_DONE`);
+      },
+    ]);
+  });
+  pi.on('session_start', (_, ctx) => ctx.ui.notify('ASK_ACCEPT_READY', 'info'));
+}
