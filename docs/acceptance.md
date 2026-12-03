@@ -57,7 +57,7 @@
 | A21 | Ask 回答不授权命令，不触发 spec/plan 批准 | 真实 `@jackice/pi-approval-gate` 与候选 Ask 同进程：先提交 Ask 答案，再强制模型发起危险 `bash`；审批面板仍出现，Esc 拒绝后命令未执行、`bash` 结果标记为错误。源码入口与发布包组合（干净安装 `pi-ask 0.1.0` tarball、`pi-ui 0.10.0` tarball、npm `pi-approval-gate 0.2.0`）均通过，证据 `evidence/p6/0.10.0/a21`、`a21-package`。 | PASS（源码 + 发布包组合） | `pi-ui 0.10.0` 尚未发布，组合使用其候选 tarball；正式发布后按 G0 复验 registry 组合。 |
 | A22 | 两 tarball 走 Pi 正式项目安装、问答、卸载/reload，消费者不受影响并可回滚 | C [`commands.json`](../evidence/p6/0.10.0/raw/commands.json) 退出 0；[`installed-frames.txt`](../evidence/p6/0.10.0/raw/installed-frames.txt) 提交 Blue，卸载/reload 后无 Ask，原生历史可读；Prompt 回旧 UI 0.9.0 后正常。仅回环 registry。 | PASS（本地） / R-art |
 | A23 | 只注册一次；静态同名两序实际归属及诊断；主模型可调用、嵌套拒绝 | 候选扩展与静态同名扩展两序（候选先／既有先）强制模型调用 `ask`，均由既有扩展执行并结果回传，候选不出现问答卡片；`pi-subagents` 前台显式装载候选的工具声明仅 `read`、调用被拒（`tests/pty/duplicate.py`、`child-product.mjs`）。 | PASS（自动化）/ R-host | 未覆盖多候选扩展并存；V1 不要求。 |
-| A24 | B01–B12 全部达标并有原始数据/统计方法 | B04 已补齐；B12 仍只有回环数据，供应商 output/cache 未实测。 | NOT RUN（B12 供应商）/ R-art |
+| A24 | B01–B12 全部达标并有原始数据/统计方法 | B04 已补齐（268 组，最大 1.182 ms）；B12 已用真实供应商复测并保留用量。B01–B12 均有样本或实测。 | PASS（样本）/ R-art |
 
 ## B01–B12 性能与 Token
 
@@ -76,7 +76,7 @@
 | B09 | 同尺寸切题/选项/编辑/Review/Discuss/错误/滚动高度变化 0 | `perf-pty.json` 的 `observed_heights` 和 `stats.height`：40×12、80×24、120×40、240×60 分别 6/18/20/20 行、各自不变。 | PASS（样本） / — |
 | B10 | 额外模型调用及问题文件中转为 0 | `perf-pty.json` 的 `routes`：28 次 Ask、56 次正常回环请求，新增文件 0；配合 B08 的归因采样，未观察到扩展 FS 资源。非任意原生 I/O 系统调用审计。 | PASS（样本） / — |
 | B11 | 固定生产序列化 A/B 的 hello 增量 ≤450 token（含工具 schema/提示） | [`token.json`](../evidence/p6/0.10.0/token.json) `hello`：A 718、B 914、+196；除新增 Ask 声明外请求一致。 | PASS（回环） / R-art |
-| B12 | 单题 3 选项、3 题各 4 选项、多选加备注；不重复题干/选项，无额外工具调用；实际供应商 input/output/cache 用量留证 | 同 `token.json` 的 `single`、`three`、`note` 每组两次正常模型请求、一次工具结果，回环输入对分别 914/1033、914/1177、914/1050，参数/结果为 44/18、140/38、44/32。供应商 output/cache 为 `null`，未实际调用，不能记零。 | NOT RUN（供应商） / R-art（回环范围） |
+| B12 | 单题 3 选项、3 题各 4 选项、多选加备注；不重复题干/选项，无额外工具调用；实际供应商 input/output/cache 用量留证 | 真实 `openai-codex/gpt-6-luna` 经 `b12.py` 三次独立 TUI 会话：single 1×3、three 3×4、note 1×3，均一次 `ask` 调用、状态 `submitted`；用量 input/output：single 1314/51 → 1390/7，three 1340/145 → 1527/7，note 1307/47 → 1394/7，cacheRead/cacheWrite 均为 0（`evidence/p6/0.10.0/b12/*.json`）。 | PASS（真实供应商）/ R-art |
 
 回环复现：`uv run --with tiktoken==0.12.0 python scripts/token-bench.py /path/to/installed/pi-ask/dist/index.js /tmp/pi-ask-token.json`。固定生产 adapter `openai-completions`，GPT-4o `o200k_base` 计完整规范化 JSON，不是供应商账单。实测 B12 需在获准的供应商环境用相同三个 fixture，固定模型、system、工具与缓存状态，保存脱敏请求、结果和返回 usage 的 input/output/cache 字段。
 

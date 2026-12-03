@@ -1,0 +1,43 @@
+{
+ "model": "openai-codex/gpt-6-luna",
+ "arguments": {
+  "questions": [
+   {
+    "id": "tags",
+    "type": "multi",
+    "question": "B12_NOTE",
+    "options": [
+     {
+      "label": "Alpha"
+     },
+     {
+      "label": "Beta"
+     },
+     {
+      "label": "Gamma"
+     }
+    ]
+   }
+  ]
+ },
+ "result": [
+  {
+   "type": "text",
+   "text": "{\"status\":\"submitted\",\"answers\":{\"tags\":{\"selected\":[\"Alpha\",\"Beta\"],\"notes\":[{\"option\":\"Beta\",\"text\":\"note\"}]}}}"
+  }
+ ],
+ "usage": [
+  {
+   "input": 1307,
+   "output": 47,
+   "cacheRead": 0,
+   "cacheWrite": 0
+  },
+  {
+   "input": 1394,
+   "output": 7,
+   "cacheRead": 0,
+   "cacheWrite": 0
+  }
+ ]
+}

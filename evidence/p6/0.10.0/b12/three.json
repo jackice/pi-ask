@@ -1,0 +1,93 @@
+{
+ "model": "openai-codex/gpt-6-luna",
+ "arguments": {
+  "questions": [
+   {
+    "id": "q1",
+    "question": "B12_THREE_1",
+    "type": "single",
+    "options": [
+     {
+      "label": "One"
+     },
+     {
+      "label": "Two"
+     },
+     {
+      "label": "Three"
+     },
+     {
+      "label": "Four"
+     }
+    ],
+    "recommended": [
+     0
+    ]
+   },
+   {
+    "id": "q2",
+    "question": "B12_THREE_2",
+    "type": "single",
+    "options": [
+     {
+      "label": "One"
+     },
+     {
+      "label": "Two"
+     },
+     {
+      "label": "Three"
+     },
+     {
+      "label": "Four"
+     }
+    ],
+    "recommended": [
+     0
+    ]
+   },
+   {
+    "id": "q3",
+    "question": "B12_THREE_3",
+    "type": "single",
+    "options": [
+     {
+      "label": "One"
+     },
+     {
+      "label": "Two"
+     },
+     {
+      "label": "Three"
+     },
+     {
+      "label": "Four"
+     }
+    ],
+    "recommended": [
+     0
+    ]
+   }
+  ]
+ },
+ "result": [
+  {
+   "type": "text",
+   "text": "{\"status\":\"submitted\",\"answers\":{\"q1\":{\"selected\":[\"One\"]},\"q2\":{\"selected\":[\"One\"]},\"q3\":{\"selected\":[\"One\"]}}}"
+  }
+ ],
+ "usage": [
+  {
+   "input": 1340,
+   "output": 145,
+   "cacheRead": 0,
+   "cacheWrite": 0
+  },
+  {
+   "input": 1527,
+   "output": 7,
+   "cacheRead": 0,
+   "cacheWrite": 0
+  }
+ ]
+}
