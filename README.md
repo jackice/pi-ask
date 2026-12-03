@@ -2,7 +2,7 @@
 
 A terminal questionnaire tool for Pi 1.7.0. It is available only in an interactive Pi session and cannot authorize commands. Answers are visible to the model and may be retained in session history.
 
-After release, install with `pi install npm:@jackice/pi-ask`. Remove it with `pi remove npm:@jackice/pi-ask` and reload Pi. When another extension already registers `ask`, pi-ask leaves it untouched; disable the conflicting extension and reload if you want to use pi-ask instead.
+After release, install with `pi install npm:@jackice/pi-ask`. Remove it with `pi uninstall npm:@jackice/pi-ask` (add `-l -a` for a project-local install) and reload Pi. When another extension already registers `ask`, pi-ask leaves it untouched; disable the conflicting extension and reload if you want to use pi-ask instead.
 
 ## Candidate verification
 
