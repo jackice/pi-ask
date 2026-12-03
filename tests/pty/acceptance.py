@@ -20,6 +20,9 @@ def paste(text: str) -> bytes:
 
 DOWN = b'\x1b[B'
 CTRL_ENTER = b'\x1b[13;5u'
+ESC = b'\x1b'
+
+# (op, argument): wait marker, send bytes, assert marker absent after mark, run a shell-free check.
 STEPS = {
     'single': [('ASK_ACCEPT_SINGLE', b'\r')],
     'multi': [('ASK_ACCEPT_MULTI', b' ' + DOWN + b' ' + b'\r')],
@@ -42,8 +45,8 @@ def run(case, entry, evidence):
                              '-e', str(HERE / 'acceptance-provider.ts'), '--model', 'faux'])
         output = bytearray()
 
-        def wait_for(marker, after=0):
-            deadline = time.monotonic() + 8
+        def wait_for(marker, after=0, timeout=8):
+            deadline = time.monotonic() + timeout
             while marker not in output[after:]:
                 remaining = deadline - time.monotonic()
                 assert remaining > 0, (case, marker, bytes(output[-3000:]))
@@ -52,14 +55,36 @@ def run(case, entry, evidence):
                     assert chunk, (case, marker, bytes(output[-3000:]))
                     output.extend(chunk)
 
+        def wait_exit(timeout=8):
+            deadline = time.monotonic() + timeout
+            while time.monotonic() < deadline:
+                if select.select([fd], [], [], 0.05)[0]:
+                    try:
+                        chunk = os.read(fd, 65536)
+                    except OSError:
+                        chunk = b''
+                    if not chunk:
+                        break
+                    output.extend(chunk)
+                else:
+                    done, status = os.waitpid(pid, os.WNOHANG)
+                    if done:
+                        assert os.waitstatus_to_exitcode(status) == 0
+                        return
+
         try:
             fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', 32, 100, 0, 0))
             wait_for(b'ASK_ACCEPT_READY')
             os.write(fd, (case + '\r').encode())
-            for marker, keys in STEPS[case]:
-                wait_for(marker.encode())
-                os.write(fd, keys)
-                time.sleep(0.05)
+            for op, value in STEPS[case]:
+                if op == 'wait':
+                    wait_for(value.encode())
+                elif op == 'send':
+                    mark = len(output)
+                    os.write(fd, value)
+                    time.sleep(0.05)
+                elif op == 'absent':
+                    assert value.encode() not in output[mark:], (case, value, bytes(output[mark:][-2000:]))
             wait_for(f'ASK_ACCEPT_{case}_DONE'.encode())
             wait_for(f'ASK_ACCEPT_{case}_TURN_DONE'.encode())
             if evidence:
@@ -71,7 +96,10 @@ def run(case, entry, evidence):
             except ProcessLookupError:
                 pass
             os.close(fd)
-            os.waitpid(pid, 0)
+            try:
+                os.waitpid(pid, 0)
+            except ChildProcessError:
+                pass
 
 
 if __name__ == '__main__':

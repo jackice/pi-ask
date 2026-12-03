@@ -7,3 +7,11 @@ accept note: PASS
 accept text: PASS
 accept discuss: PASS
 accept three: PASS
+accept unanswered: PASS
+accept blanktext: PASS
+accept badedit: PASS
+accept cancel-edit: PASS
+accept cancel-review: PASS
+accept reload-gate: PASS
+accept new-gate: PASS
+accept quit-gate: PASS
