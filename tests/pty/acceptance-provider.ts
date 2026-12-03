@@ -70,6 +70,26 @@ const CASES: Record<string, Case> = {
     expected: { status: 'submitted', answers: { q0: { selected: ['A'] } } },
   },
 
+
+  keys: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_KEYS', type: 'multi', options: [{ label: 'A' }, { label: 'B' }, { label: 'C' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['B'], notes: [{ option: 'B', text: 'note' }] } } },
+  },
+  paging: {
+    questions: [{ id: 'q0',
+      question: 'ASK_ACCEPT_PAGING\n' + Array.from({ length: 14 }, (_, i) => `DESC_${String(i + 1).padStart(2, '0')}`).join('\n') + '\nDESC_END',
+      options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A'] } } },
+  },
+  resize: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_RESIZE', type: 'text' }],
+    expected: { status: 'submitted', answers: { q0: { text: 'draft' } } },
+  },
+  unicode: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_UNICODE', type: 'text' }],
+    expected: { status: 'submitted', answers: { q0: { text: '中文👨‍👩‍👧‍👦e\u0301✌️' } } },
+  },
+
   three: {
     questions: [
       { id: 'q0', question: 'ASK_ACCEPT_THREE_1', options: [{ label: 'A' }, { label: 'B' }] },

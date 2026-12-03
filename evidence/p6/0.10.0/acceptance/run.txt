@@ -15,3 +15,7 @@ accept cancel-review: PASS
 accept reload-gate: PASS
 accept new-gate: PASS
 accept quit-gate: PASS
+accept keys: PASS
+accept paging: PASS
+accept resize: PASS
+accept unicode: PASS

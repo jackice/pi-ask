@@ -52,6 +52,16 @@ STEPS = {
     'reload-gate': [('wait', 'ASK_ACCEPT_RELOAD'), ('send', b'/reload'), ('send', b'\r')],
     'new-gate': [('wait', 'ASK_ACCEPT_NEW'), ('send', b'/new'), ('send', b'\r')],
     'quit-gate': [('wait', 'ASK_ACCEPT_QUIT'), ('send', b'/quit'), ('send', b'\r')],
+    'keys': [('wait', 'ASK_ACCEPT_KEYS'), ('send', b'1'), ('send', b' '), ('send', b'2'), ('send', b'n'),
+             ('wait', 'Done'), ('send', paste('note') + b'\r'), ('wait', 'Submit'), ('send', b'\r')],
+    'paging': [('wait', 'DESC_01'), ('send', b']'), ('wait', 'DESC_END'), ('send', b'['),
+               ('wait', 'DESC_01'), ('send', b'\r'), ('send', b'\r')],
+    'resize': [('wait', 'ASK_ACCEPT_RESIZE'), ('send', b'\r'), ('wait', 'Done'), ('send', paste('draft')),
+               ('resize', (20, 8)), ('wait', 'Resize'), ('resize', (100, 32)), ('wait', 'draft'),
+               ('send', CTRL_ENTER), ('wait', 'Submit'), ('send', b'\r')],
+    'unicode': [('wait', 'ASK_ACCEPT_UNICODE'), ('send', b'\r'), ('wait', 'Done'),
+                ('send', paste('中文👨‍👩‍👧‍👦éX')), ('send', b'\x7f'),
+                ('send', paste('✌️') + CTRL_ENTER), ('wait', 'Submit'), ('send', b'\r')],
 }
 POST = {'reload-gate': (b'/reload\r', 'Reloaded'), 'new-gate': (b'/new\r', 'New session started'), 'quit-gate': (b'/quit\r', None)}
 
@@ -106,6 +116,10 @@ def run(case, entry, evidence):
                     time.sleep(0.05)
                 elif op == 'absent':
                     assert value.encode() not in output[mark:], (case, value, bytes(output[mark:][-2000:]))
+                elif op == 'resize':
+                    columns, rows = value
+                    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', rows, columns, 0, 0))
+                    time.sleep(0.1)
             wait_for(f'ASK_ACCEPT_{case}_DONE'.encode())
             wait_for(f'ASK_ACCEPT_{case}_TURN_DONE'.encode())
             if case in POST:

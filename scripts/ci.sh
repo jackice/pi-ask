@@ -96,6 +96,8 @@ case $phase in
     "${pi_env[@]}" pi --version
     "${pi_env[@]}" python3 tests/pty/controller.py
     "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
+      uv run tests/pty/headless.py
+    "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
       PI_ASK_EXPORT="$work/ask.html" python3 tests/pty/product.py
     "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
       python3 tests/pty/acceptance.py
