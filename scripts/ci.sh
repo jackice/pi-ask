@@ -26,7 +26,7 @@ cp -R "$root"/{src,tests,package.json,tsconfig.json,README.md,LICENSE} "$work/pr
 ln -s "$work/ci/node_modules" "$work/project/node_modules"
 cd "$work/project"
 
-unit=(tests/unit/{schema,state,controller,result}.test.mjs)
+unit=(tests/unit/{schema,state,controller,result,fuzz}.test.mjs)
 integration=(tests/unit/{registration,host,history}.test.mjs)
 
 coverage() {
