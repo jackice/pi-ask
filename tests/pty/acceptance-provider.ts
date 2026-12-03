@@ -33,6 +33,43 @@ const CASES: Record<string, Case> = {
     questions: [{ id: 'q0', question: 'ASK_ACCEPT_DISCUSS', options: [{ label: 'A' }, { label: 'B' }] }],
     expected: { status: 'discuss', text: '讨论内容' },
   },
+
+  unanswered: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_UNANSWERED', type: 'multi', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'cancelled' },
+  },
+  blanktext: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_BLANKTEXT', type: 'text' }],
+    expected: { status: 'cancelled' },
+  },
+  badedit: {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_BADEDIT', type: 'text' }],
+    expected: { status: 'cancelled' },
+  },
+  'cancel-edit': {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_CANCELEDIT', type: 'text' }],
+    expected: { status: 'cancelled' },
+  },
+  'cancel-review': {
+    questions: [
+      { id: 'q0', question: 'ASK_ACCEPT_REVIEW_1', options: [{ label: 'A' }, { label: 'B' }] },
+      { id: 'q1', question: 'ASK_ACCEPT_REVIEW_2', options: [{ label: 'C' }, { label: 'D' }] },
+    ],
+    expected: { status: 'cancelled' },
+  },
+  'reload-gate': {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_RELOAD', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A'] } } },
+  },
+  'new-gate': {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_NEW', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A'] } } },
+  },
+  'quit-gate': {
+    questions: [{ id: 'q0', question: 'ASK_ACCEPT_QUIT', options: [{ label: 'A' }, { label: 'B' }] }],
+    expected: { status: 'submitted', answers: { q0: { selected: ['A'] } } },
+  },
+
   three: {
     questions: [
       { id: 'q0', question: 'ASK_ACCEPT_THREE_1', options: [{ label: 'A' }, { label: 'B' }] },
