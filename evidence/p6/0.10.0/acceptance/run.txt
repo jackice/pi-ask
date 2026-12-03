@@ -1,0 +1,9 @@
+# archived candidate acceptance PTY
+# pi-ui f42b627c… / pi-ask 44b950f1…; Pi 1.7.0; macOS arm64; 100x32
+accept single: PASS
+accept multi: PASS
+accept other: PASS
+accept note: PASS
+accept text: PASS
+accept discuss: PASS
+accept three: PASS
