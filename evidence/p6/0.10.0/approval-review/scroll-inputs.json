@@ -1,0 +1,32 @@
+[
+  {
+    "label": "scroll",
+    "after_stdout_bytes": 3366,
+    "input_hex": "7363726f6c6c0d"
+  },
+  {
+    "label": "PageDown",
+    "after_stdout_bytes": 8543,
+    "input_hex": "1b5b367e"
+  },
+  {
+    "label": "PageUp",
+    "after_stdout_bytes": 12522,
+    "input_hex": "1b5b357e"
+  },
+  {
+    "label": "escape denies after preview",
+    "after_stdout_bytes": 16468,
+    "input_hex": "1b"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 24621,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 27767,
+    "input_hex": "2f717569740d"
+  }
+]

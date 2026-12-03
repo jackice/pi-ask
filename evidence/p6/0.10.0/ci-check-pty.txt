@@ -1,0 +1,41 @@
+/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 2s
+
+> @jackice/pi-ask@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @jackice/pi-ask@0.1.0 build
+> tsc
+
+Ask source/declaration boundaries and emitted runtime imports: PASS
+
+up to date in 102ms
+
+added 3 packages in 124ms
+Frozen production-only install, Ask entry, and all pi-ui exports: PASS
+/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 1s
+
+> @jackice/pi-ask@0.1.0 build
+> tsc
+
+
+up to date in 118ms
+
+added 3 packages in 115ms
+Frozen production-only install, Ask entry, and all pi-ui exports: PASS
+1.7.0
+submit: PASS
+cancel: PASS
+abort: PASS
+factory-abort: PASS
+host-dispose: PASS
+actual ask submit: PASS
+actual ask history restart: PASS
+actual ask cancel: PASS
+actual ask small: PASS

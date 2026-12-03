@@ -1,0 +1,72 @@
+[
+  {
+    "label": "seed-fixture",
+    "after_stdout_bytes": 4004,
+    "input_hex": "736565642d666978747572650d"
+  },
+  {
+    "label": "/coexist-review",
+    "after_stdout_bytes": 16977,
+    "input_hex": "2f636f65786973742d7265766965770d"
+  },
+  {
+    "label": "gate-only",
+    "after_stdout_bytes": 17006,
+    "input_hex": "676174652d6f6e6c790d"
+  },
+  {
+    "label": "deny bash",
+    "after_stdout_bytes": 22954,
+    "input_hex": "1b"
+  },
+  {
+    "label": "editor-restored-gate-only",
+    "after_stdout_bytes": 32268,
+    "input_hex": "656469746f722d726573746f7265642d676174652d6f6e6c790d"
+  },
+  {
+    "label": "ask-first",
+    "after_stdout_bytes": 36962,
+    "input_hex": "61736b2d66697273740d"
+  },
+  {
+    "label": "cancel ask",
+    "after_stdout_bytes": 42945,
+    "input_hex": "1b"
+  },
+  {
+    "label": "deny bash",
+    "after_stdout_bytes": 55499,
+    "input_hex": "1b"
+  },
+  {
+    "label": "editor-restored-ask-first",
+    "after_stdout_bytes": 64900,
+    "input_hex": "656469746f722d726573746f7265642d61736b2d66697273740d"
+  },
+  {
+    "label": "gate-first",
+    "after_stdout_bytes": 69588,
+    "input_hex": "676174652d66697273740d"
+  },
+  {
+    "label": "deny bash",
+    "after_stdout_bytes": 76093,
+    "input_hex": "1b"
+  },
+  {
+    "label": "cancel ask",
+    "after_stdout_bytes": 87314,
+    "input_hex": "1b"
+  },
+  {
+    "label": "editor-restored-gate-first",
+    "after_stdout_bytes": 99866,
+    "input_hex": "656469746f722d726573746f7265642d676174652d66697273740d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 104554,
+    "input_hex": "2f717569740d"
+  }
+]

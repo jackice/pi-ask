@@ -1,0 +1,17 @@
+T12 / A18 — automated 100×32 PTY, Pi 1.7.0, Node 25.9.0
+
+From pi-ask, exact command used (choose a new empty output directory to rerun):
+  PATH=/tmp/pi-ask-host.MF2JzY/node_modules/.bin:$PATH bash evidence/p5/coexist/reproduce.sh /var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/tmp.jJWzGLfj6M/jackice-pi-ui-0.9.3.tgz evidence/p5/coexist/raw
+
+Exit 0: A18 PTY: both tool orders cancelled/denied; no Bash execution; original editor restored; annotation exited.
+
+- Native approval baseline (no ask): Escape produced the explicit deny result.
+- One faux response with ask then Bash: Escape cancelled ask before the approval appeared; Escape also denied Bash.
+- One faux response with Bash then ask: Escape denied Bash before ask appeared; Escape also cancelled ask.
+- Every deny matched the baseline result, and the harmless marker file was absent. No Bash request was accepted.
+- Read/Write and denied Bash cards rendered; TODO was visible with ask and returned to the original row. The same pi-prompt editor received and submitted each fixed follow-up.
+- Real pi-annotate served the fixed review document over loopback while the three cases ran, then acknowledged exit without approval. Only the OS browser launcher was replaced with a loopback URL recorder; the harness did not open a browser or Glimpse window.
+
+raw/terminal.ansi is the unchanged PTY output, including control sequences. raw/frames.txt is decoded from synchronized render boundaries. raw/inputs.json records the exact input bytes. raw/events.jsonl is the host/extension event stream. raw/install.json and raw/sha256.txt identify the installed versions, entries, runtime settings and tarballs. raw/review-*.json are the actual loopback API bodies.
+
+This is automated PTY evidence only. Ghostty/tmux manual layout and visual sign-off were not run.

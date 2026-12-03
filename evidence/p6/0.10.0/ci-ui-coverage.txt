@@ -1,0 +1,35 @@
+Already up to date
+Done in 165ms using pnpm v11.17.0
+
+ RUN  v3.2.7 /Users/jackice/dev/src/github.com/jackice/pi-ui
+      Coverage enabled with v8
+
+1:08:08 PM [vite] (ssr) Failed to load source map for /Users/jackice/dev/src/github.com/jackice/pi-ui/src/core/pi-tui-compat.ts.
+Error: An error occurred while trying to read the map file at utils.js.map
+Error: ENOENT: no such file or directory, open '/Users/jackice/dev/src/github.com/jackice/pi-ui/src/core/utils.js.map'
+    at async open (node:internal/fs/promises:1281:25)
+    at async Object.readFile (node:internal/fs/promises:1929:14)
+    at async extractSourcemapFromFile (file:///Users/jackice/dev/src/github.com/jackice/pi-ui/scripts/coverage-fixture/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:8066:65)
+    at async loadAndTransform (file:///Users/jackice/dev/src/github.com/jackice/pi-ui/scripts/coverage-fixture/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22885:22)
+ ✓ tests/unit/ask-text.test.ts (6 tests) 2ms
+ ✓ tests/unit/ask-result.test.ts (13 tests) 24ms
+ ✓ tests/unit/ask-view.test.ts (22 tests) 31ms
+ ✓ tests/unit/viewport.test.ts (9 tests) 255ms
+
+ Test Files  4 passed (4)
+      Tests  50 passed (50)
+   Start at  13:08:08
+   Duration  556ms (transform 131ms, setup 0ms, collect 276ms, tests 312ms, environment 0ms, prepare 272ms)
+
+ % Coverage report from v8
+----------------|---------|----------|---------|---------|----------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+----------------|---------|----------|---------|---------|----------------------
+All files       |   98.42 |    92.41 |     100 |   98.42 |                      
+ core           |     100 |     87.5 |     100 |     100 |                      
+  ask-text.ts   |     100 |      100 |     100 |     100 |                      
+  viewport.ts   |     100 |    86.66 |     100 |     100 | 40,52                
+ views          |   98.33 |    92.64 |     100 |   98.33 |                      
+  ask-result.ts |   99.51 |    88.52 |     100 |   99.51 | 146                  
+  ask.ts        |    97.6 |    94.95 |     100 |    97.6 | ...9,236-238,408-409 
+----------------|---------|----------|---------|---------|----------------------

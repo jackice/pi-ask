@@ -1,0 +1,27 @@
+[
+  {
+    "label": "submit",
+    "after_stdout_bytes": 5136,
+    "input_hex": "7375626d69740d"
+  },
+  {
+    "label": "select Blue and submit",
+    "after_stdout_bytes": 9631,
+    "input_hex": "1b5b420d"
+  },
+  {
+    "label": "/reload",
+    "after_stdout_bytes": 16912,
+    "input_hex": "2f72656c6f61640d"
+  },
+  {
+    "label": "removed",
+    "after_stdout_bytes": 26265,
+    "input_hex": "72656d6f7665640d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 29277,
+    "input_hex": "2f717569740d"
+  }
+]

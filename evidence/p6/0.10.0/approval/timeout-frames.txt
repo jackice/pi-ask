@@ -1,0 +1,132 @@
+== timeout: ready @ stdout byte 3366 ==
+01 
+02  ▀▀█  v1.7.0
+03  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+04  Press ctrl+o to show full startup help and loaded resources.
+05 
+06  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+07 
+08 [Extensions]
+09   approval-provider.ts, dist, package
+10 
+11 
+12  APPROVAL_READY
+13 
+14 
+15 
+16 
+17 
+18 
+19 
+20 
+21 
+22 
+23 
+24 
+25 
+26 
+27 
+28 ────────────────────────────────────────────────────────────────────────────────────────────────────
+29 
+30 ────────────────────────────────────────────────────────────────────────────────────────────────────
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-3gp3d91y/project
+32 0.0%/128k (auto)                                                                              faux-1
+== candidate panel is active @ stdout byte 7931 ==
+01  ▀▀█  v1.7.0
+02  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+03  Press ctrl+o to show full startup help and loaded resources.
+04 
+05  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+06 
+07 [Extensions]
+08   approval-provider.ts, dist, package
+09 
+10 
+11  APPROVAL_READY
+12 
+13 
+14  timeout
+15 
+16 
+17 
+18  $ printf ok >> approval-marker
+19 
+20 
+21 ╭─ Approval · bash ────────────────────────────────────────────────────────────────────────── high ╮
+22 │ cwd  /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-3gp3d91y/project      │
+23 │ always-ask mode                                                                                  │
+24 │                                                                                                  │
+25 │ printf ok >> approval-marker                                                                     │
+26 │                                                                                                  │
+27 │ > Allow once                                                                                     │
+28 │   Deny                                                                                           │
+29 │ ↑/↓ 选择 · Enter 确认 · Esc 拒绝 · PgUp/PgDn 滚动                                                │
+30 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-3gp3d91y/project
+32 ↓12 W1.5k CH0.0% 1.2%/128k (auto)                                                             faux-1
+== turn finished @ stdout byte 12583 ==
+01 
+02  ▀▀█  v1.7.0
+03  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+04  Press ctrl+o to show full startup help and loaded resources.
+05 
+06  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+07 
+08 [Extensions]
+09   approval-provider.ts, dist, package
+10  APPROVAL_READY
+11 
+12  APPROVAL_READY
+13 
+14 
+15  timeout
+16 
+17 
+18 
+19  $ printf ok >> approval-marker
+20 
+21  Blocked by approval gate (timeout); command was not executed.
+22 
+23  Took 1.8s
+24 
+25 
+26  APPROVAL_TURN_FINISHED
+27 
+28 ────────────────────────────────────────────────────────────────────────────────────────────────────
+29 
+30 ────────────────────────────────────────────────────────────────────────────────────────────────────
+31 ↓12 W1.5k CH0.0% 1.2%/128k (auto)                                                             faux-}
+32 ↓18 R1.5k W1.6k CH97.8% 1.2%/128k (auto)                                                      faux-1
+== editor accepts commands again @ stdout byte 14915 ==
+01  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+02  Press ctrl+o to show full startup help and loaded resources.
+03 
+04  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+05 
+06 [Extensions]
+07   approval-provider.ts, dist, package
+08 
+09 
+10  APPROVAL_READY
+11 
+12 
+13  timeout
+14 
+15 
+16 
+17  $ printf ok >> approval-marker
+18 
+19  Blocked by approval gate (timeout); command was not executed.
+20 
+21  Took 1.8s
+22 
+23 
+24  APPROVAL_TURN_FINISHED
+25 
+26  APPROVAL_EDITOR_OK
+27 
+28 ────────────────────────────────────────────────────────────────────────────────────────────────────
+29 
+30 ────────────────────────────────────────────────────────────────────────────────────────────────────
+31 ↓12 W1.5k CH0.0% 1.2%/128k (auto)                                                             faux-}
+32 ↓18 R1.5k W1.6k CH97.8% 1.2%/128k (auto)                                                      faux-1

@@ -1,0 +1,52 @@
+[
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-prompt",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-ui",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/get-east-asian-width",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/get-east-asian-width/-/1.6.0.tgz",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-ui/-/0.9.0.tgz",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-prompt/-/0.3.0.tgz",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-ask",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-ui",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-ask/-/0.1.0.tgz",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/@jackice/pi-ui/-/0.9.3.tgz",
+    "status": 200
+  }
+]

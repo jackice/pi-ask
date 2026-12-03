@@ -1,0 +1,22 @@
+[
+  {
+    "label": "escape",
+    "after_stdout_bytes": 3366,
+    "input_hex": "6573636170650d"
+  },
+  {
+    "label": "escape denies",
+    "after_stdout_bytes": 7931,
+    "input_hex": "1b"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 12599,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 14931,
+    "input_hex": "2f717569740d"
+  }
+]

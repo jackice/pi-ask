@@ -1,0 +1,20 @@
+{
+  "cwd": "/private/tmp/pi-ask-t15-ps2ems4z/project",
+  "argv": [
+    "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+    "--offline",
+    "-a",
+    "--no-mcp",
+    "--no-builtin-tools",
+    "--no-skills",
+    "--no-context-files",
+    "--no-prompt-templates",
+    "--model",
+    "faux",
+    "-e",
+    "/Users/jackice/dev/src/github.com/jackice/pi-ask/scripts/install-provider.ts"
+  ],
+  "exit": 0,
+  "cols": 100,
+  "rows": 32
+}

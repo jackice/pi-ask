@@ -1,0 +1,20 @@
+Candidate package (SHA-256):
+ab1136e544c7d79575ef028858504df9a5e8ed58057867774ef70b80573a0ef1  ../../../jackice-pi-ask-0.1.0.tgz
+
+Runtime imports (candidate dist/*.js):
+dist/controller.js:1:import { createAskState, reduceAsk } from "./state.js";
+dist/editor.js:1:import { normalizeAnswerText } from "./schema.js";
+dist/history.js:1:import { AskResultView, fromPiTheme, normalizeWidth, truncate } from '@jackice/pi-ui';
+dist/history.js:2:import { askLimits, isAskId, normalizeAnswerText, validateAskParams } from "./schema.js";
+dist/host.js:1:import { AskView, fromPiTheme } from '@jackice/pi-ui';
+dist/index.js:1:import { recoverAskSurface, runAsk, shutdownAskSurface } from "./controller.js";
+dist/index.js:2:import { encodeAskOutcome, renderAskCall, renderAskResult } from "./history.js";
+dist/index.js:3:import { createAskHost } from "./host.js";
+dist/index.js:4:import { askParameters, validateAskParams } from "./schema.js";
+dist/result.js:1:import { askLimits, normalizeAnswerText } from "./schema.js";
+dist/state.js:1:import { createBuffer, deleteText, insertText, moveCursor } from "./editor.js";
+dist/state.js:2:import { encodeSubmitted, fitsAnswerBudget } from "./result.js";
+dist/state.js:3:import { askLimits } from "./schema.js";
+
+Question-file/network/timer/child-process API scan (candidate dist/*.js):
+rg_exit=1 (1 = no matches)

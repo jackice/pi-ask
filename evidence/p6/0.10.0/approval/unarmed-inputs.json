@@ -1,0 +1,22 @@
+[
+  {
+    "label": "unarmed",
+    "after_stdout_bytes": 3366,
+    "input_hex": "756e61726d65640d"
+  },
+  {
+    "label": "premature confirmation, then select Deny",
+    "after_stdout_bytes": 7931,
+    "input_hex": "0d1b5b420d"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 12599,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 14931,
+    "input_hex": "2f717569740d"
+  }
+]

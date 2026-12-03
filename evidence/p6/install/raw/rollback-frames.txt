@@ -1,0 +1,66 @@
+== rollback: ready @ stdout byte 6881 ==
+01  {
+02    "questions": [
+03      {
+04        "id": "color",
+05        "question": "T15_CHOOSE_COLOR",
+06        "options": [
+07          {
+08            "label": "Red"
+09          },
+10          {
+11            "label": "Blue"
+12          }
+13        ]
+14      }
+15    ]
+16  }
+17  {"status":"submitted","answers":{"color":{"selected":["Blue"]}}}
+18 
+19 
+20  T15_SUBMIT_OK
+21 
+22 
+23  removed
+24 
+25 
+26  T15_REMOVED_OK
+27 
+28                                                                                               submit
+29 φ > Faux Model 1% ───────────────────────────────────────────────────────────────────────────── 128K
+30 ╰─
+31 /private/tmp/pi-ask-t15-gggi76ld/project • submit
+32 ↓36 R612 W1.3k CH0.0% 0.5%/128k (auto)                                                        faux-1
+== older UI works; ask remains absent @ stdout byte 9467 ==
+01          {
+02            "label": "Red"
+03          },
+04          {
+05            "label": "Blue"
+06          }
+07        ]
+08      }
+09    ]
+10  }
+11  {"status":"submitted","answers":{"color":{"selected":["Blue"]}}}
+12 
+13 
+14  T15_SUBMIT_OK
+15 
+16 
+17  removed
+18 
+19 
+20  T15_REMOVED_OK
+21 
+22 
+23  rollback
+24 
+25 
+26  T15_ROLLBACK_OK
+27 
+28                                                                                               submit
+29 φ > Faux Model 1% ───────────────────────────────────────────────────────────────────────────── 128K
+30 ╰─
+31 /private/tmp/pi-ask-t15-gggi76ld/project • submit
+32 ↓40 R612 W2.0k CH0.0% 0.5%/128k (auto)                                                        faux-1

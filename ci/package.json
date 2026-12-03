@@ -1,0 +1,14 @@
+{
+  "name": "pi-ask-ci",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@jackice/pi-ui": "file:candidate.tgz"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "undici-types": "7.24.6"
+  }
+}

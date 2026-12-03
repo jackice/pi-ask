@@ -1,0 +1,1024 @@
+{
+  "marker_rows": [
+    "────────────────────────────────────────────────────────────────────────────────",
+    "────────────────────────────────────────────────────────────────────────────────",
+    "/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/pi-ask-perf-jip1rjl7..."
+  ],
+  "samples": [
+    {
+      "pair": 0,
+      "group": "Pi",
+      "start_ns": 691044097886916,
+      "ready_ns": 691044234224291,
+      "ready_ms": 136.337375,
+      "rss_kib": 133616,
+      "rss_observed_ms_after_ready": 2015.725292
+    },
+    {
+      "pair": 0,
+      "group": "A",
+      "start_ns": 691046270604250,
+      "ready_ns": 691046442301041,
+      "ready_ms": 171.696791,
+      "rss_kib": 141328,
+      "rss_observed_ms_after_ready": 2013.172875
+    },
+    {
+      "pair": 0,
+      "group": "B",
+      "start_ns": 691048492829208,
+      "ready_ns": 691048669660750,
+      "ready_ms": 176.831542,
+      "rss_kib": 139616,
+      "rss_observed_ms_after_ready": 2008.187291
+    },
+    {
+      "pair": 1,
+      "group": "B",
+      "start_ns": 691050687850833,
+      "ready_ns": 691050834920250,
+      "ready_ms": 147.069417,
+      "rss_kib": 143600,
+      "rss_observed_ms_after_ready": 2006.857416
+    },
+    {
+      "pair": 1,
+      "group": "Pi",
+      "start_ns": 691052860861458,
+      "ready_ns": 691053002875416,
+      "ready_ms": 142.013958,
+      "rss_kib": 133840,
+      "rss_observed_ms_after_ready": 2014.654875
+    },
+    {
+      "pair": 1,
+      "group": "A",
+      "start_ns": 691055038262125,
+      "ready_ns": 691055208722083,
+      "ready_ms": 170.459958,
+      "rss_kib": 135968,
+      "rss_observed_ms_after_ready": 2013.853708
+    },
+    {
+      "pair": 2,
+      "group": "A",
+      "start_ns": 691057243645500,
+      "ready_ns": 691057422141041,
+      "ready_ms": 178.495541,
+      "rss_kib": 140864,
+      "rss_observed_ms_after_ready": 2004.720959
+    },
+    {
+      "pair": 2,
+      "group": "B",
+      "start_ns": 691059436887291,
+      "ready_ns": 691059583605916,
+      "ready_ms": 146.718625,
+      "rss_kib": 143184,
+      "rss_observed_ms_after_ready": 2009.498042
+    },
+    {
+      "pair": 2,
+      "group": "Pi",
+      "start_ns": 691061605411541,
+      "ready_ns": 691061748935583,
+      "ready_ms": 143.524042,
+      "rss_kib": 134064,
+      "rss_observed_ms_after_ready": 2007.768208
+    },
+    {
+      "pair": 3,
+      "group": "Pi",
+      "start_ns": 691063776459750,
+      "ready_ns": 691063935549125,
+      "ready_ms": 159.089375,
+      "rss_kib": 129696,
+      "rss_observed_ms_after_ready": 2013.293958
+    },
+    {
+      "pair": 3,
+      "group": "B",
+      "start_ns": 691065986400958,
+      "ready_ns": 691066156277500,
+      "ready_ms": 169.876542,
+      "rss_kib": 138704,
+      "rss_observed_ms_after_ready": 2013.106666
+    },
+    {
+      "pair": 3,
+      "group": "A",
+      "start_ns": 691068189498791,
+      "ready_ns": 691068350744875,
+      "ready_ms": 161.246084,
+      "rss_kib": 136640,
+      "rss_observed_ms_after_ready": 2006.487666
+    },
+    {
+      "pair": 4,
+      "group": "A",
+      "start_ns": 691070367503291,
+      "ready_ns": 691070519683083,
+      "ready_ms": 152.179792,
+      "rss_kib": 140880,
+      "rss_observed_ms_after_ready": 2007.407625
+    },
+    {
+      "pair": 4,
+      "group": "Pi",
+      "start_ns": 691072537034875,
+      "ready_ns": 691072672391416,
+      "ready_ms": 135.356541,
+      "rss_kib": 129440,
+      "rss_observed_ms_after_ready": 2009.299667
+    },
+    {
+      "pair": 4,
+      "group": "B",
+      "start_ns": 691074699859041,
+      "ready_ns": 691074854774250,
+      "ready_ms": 154.915209,
+      "rss_kib": 142672,
+      "rss_observed_ms_after_ready": 2017.673333
+    },
+    {
+      "pair": 5,
+      "group": "B",
+      "start_ns": 691076908993708,
+      "ready_ns": 691077081084750,
+      "ready_ms": 172.091042,
+      "rss_kib": 142960,
+      "rss_observed_ms_after_ready": 2012.145791
+    },
+    {
+      "pair": 5,
+      "group": "A",
+      "start_ns": 691079114213875,
+      "ready_ns": 691079274084750,
+      "ready_ms": 159.870875,
+      "rss_kib": 135744,
+      "rss_observed_ms_after_ready": 2005.002875
+    },
+    {
+      "pair": 5,
+      "group": "Pi",
+      "start_ns": 691081289387833,
+      "ready_ns": 691081435622291,
+      "ready_ms": 146.234458,
+      "rss_kib": 133984,
+      "rss_observed_ms_after_ready": 2006.198334
+    },
+    {
+      "pair": 6,
+      "group": "Pi",
+      "start_ns": 691083451755666,
+      "ready_ns": 691083591106125,
+      "ready_ms": 139.350459,
+      "rss_kib": 133792,
+      "rss_observed_ms_after_ready": 2007.558541
+    },
+    {
+      "pair": 6,
+      "group": "A",
+      "start_ns": 691085610567250,
+      "ready_ns": 691085769587000,
+      "ready_ms": 159.01975,
+      "rss_kib": 140880,
+      "rss_observed_ms_after_ready": 2011.76125
+    },
+    {
+      "pair": 6,
+      "group": "B",
+      "start_ns": 691087800933541,
+      "ready_ns": 691087962332500,
+      "ready_ms": 161.398959,
+      "rss_kib": 143344,
+      "rss_observed_ms_after_ready": 2015.024708
+    },
+    {
+      "pair": 7,
+      "group": "B",
+      "start_ns": 691089999487291,
+      "ready_ns": 691090167956625,
+      "ready_ms": 168.469334,
+      "rss_kib": 143424,
+      "rss_observed_ms_after_ready": 2008.782291
+    },
+    {
+      "pair": 7,
+      "group": "Pi",
+      "start_ns": 691092186869916,
+      "ready_ns": 691092332761541,
+      "ready_ms": 145.891625,
+      "rss_kib": 134080,
+      "rss_observed_ms_after_ready": 2007.204542
+    },
+    {
+      "pair": 7,
+      "group": "A",
+      "start_ns": 691094350038208,
+      "ready_ns": 691094513359666,
+      "ready_ms": 163.321458,
+      "rss_kib": 141648,
+      "rss_observed_ms_after_ready": 2003.503292
+    },
+    {
+      "pair": 8,
+      "group": "A",
+      "start_ns": 691096526991333,
+      "ready_ns": 691096683024666,
+      "ready_ms": 156.033333,
+      "rss_kib": 141152,
+      "rss_observed_ms_after_ready": 2009.483084
+    },
+    {
+      "pair": 8,
+      "group": "B",
+      "start_ns": 691098702705625,
+      "ready_ns": 691098854921458,
+      "ready_ms": 152.215833,
+      "rss_kib": 142736,
+      "rss_observed_ms_after_ready": 2013.082833
+    },
+    {
+      "pair": 8,
+      "group": "Pi",
+      "start_ns": 691100889918625,
+      "ready_ns": 691101036190291,
+      "ready_ms": 146.271666,
+      "rss_kib": 134208,
+      "rss_observed_ms_after_ready": 2017.31975
+    },
+    {
+      "pair": 9,
+      "group": "Pi",
+      "start_ns": 691103094414000,
+      "ready_ns": 691103255026125,
+      "ready_ms": 160.612125,
+      "rss_kib": 133200,
+      "rss_observed_ms_after_ready": 2015.387916
+    },
+    {
+      "pair": 9,
+      "group": "B",
+      "start_ns": 691105306695916,
+      "ready_ns": 691105488728166,
+      "ready_ms": 182.03225,
+      "rss_kib": 143472,
+      "rss_observed_ms_after_ready": 2012.512292
+    },
+    {
+      "pair": 9,
+      "group": "A",
+      "start_ns": 691107521802500,
+      "ready_ns": 691107685847125,
+      "ready_ms": 164.044625,
+      "rss_kib": 141248,
+      "rss_observed_ms_after_ready": 2006.581458
+    },
+    {
+      "pair": 10,
+      "group": "A",
+      "start_ns": 691109701670791,
+      "ready_ns": 691109852872375,
+      "ready_ms": 151.201584,
+      "rss_kib": 135952,
+      "rss_observed_ms_after_ready": 2009.452041
+    },
+    {
+      "pair": 10,
+      "group": "B",
+      "start_ns": 691111882347416,
+      "ready_ns": 691112042888500,
+      "ready_ms": 160.541084,
+      "rss_kib": 143008,
+      "rss_observed_ms_after_ready": 2011.995125
+    },
+    {
+      "pair": 11,
+      "group": "B",
+      "start_ns": 691114076474625,
+      "ready_ns": 691114246597125,
+      "ready_ms": 170.1225,
+      "rss_kib": 143392,
+      "rss_observed_ms_after_ready": 2012.28225
+    },
+    {
+      "pair": 11,
+      "group": "A",
+      "start_ns": 691116282041416,
+      "ready_ns": 691116450522208,
+      "ready_ms": 168.480792,
+      "rss_kib": 141520,
+      "rss_observed_ms_after_ready": 2006.304917
+    },
+    {
+      "pair": 12,
+      "group": "A",
+      "start_ns": 691118468713416,
+      "ready_ns": 691118626727333,
+      "ready_ms": 158.013917,
+      "rss_kib": 141088,
+      "rss_observed_ms_after_ready": 2008.64425
+    },
+    {
+      "pair": 12,
+      "group": "B",
+      "start_ns": 691120700933333,
+      "ready_ns": 691120966397083,
+      "ready_ms": 265.46375,
+      "rss_kib": 139184,
+      "rss_observed_ms_after_ready": 2006.975583
+    },
+    {
+      "pair": 13,
+      "group": "B",
+      "start_ns": 691123007104875,
+      "ready_ns": 691123232262666,
+      "ready_ms": 225.157791,
+      "rss_kib": 143360,
+      "rss_observed_ms_after_ready": 2015.9115
+    },
+    {
+      "pair": 13,
+      "group": "A",
+      "start_ns": 691125287318583,
+      "ready_ns": 691125459170750,
+      "ready_ms": 171.852167,
+      "rss_kib": 141008,
+      "rss_observed_ms_after_ready": 2003.723833
+    },
+    {
+      "pair": 14,
+      "group": "A",
+      "start_ns": 691127472975291,
+      "ready_ns": 691127620600750,
+      "ready_ms": 147.625459,
+      "rss_kib": 136224,
+      "rss_observed_ms_after_ready": 2012.114
+    },
+    {
+      "pair": 14,
+      "group": "B",
+      "start_ns": 691129652698750,
+      "ready_ns": 691129811225166,
+      "ready_ms": 158.526416,
+      "rss_kib": 138416,
+      "rss_observed_ms_after_ready": 2011.683792
+    },
+    {
+      "pair": 15,
+      "group": "B",
+      "start_ns": 691131843741541,
+      "ready_ns": 691132003816750,
+      "ready_ms": 160.075209,
+      "rss_kib": 143136,
+      "rss_observed_ms_after_ready": 2013.927125
+    },
+    {
+      "pair": 15,
+      "group": "A",
+      "start_ns": 691134037356250,
+      "ready_ns": 691134203896750,
+      "ready_ms": 166.5405,
+      "rss_kib": 136528,
+      "rss_observed_ms_after_ready": 2011.425208
+    },
+    {
+      "pair": 16,
+      "group": "A",
+      "start_ns": 691136238509291,
+      "ready_ns": 691136417792250,
+      "ready_ms": 179.282959,
+      "rss_kib": 142528,
+      "rss_observed_ms_after_ready": 2004.745375
+    },
+    {
+      "pair": 16,
+      "group": "B",
+      "start_ns": 691138432019291,
+      "ready_ns": 691138586039791,
+      "ready_ms": 154.0205,
+      "rss_kib": 142848,
+      "rss_observed_ms_after_ready": 2004.503334
+    },
+    {
+      "pair": 17,
+      "group": "B",
+      "start_ns": 691140600890416,
+      "ready_ns": 691140751684208,
+      "ready_ms": 150.793792,
+      "rss_kib": 143152,
+      "rss_observed_ms_after_ready": 2009.376083
+    },
+    {
+      "pair": 17,
+      "group": "A",
+      "start_ns": 691142781486666,
+      "ready_ns": 691142940330291,
+      "ready_ms": 158.843625,
+      "rss_kib": 140608,
+      "rss_observed_ms_after_ready": 2012.606959
+    },
+    {
+      "pair": 18,
+      "group": "A",
+      "start_ns": 691144973509291,
+      "ready_ns": 691145130055541,
+      "ready_ms": 156.54625,
+      "rss_kib": 141296,
+      "rss_observed_ms_after_ready": 2015.7075
+    },
+    {
+      "pair": 18,
+      "group": "B",
+      "start_ns": 691147169000375,
+      "ready_ns": 691147334449666,
+      "ready_ms": 165.449291,
+      "rss_kib": 142848,
+      "rss_observed_ms_after_ready": 2013.941417
+    },
+    {
+      "pair": 19,
+      "group": "B",
+      "start_ns": 691149367278708,
+      "ready_ns": 691149561423500,
+      "ready_ms": 194.144792,
+      "rss_kib": 144208,
+      "rss_observed_ms_after_ready": 2007.339708
+    },
+    {
+      "pair": 19,
+      "group": "A",
+      "start_ns": 691151578634375,
+      "ready_ns": 691151741166833,
+      "ready_ms": 162.532458,
+      "rss_kib": 140528,
+      "rss_observed_ms_after_ready": 2011.106542
+    },
+    {
+      "pair": 20,
+      "group": "A",
+      "start_ns": 691153771220750,
+      "ready_ns": 691153928121916,
+      "ready_ms": 156.901166,
+      "rss_kib": 136048,
+      "rss_observed_ms_after_ready": 2014.243
+    },
+    {
+      "pair": 20,
+      "group": "B",
+      "start_ns": 691155978374208,
+      "ready_ns": 691156150210125,
+      "ready_ms": 171.835917,
+      "rss_kib": 143168,
+      "rss_observed_ms_after_ready": 2014.555458
+    },
+    {
+      "pair": 21,
+      "group": "B",
+      "start_ns": 691158204021833,
+      "ready_ns": 691158376231666,
+      "ready_ms": 172.209833,
+      "rss_kib": 142704,
+      "rss_observed_ms_after_ready": 2010.381792
+    },
+    {
+      "pair": 21,
+      "group": "A",
+      "start_ns": 691160405711916,
+      "ready_ns": 691160584318750,
+      "ready_ms": 178.606834,
+      "rss_kib": 141328,
+      "rss_observed_ms_after_ready": 2006.267625
+    },
+    {
+      "pair": 22,
+      "group": "A",
+      "start_ns": 691162600705000,
+      "ready_ns": 691162748242125,
+      "ready_ms": 147.537125,
+      "rss_kib": 140864,
+      "rss_observed_ms_after_ready": 2006.800625
+    },
+    {
+      "pair": 22,
+      "group": "B",
+      "start_ns": 691164775385625,
+      "ready_ns": 691164928320958,
+      "ready_ms": 152.935333,
+      "rss_kib": 143568,
+      "rss_observed_ms_after_ready": 2005.053667
+    },
+    {
+      "pair": 23,
+      "group": "B",
+      "start_ns": 691166951609166,
+      "ready_ns": 691167107591875,
+      "ready_ms": 155.982709,
+      "rss_kib": 138960,
+      "rss_observed_ms_after_ready": 2008.724291
+    },
+    {
+      "pair": 23,
+      "group": "A",
+      "start_ns": 691169126880750,
+      "ready_ns": 691169282486958,
+      "ready_ms": 155.606208,
+      "rss_kib": 141344,
+      "rss_observed_ms_after_ready": 2017.193792
+    },
+    {
+      "pair": 24,
+      "group": "A",
+      "start_ns": 691171340218583,
+      "ready_ns": 691171639013500,
+      "ready_ms": 298.794917,
+      "rss_kib": 138464,
+      "rss_observed_ms_after_ready": 2008.134166
+    },
+    {
+      "pair": 24,
+      "group": "B",
+      "start_ns": 691173656767541,
+      "ready_ns": 691173805907875,
+      "ready_ms": 149.140334,
+      "rss_kib": 143312,
+      "rss_observed_ms_after_ready": 2010.001083
+    },
+    {
+      "pair": 25,
+      "group": "B",
+      "start_ns": 691175835567708,
+      "ready_ns": 691175989796291,
+      "ready_ms": 154.228583,
+      "rss_kib": 142864,
+      "rss_observed_ms_after_ready": 2017.145459
+    },
+    {
+      "pair": 25,
+      "group": "A",
+      "start_ns": 691178046277083,
+      "ready_ns": 691178222731750,
+      "ready_ms": 176.454667,
+      "rss_kib": 141264,
+      "rss_observed_ms_after_ready": 2016.078708
+    },
+    {
+      "pair": 26,
+      "group": "A",
+      "start_ns": 691180276368208,
+      "ready_ns": 691180445783666,
+      "ready_ms": 169.415458,
+      "rss_kib": 140432,
+      "rss_observed_ms_after_ready": 2006.813709
+    },
+    {
+      "pair": 26,
+      "group": "B",
+      "start_ns": 691182461877291,
+      "ready_ns": 691182608709583,
+      "ready_ms": 146.832292,
+      "rss_kib": 143344,
+      "rss_observed_ms_after_ready": 2012.173458
+    },
+    {
+      "pair": 27,
+      "group": "B",
+      "start_ns": 691184640369541,
+      "ready_ns": 691184798224250,
+      "ready_ms": 157.854709,
+      "rss_kib": 143376,
+      "rss_observed_ms_after_ready": 2011.822833
+    },
+    {
+      "pair": 27,
+      "group": "A",
+      "start_ns": 691186849413083,
+      "ready_ns": 691187019794083,
+      "ready_ms": 170.381,
+      "rss_kib": 140704,
+      "rss_observed_ms_after_ready": 2017.421083
+    },
+    {
+      "pair": 28,
+      "group": "A",
+      "start_ns": 691189072695916,
+      "ready_ns": 691189242212208,
+      "ready_ms": 169.516292,
+      "rss_kib": 141248,
+      "rss_observed_ms_after_ready": 2012.616625
+    },
+    {
+      "pair": 28,
+      "group": "B",
+      "start_ns": 691191296452375,
+      "ready_ns": 691191476396291,
+      "ready_ms": 179.943916,
+      "rss_kib": 143248,
+      "rss_observed_ms_after_ready": 2005.918625
+    },
+    {
+      "pair": 29,
+      "group": "B",
+      "start_ns": 691193492344291,
+      "ready_ns": 691193653456416,
+      "ready_ms": 161.112125,
+      "rss_kib": 143232,
+      "rss_observed_ms_after_ready": 2007.647834
+    },
+    {
+      "pair": 29,
+      "group": "A",
+      "start_ns": 691195671422916,
+      "ready_ns": 691195835201375,
+      "ready_ms": 163.778459,
+      "rss_kib": 140464,
+      "rss_observed_ms_after_ready": 2013.331458
+    },
+    {
+      "pair": 30,
+      "group": "A",
+      "start_ns": 691197888083208,
+      "ready_ns": 691198094063208,
+      "ready_ms": 205.98,
+      "rss_kib": 142176,
+      "rss_observed_ms_after_ready": 2014.846833
+    },
+    {
+      "pair": 30,
+      "group": "B",
+      "start_ns": 691200129884416,
+      "ready_ns": 691200293589875,
+      "ready_ms": 163.705459,
+      "rss_kib": 143504,
+      "rss_observed_ms_after_ready": 2015.902708
+    },
+    {
+      "pair": 31,
+      "group": "B",
+      "start_ns": 691202348403916,
+      "ready_ns": 691202519584791,
+      "ready_ms": 171.180875,
+      "rss_kib": 143264,
+      "rss_observed_ms_after_ready": 2007.937167
+    },
+    {
+      "pair": 31,
+      "group": "A",
+      "start_ns": 691204537084583,
+      "ready_ns": 691204683819000,
+      "ready_ms": 146.734417,
+      "rss_kib": 136304,
+      "rss_observed_ms_after_ready": 2007.524791
+    },
+    {
+      "pair": 32,
+      "group": "A",
+      "start_ns": 691206710976500,
+      "ready_ns": 691206865060250,
+      "ready_ms": 154.08375,
+      "rss_kib": 140976,
+      "rss_observed_ms_after_ready": 2016.908916
+    },
+    {
+      "pair": 32,
+      "group": "B",
+      "start_ns": 691208903648083,
+      "ready_ns": 691209071874541,
+      "ready_ms": 168.226458,
+      "rss_kib": 144896,
+      "rss_observed_ms_after_ready": 2013.402125
+    },
+    {
+      "pair": 33,
+      "group": "B",
+      "start_ns": 691211106541500,
+      "ready_ns": 691211271549666,
+      "ready_ms": 165.008166,
+      "rss_kib": 142448,
+      "rss_observed_ms_after_ready": 2013.155375
+    },
+    {
+      "pair": 33,
+      "group": "A",
+      "start_ns": 691213324953666,
+      "ready_ns": 691213502146000,
+      "ready_ms": 177.192334,
+      "rss_kib": 141184,
+      "rss_observed_ms_after_ready": 2006.405708
+    },
+    {
+      "pair": 34,
+      "group": "A",
+      "start_ns": 691215518540000,
+      "ready_ns": 691215662714625,
+      "ready_ms": 144.174625,
+      "rss_kib": 140768,
+      "rss_observed_ms_after_ready": 2007.274375
+    },
+    {
+      "pair": 34,
+      "group": "B",
+      "start_ns": 691217679633416,
+      "ready_ns": 691217833335916,
+      "ready_ms": 153.7025,
+      "rss_kib": 143408,
+      "rss_observed_ms_after_ready": 2013.648167
+    },
+    {
+      "pair": 35,
+      "group": "B",
+      "start_ns": 691219866593750,
+      "ready_ns": 691220032303166,
+      "ready_ms": 165.709416,
+      "rss_kib": 144144,
+      "rss_observed_ms_after_ready": 2016.641084
+    },
+    {
+      "pair": 35,
+      "group": "A",
+      "start_ns": 691222088663458,
+      "ready_ns": 691222263000708,
+      "ready_ms": 174.33725,
+      "rss_kib": 141104,
+      "rss_observed_ms_after_ready": 2017.254625
+    },
+    {
+      "pair": 36,
+      "group": "A",
+      "start_ns": 691224317946041,
+      "ready_ns": 691224489665708,
+      "ready_ms": 171.719667,
+      "rss_kib": 140944,
+      "rss_observed_ms_after_ready": 2007.615542
+    },
+    {
+      "pair": 36,
+      "group": "B",
+      "start_ns": 691226516096041,
+      "ready_ns": 691226676813375,
+      "ready_ms": 160.717334,
+      "rss_kib": 138576,
+      "rss_observed_ms_after_ready": 2007.465458
+    },
+    {
+      "pair": 37,
+      "group": "B",
+      "start_ns": 691228693751416,
+      "ready_ns": 691228839812000,
+      "ready_ms": 146.060584,
+      "rss_kib": 143504,
+      "rss_observed_ms_after_ready": 2007.344458
+    },
+    {
+      "pair": 37,
+      "group": "A",
+      "start_ns": 691230866447000,
+      "ready_ns": 691231020220541,
+      "ready_ms": 153.773541,
+      "rss_kib": 140816,
+      "rss_observed_ms_after_ready": 2015.06525
+    },
+    {
+      "pair": 38,
+      "group": "A",
+      "start_ns": 691233076514500,
+      "ready_ns": 691233245513708,
+      "ready_ms": 168.999208,
+      "rss_kib": 141104,
+      "rss_observed_ms_after_ready": 2016.400625
+    },
+    {
+      "pair": 38,
+      "group": "B",
+      "start_ns": 691235282954958,
+      "ready_ns": 691235450127250,
+      "ready_ms": 167.172292,
+      "rss_kib": 142880,
+      "rss_observed_ms_after_ready": 2005.5715
+    },
+    {
+      "pair": 39,
+      "group": "B",
+      "start_ns": 691237467050583,
+      "ready_ns": 691237614440125,
+      "ready_ms": 147.389542,
+      "rss_kib": 143328,
+      "rss_observed_ms_after_ready": 2011.76025
+    },
+    {
+      "pair": 39,
+      "group": "A",
+      "start_ns": 691239646340541,
+      "ready_ns": 691239805641833,
+      "ready_ms": 159.301292,
+      "rss_kib": 141008,
+      "rss_observed_ms_after_ready": 2016.438833
+    },
+    {
+      "pair": 40,
+      "group": "A",
+      "start_ns": 691241859484333,
+      "ready_ns": 691242024333750,
+      "ready_ms": 164.849417,
+      "rss_kib": 141184,
+      "rss_observed_ms_after_ready": 2016.223375
+    },
+    {
+      "pair": 40,
+      "group": "B",
+      "start_ns": 691244062005625,
+      "ready_ns": 691244229974500,
+      "ready_ms": 167.968875,
+      "rss_kib": 143296,
+      "rss_observed_ms_after_ready": 2012.412833
+    },
+    {
+      "pair": 41,
+      "group": "B",
+      "start_ns": 691246283964083,
+      "ready_ns": 691246463382750,
+      "ready_ms": 179.418667,
+      "rss_kib": 143200,
+      "rss_observed_ms_after_ready": 2007.118541
+    },
+    {
+      "pair": 41,
+      "group": "A",
+      "start_ns": 691248480648083,
+      "ready_ns": 691248625034666,
+      "ready_ms": 144.386583,
+      "rss_kib": 140704,
+      "rss_observed_ms_after_ready": 2008.019292
+    },
+    {
+      "pair": 42,
+      "group": "A",
+      "start_ns": 691250652716750,
+      "ready_ns": 691250806407666,
+      "ready_ms": 153.690916,
+      "rss_kib": 140656,
+      "rss_observed_ms_after_ready": 2017.273834
+    },
+    {
+      "pair": 42,
+      "group": "B",
+      "start_ns": 691252864560958,
+      "ready_ns": 691253037662375,
+      "ready_ms": 173.101417,
+      "rss_kib": 143120,
+      "rss_observed_ms_after_ready": 2017.108416
+    },
+    {
+      "pair": 43,
+      "group": "B",
+      "start_ns": 691255076467166,
+      "ready_ns": 691255243945875,
+      "ready_ms": 167.478709,
+      "rss_kib": 142864,
+      "rss_observed_ms_after_ready": 2013.042625
+    },
+    {
+      "pair": 43,
+      "group": "A",
+      "start_ns": 691257300779875,
+      "ready_ns": 691257479828041,
+      "ready_ms": 179.048166,
+      "rss_kib": 141072,
+      "rss_observed_ms_after_ready": 2003.927417
+    },
+    {
+      "pair": 44,
+      "group": "A",
+      "start_ns": 691259492799416,
+      "ready_ns": 691259638693583,
+      "ready_ms": 145.894167,
+      "rss_kib": 141104,
+      "rss_observed_ms_after_ready": 2009.6525
+    },
+    {
+      "pair": 44,
+      "group": "B",
+      "start_ns": 691261667564666,
+      "ready_ns": 691261818786041,
+      "ready_ms": 151.221375,
+      "rss_kib": 143328,
+      "rss_observed_ms_after_ready": 2015.54125
+    },
+    {
+      "pair": 45,
+      "group": "B",
+      "start_ns": 691263874403666,
+      "ready_ns": 691264044306625,
+      "ready_ms": 169.902959,
+      "rss_kib": 143328,
+      "rss_observed_ms_after_ready": 2010.803875
+    },
+    {
+      "pair": 45,
+      "group": "A",
+      "start_ns": 691266092923625,
+      "ready_ns": 691266265191791,
+      "ready_ms": 172.268166,
+      "rss_kib": 141104,
+      "rss_observed_ms_after_ready": 2011.791292
+    },
+    {
+      "pair": 46,
+      "group": "A",
+      "start_ns": 691268297604625,
+      "ready_ns": 691268473384041,
+      "ready_ms": 175.779416,
+      "rss_kib": 140912,
+      "rss_observed_ms_after_ready": 2007.903625
+    },
+    {
+      "pair": 46,
+      "group": "B",
+      "start_ns": 691270491481708,
+      "ready_ns": 691270640452833,
+      "ready_ms": 148.971125,
+      "rss_kib": 143632,
+      "rss_observed_ms_after_ready": 2009.221
+    },
+    {
+      "pair": 47,
+      "group": "B",
+      "start_ns": 691272659328500,
+      "ready_ns": 691272808997625,
+      "ready_ms": 149.669125,
+      "rss_kib": 143808,
+      "rss_observed_ms_after_ready": 2014.358875
+    },
+    {
+      "pair": 47,
+      "group": "A",
+      "start_ns": 691274842468583,
+      "ready_ns": 691275005631375,
+      "ready_ms": 163.162792,
+      "rss_kib": 140816,
+      "rss_observed_ms_after_ready": 2013.719625
+    },
+    {
+      "pair": 48,
+      "group": "A",
+      "start_ns": 691277056186791,
+      "ready_ns": 691277226324208,
+      "ready_ms": 170.137417,
+      "rss_kib": 140896,
+      "rss_observed_ms_after_ready": 2017.338917
+    },
+    {
+      "pair": 48,
+      "group": "B",
+      "start_ns": 691279265222791,
+      "ready_ns": 691279435793833,
+      "ready_ms": 170.571042,
+      "rss_kib": 138960,
+      "rss_observed_ms_after_ready": 2010.866375
+    },
+    {
+      "pair": 49,
+      "group": "B",
+      "start_ns": 691281467070583,
+      "ready_ns": 691281631234166,
+      "ready_ms": 164.163583,
+      "rss_kib": 143920,
+      "rss_observed_ms_after_ready": 2007.759542
+    },
+    {
+      "pair": 49,
+      "group": "A",
+      "start_ns": 691283649174958,
+      "ready_ns": 691283795517666,
+      "ready_ms": 146.342708,
+      "rss_kib": 140736,
+      "rss_observed_ms_after_ready": 2011.470209
+    }
+  ],
+  "groups": {
+    "A": {
+      "ready_ms_median": 163.5499585,
+      "ready_ms_p95": 179.282959,
+      "rss_kib_median": 140904.0,
+      "rss_kib_p95": 141648
+    },
+    "B": {
+      "ready_ms_median": 163.934521,
+      "ready_ms_p95": 194.144792,
+      "rss_kib_median": 143240.0,
+      "rss_kib_p95": 144144
+    },
+    "Pi": {
+      "ready_ms_median": 144.7078335,
+      "ready_ms_p95": 160.612125,
+      "rss_kib_median": 133816.0,
+      "rss_kib_p95": 134208
+    }
+  },
+  "delta": {
+    "paired_rss_mib_median": 2.265625,
+    "paired_rss_mib_p95": 6.953125
+  },
+  "pass": true
+}

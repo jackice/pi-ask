@@ -1,0 +1,27 @@
+{"event":"ready","tools":[{"name":"bash","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-approval-gate/index.ts","source":"cli","scope":"temporary","origin":"top-level"}},{"name":"session_todo","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-session-todo/index.ts","source":"cli","scope":"temporary","origin":"top-level"}},{"name":"ask","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-ask/dist/index.js","source":"cli","scope":"temporary","origin":"top-level"}}],"commands":[{"name":"prompt-ui","description":"查看或切换 pi-prompt 状态带（status / refresh / preset band|native|borderless）","source":"extension","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-prompt/index.ts","source":"cli","scope":"temporary","origin":"top-level"}},{"name":"session-todo","description":"Session TODO HUD: expand | collapse | show | hide | status","source":"extension","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-session-todo/index.ts","source":"cli","scope":"temporary","origin":"top-level"}},{"name":"tool-ui-migrate","description":"Dry-run or apply one-time migration from hashline-diff settings","source":"extension","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-tool-ui/dist/index.js","source":"cli","scope":"temporary","origin":"top-level"}},{"name":"annotate-last","description":"批注当前会话中最后一条 assistant 消息","source":"extension","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-annotate/index.ts","source":"cli","scope":"temporary","origin":"top-level"}},{"name":"annotate","description":"批注指定的 markdown 文档","source":"extension","sourceInfo":{"path":"/private/tmp/pi-ask-coexist.dtHPnI/packages/node_modules/@jackice/pi-annotate/index.ts","source":"cli","scope":"temporary","origin":"top-level"}}],"promptEditor":true}
+{"event":"prompt","text":"seed-fixture","promptEditorRestored":true}
+{"event":"start","toolName":"session_todo","toolCallId":"tool:1796272379503:dnmfcu45es6"}
+{"event":"result","toolName":"session_todo","toolCallId":"tool:1796272379503:dnmfcu45es6","content":[{"type":"text","text":"initialized session todo (1 tasks)\nFixture (0/1) [p-45d2e6f2]\n  ○ t-ea64bac3 T12 HUD task\ntotal=1 pending=1 in_progress=0 completed=0 abandoned=0 revision=1"}],"isError":false}
+{"event":"start","toolName":"write","toolCallId":"tool:1796272379503:l7p936yzej"}
+{"event":"result","toolName":"write","toolCallId":"tool:1796272379503:l7p936yzej","content":[{"type":"text","text":"Successfully wrote to card.txt"}],"isError":false}
+{"event":"start","toolName":"read","toolCallId":"tool:1796272379503:eebl5qu5ewm"}
+{"event":"result","toolName":"read","toolCallId":"tool:1796272379503:eebl5qu5ewm","content":[{"type":"text","text":"T12 fixed file content\n"}],"isError":false}
+{"event":"review-ack","value":{"protocolVersion":1,"requestId":"coexist-review","generation":"1","status":"launched"}}
+{"event":"review-ready","value":{"protocolVersion":1,"requestId":"coexist-review","generation":"1"}}
+{"event":"prompt","text":"gate-only","promptEditorRestored":true}
+{"event":"start","toolName":"bash","toolCallId":"gate-only-bash"}
+{"event":"result","toolName":"bash","toolCallId":"gate-only-bash","content":[{"type":"text","text":"Blocked by approval gate (deny); command was not executed."}],"isError":true}
+{"event":"prompt","text":"editor-restored-gate-only","promptEditorRestored":true}
+{"event":"prompt","text":"ask-first","promptEditorRestored":true}
+{"event":"start","toolName":"ask","toolCallId":"ask-first-ask"}
+{"event":"result","toolName":"ask","toolCallId":"ask-first-ask","content":[{"type":"text","text":"{\"status\":\"cancelled\"}"}],"isError":false}
+{"event":"start","toolName":"bash","toolCallId":"ask-first-bash"}
+{"event":"result","toolName":"bash","toolCallId":"ask-first-bash","content":[{"type":"text","text":"Blocked by approval gate (deny); command was not executed."}],"isError":true}
+{"event":"prompt","text":"editor-restored-ask-first","promptEditorRestored":true}
+{"event":"prompt","text":"gate-first","promptEditorRestored":true}
+{"event":"start","toolName":"bash","toolCallId":"gate-first-bash"}
+{"event":"result","toolName":"bash","toolCallId":"gate-first-bash","content":[{"type":"text","text":"Blocked by approval gate (deny); command was not executed."}],"isError":true}
+{"event":"start","toolName":"ask","toolCallId":"gate-first-ask"}
+{"event":"result","toolName":"ask","toolCallId":"gate-first-ask","content":[{"type":"text","text":"{\"status\":\"cancelled\"}"}],"isError":false}
+{"event":"prompt","text":"editor-restored-gate-first","promptEditorRestored":true}
+{"event":"review-decision","value":{"protocolVersion":1,"requestId":"coexist-review","generation":"1","action":"exit"}}

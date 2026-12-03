@@ -1,0 +1,154 @@
+{
+  "samples": {
+    "A": [
+      {
+        "elapsed_s": 0.0016293330118060112,
+        "active": {
+          "extension": {},
+          "other": {
+            "Timeout": 4,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "created": {
+          "extension": {},
+          "other": {
+            "Timeout": 9,
+            "FSREQPROMISE": 10,
+            "FSREQCALLBACK": 17,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "core": [
+          "TTYWrap",
+          "TTYWrap",
+          "TTYWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "PipeWrap",
+          "ProcessWrap",
+          "Timeout",
+          "Timeout",
+          "Immediate"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "elapsed_s": 0.0001800419995561242,
+        "active": {
+          "extension": {},
+          "other": {
+            "Timeout": 2
+          }
+        },
+        "created": {
+          "extension": {},
+          "other": {
+            "Timeout": 13,
+            "FSREQPROMISE": 10,
+            "FSREQCALLBACK": 17,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "core": [
+          "TTYWrap",
+          "TTYWrap",
+          "TTYWrap"
+        ]
+      },
+      {
+        "elapsed_s": 15.003554375027306,
+        "active": {
+          "extension": {},
+          "other": {}
+        },
+        "created": {
+          "extension": {},
+          "other": {
+            "Timeout": 13,
+            "FSREQPROMISE": 10,
+            "FSREQCALLBACK": 17,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "core": [
+          "TTYWrap",
+          "TTYWrap",
+          "TTYWrap"
+        ]
+      },
+      {
+        "elapsed_s": 30.002051166957244,
+        "active": {
+          "extension": {},
+          "other": {}
+        },
+        "created": {
+          "extension": {},
+          "other": {
+            "Timeout": 13,
+            "FSREQPROMISE": 10,
+            "FSREQCALLBACK": 17,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "core": [
+          "TTYWrap",
+          "TTYWrap",
+          "TTYWrap"
+        ]
+      },
+      {
+        "elapsed_s": 45.001187291927636,
+        "active": {
+          "extension": {},
+          "other": {}
+        },
+        "created": {
+          "extension": {},
+          "other": {
+            "Timeout": 13,
+            "FSREQPROMISE": 10,
+            "FSREQCALLBACK": 17,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "core": [
+          "TTYWrap",
+          "TTYWrap",
+          "TTYWrap"
+        ]
+      },
+      {
+        "elapsed_s": 60.00210679194424,
+        "active": {
+          "extension": {},
+          "other": {}
+        },
+        "created": {
+          "extension": {},
+          "other": {
+            "Timeout": 13,
+            "FSREQPROMISE": 10,
+            "FSREQCALLBACK": 17,
+            "Immediate": 1,
+            "PROCESSWRAP": 2
+          }
+        },
+        "core": [
+          "TTYWrap",
+          "TTYWrap",
+          "TTYWrap"
+        ]
+      }
+    ]
+  },
+  "pass": true
+}

@@ -1,0 +1,66 @@
+== baseline: ready @ stdout byte 5136 ==
+01 
+02  ▀▀█  v1.7.0
+03  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+04  Press ctrl+o to show full startup help and loaded resources.
+05 
+06  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+07 
+08 [Extensions]
+09   @jackice/pi-prompt@0.3.0, install-provider.ts
+10 
+11 
+12  T15_READY
+13 
+14 
+15 
+16 
+17 
+18 
+19 
+20 
+21 
+22 
+23 
+24 
+25 
+26 
+27 
+28 
+29 φ > Faux Model 0% ───────────────────────────────────────────────────────────────────────────── 128K
+30 ╰─
+31 /private/tmp/pi-ask-t15-gggi76ld/project
+32 0.0%/128k (auto)                                                                              faux-1
+== prior consumer still functioning @ stdout byte 5870 ==
+01 
+02  ▀▀█  v1.7.0
+03  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+04  Press ctrl+o to show full startup help and loaded resources.
+05 
+06  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+07 
+08 [Extensions]
+09   @jackice/pi-prompt@0.3.0, install-provider.ts
+10 
+11 
+12  T15_READY
+13 
+14 
+15  baseline
+16 
+17 
+18  T15_BASELINE_OK
+19 
+20 
+21 
+22 
+23 
+24 
+25 
+26 
+27 
+28 
+29 φ > Faux Model 0% ───────────────────────────────────────────────────────────────────────────── 128K
+30 ╰─
+31 /private/tmp/pi-ask-t15-gggi76ld/project
+32 ↓4 W412 CH0.0% 0.3%/128k (auto)                                                               faux-1

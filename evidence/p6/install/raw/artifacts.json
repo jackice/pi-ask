@@ -1,0 +1,53 @@
+{
+  "pi": {
+    "file": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+    "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774"
+  },
+  "packages": [
+    {
+      "name": "@jackice/pi-ask",
+      "version": "0.1.0",
+      "sha256": "ab1136e544c7d79575ef028858504df9a5e8ed58057867774ef70b80573a0ef1",
+      "integrity": "sha512-qRnPTvfY18XzjBRGqKVaYdSw0OSMHsyFRq3kogXSWWOtbfwWvxbHL6h/sBoAbju4Hjb7giCkgLl6qQzcvibjRg==",
+      "file": "/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/p6/install/artifacts/jackice-pi-ask-0.1.0.tgz",
+      "archive_members": 19,
+      "source_maps": 0
+    },
+    {
+      "name": "@jackice/pi-ui",
+      "version": "0.9.3",
+      "sha256": "241750faad7db1825c6be674353ceebee5b5de2063d7708f1af9c010e8a23979",
+      "integrity": "sha512-sCGrBx/OzOo6pSz86NITBXvdYCXQHJE96XANjssbNSF5z9lbTCcFrd/dZhg0lyQYRKUlEgfnhO91g+fxVBYg0w==",
+      "file": "/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/p6/install/artifacts/jackice-pi-ui-0.9.3.tgz",
+      "archive_members": 137,
+      "source_maps": 66
+    },
+    {
+      "name": "@jackice/pi-prompt",
+      "version": "0.3.0",
+      "sha256": "62aaa2e915fd0328ecad6c848631fc39ebd75d9de4f6bc31ca3ff77b46777553",
+      "integrity": "sha512-tdEE/k8wdXGvOCVLUa0oNF01cdeR5C8vZtBbBveXLLxlPf/45Ji4DcxBwhMzv0PfoNAJTIO48FES1u+Qv/Hi1w==",
+      "file": "/private/tmp/pi-ask-p6-pack.1sWyW0/jackice-pi-prompt-0.3.0.tgz",
+      "archive_members": 24,
+      "source_maps": 0
+    },
+    {
+      "name": "@jackice/pi-ui",
+      "version": "0.9.0",
+      "sha256": "31220a8cb3c3449ad6d8976d9fcda3848c13679dbb26a2c99e2652f3fac37064",
+      "integrity": "sha512-e67mbg/7pikSPeU3ctAEpg08X3+3J2GzEE/RvMAp0PTzXcaas7QLPwYXD4YhP1gKN2nW5OrB+nvFzQXQfQhEiA==",
+      "file": "/private/tmp/pi-ask-p6-pack.1sWyW0/jackice-pi-ui-0.9.0.tgz",
+      "archive_members": 113,
+      "source_maps": 54
+    },
+    {
+      "name": "get-east-asian-width",
+      "version": "1.6.0",
+      "sha256": "4451f58e2f5a4ef27ae8b4ba25b64be97d3a8413dc8614a4321a10d418eee6d7",
+      "integrity": "sha512-QRbvDIbx6YklUe6RxeTeleMR0yv3cYH6PsPZHcnVn7xv7zO1BHN8r0XETu8n6Ye3Q+ahtSarc3WgtNWmehIBfA==",
+      "file": "/private/tmp/pi-ask-p6-pack.1sWyW0/get-east-asian-width-1.6.0.tgz",
+      "archive_members": 8,
+      "source_maps": 0
+    }
+  ]
+}

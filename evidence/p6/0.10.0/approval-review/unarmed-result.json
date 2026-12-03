@@ -1,0 +1,13 @@
+{
+  "isError": true,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Blocked by approval gate (deny); command was not executed."
+      }
+    ],
+    "isError": true
+  },
+  "marker": null
+}

@@ -1,0 +1,26 @@
+{
+  "cwd": "/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project",
+  "argv": [
+    "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+    "--offline",
+    "--no-session",
+    "-ne",
+    "-e",
+    "/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/packages/node_modules/@jackice/pi-approval-gate/package/index.ts",
+    "-e",
+    "/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/packages/node_modules/@jackice/pi-ask/dist/index.js",
+    "-e",
+    "/Users/jackice/dev/src/github.com/jackice/pi-ask/tests/pty/approval-provider.ts",
+    "--model",
+    "faux",
+    "--approval-ui",
+    "panel",
+    "--approval-timeout-ms",
+    "10000",
+    "--approval-arm-ms",
+    "0"
+  ],
+  "exit": 0,
+  "cols": 100,
+  "rows": 32
+}

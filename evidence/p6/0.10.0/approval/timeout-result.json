@@ -1,0 +1,12 @@
+{
+  "isError": true,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Blocked by approval gate (timeout); command was not executed."
+      }
+    ],
+    "isError": true
+  }
+}

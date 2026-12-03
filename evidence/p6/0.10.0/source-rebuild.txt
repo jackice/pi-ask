@@ -1,0 +1,27 @@
+✓ Lockfile passes supply-chain policies (verified 3h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +56
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 56, reused 56, downloaded 0, added 56, done
+
+dependencies:
++ get-east-asian-width 1.6.0
+
+devDependencies:
++ @types/node 24.19.2
++ tsx 4.23.15
++ typescript 5.9.3
++ vitest 3.2.7
+
+Done in 514ms using pnpm v11.17.0
+jackice-pi-ui-0.10.0.tgz
+
+added 3 packages in 160ms
+
+> @jackice/pi-ask@0.1.0 build
+> tsc
+
+jackice-pi-ask-0.1.0.tgz
+f42b627c8a6ea7e3e9c8201cd2b07e1a9b19efae61c998a62f0eb9788550775e  jackice-pi-ui-0.10.0.tgz
+44b950f1f9cde1346577361023ad21aaeb8e6d234b89d8e7fa491a8387f794bb  jackice-pi-ask-0.1.0.tgz

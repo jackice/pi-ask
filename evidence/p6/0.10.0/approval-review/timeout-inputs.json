@@ -1,0 +1,17 @@
+[
+  {
+    "label": "timeout",
+    "after_stdout_bytes": 3366,
+    "input_hex": "74696d656f75740d"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 12583,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 14915,
+    "input_hex": "2f717569740d"
+  }
+]

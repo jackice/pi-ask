@@ -1,0 +1,12 @@
+[
+  {
+    "label": "baseline",
+    "after_stdout_bytes": 5136,
+    "input_hex": "626173656c696e650d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 5870,
+    "input_hex": "2f717569740d"
+  }
+]

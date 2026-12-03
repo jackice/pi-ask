@@ -1,0 +1,117 @@
+# Pi Ask V1.1 验收记录
+
+**本地候选终审通过；V1 未签署，P5 未关闭。** 维护者允许 Ghostty/tmux 与供应商 B12 待验时继续本地候选验证，不豁免任何门禁。未发布、未推送。下表按计划 §7–11 记录：`PASS` 只覆盖该行所列层级与范围；缺少必需的已运行证据记 `NOT RUN`，不把现有测试定义、自动 PTY、工作流配置或回环计数当作实机/CI/供应商证据。
+
+## 版本、证据与审阅范围
+
+| 代号 | 被验证对象及记录 |
+|---|---|
+| **G** | P0 原始探针，不是产品候选。Pi 1.7.0、Node 25.9.0、Darwin arm64；pi-ui 0.9.3 工作树基线 `ed7166dbc7febbf54e837b670212f7aa9a20f4c7` 加本地改动；Pi、审批、参考实现及锁文件标识见 [G0 兼容记录](compatibility.md#环境)。 |
+| **C** | 本地候选：`pi-ui@0.10.0` SHA-256 `f42b627c8a6ea7e3e9c8201cd2b07e1a9b19efae61c998a62f0eb9788550775e`；`pi-ask@0.1.0` SHA-256 `44b950f1f9cde1346577361023ad21aaeb8e6d234b89d8e7fa491a8387f794bb`，普通依赖 `^0.10.0`。[归档](../evidence/p6/0.10.0/artifacts/)；Pi 1.7.0、Node 25.9.0、Darwin arm64；Pi CLI SHA-256 `e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774`。以下命令的 `pi` 应来自该隔离安装（归档运行使用 `/tmp/pi-ask-host.MF2JzY/node_modules/.bin/pi`）。归档哈希不是 Git commit 或可重建性证明；源码追溯单列。 |
+| **S** | 源码测试定位；没有与 C 双包 SHA 绑定的逐例日志时，只用它定位复跑或说明历史回归，不据此填 C 的 `PASS`。 |
+| **M** | 性能/Token 重采样：[`evidence/p6/0.10.0/`](../evidence/p6/0.10.0/) 中 `perf-*`、`token.json`。样本判定与产物/源码追溯分开；样本文件本身未逐项内嵌双包 SHA。P5 的 `final-perf-*`、`token.json` 与旧 `0.9.3` 安装记录只供历史对照。 |
+
+审阅简称仅表示实际范围，不表示签署整行：**R-spec** `P6Spec`（旧候选规格/发布门禁，指出阻断，非最终签署）；**R-deps** `ReviewPiUiIsolation`（P1 独立依赖与 fixture 的静态检查）；**R-core** `ReviewAskState` / `ReviewAskControl`（状态与控制器）；**R-host** `ReviewHostP4` / `ReviewHistoryP4`（宿主与历史）；**R-sec** `P5Security`（T14 安全）；**R-art** `ArtifactEvidenceReview`（固定归档、依赖、安装与回滚；性能仅核对已留证范围）；**R-app** `ApprovalEvidenceReview`（真实审批替换及六项补测）。`—` 表示未见该行独立签署；审阅不是运行结果。
+
+## G0 宿主探针
+
+以下 `PASS` 均据 G 的原始[门禁记录与复现](compatibility.md#门禁状态)，不是 C 的重新验收。
+
+| ID | 期望 | 实际与复现/证据（G） | 结论 / 审阅 |
+|---|---|---|---|
+| G0-01 | 对象 schema 编译、实际注册/执行、参数、signal 和结果 details 可传递；生产序列化可用 | `python3 evidence/g0/serialization.py`：生产 `openai-completions` 回环两次请求，对象/枚举及 `details.version: 1` 通过；signal 见 G0-03。 | PASS / — |
+| G0-02 | 无 pi-tui import 的结构化 custom 组件能渲染、收键、重绘、结束并恢复编辑器 | `TERM=xterm-256color python3 evidence/g0/lifecycle.py`：真实 PTY 收到粘贴确认标记、公开 `requestRender()` 更新，`done` 后恢复旧编辑器。 | PASS / — |
+| G0-03 | 前后 Abort、Esc、宿主关闭/退出、晚回调不挂起、不留 UI | 同 `lifecycle.py`：Esc、Abort、晚 `done`、宿主 dispose 和退出探针通过；运行中 `/new`、`/reload` 被宿主拒绝，先 Abort 再成功执行，公开 `newSession()` 另证实活跃 UI 的 dispose 分支。 | PASS / — |
+| G0-04 | 仅交互 TUI 持有焦点；非交互和实际子 Agent 不暴露 ask；与审批串行持有交互 | `headless.py` 的 print/JSON/RPC 三组；`node --experimental-import-meta-resolve evidence/g0/child.mjs ../pi-subagents` 前台/后台默认与显式装载均仅声明 `read`、强制问答被拒；`lifecycle.py ../pi-approval-gate/index.ts` 两序拒绝且编辑器恢复。 | PASS / — |
+| G0-05 | 核对 partial、结束、展开、历史与 HTML，正文不重复题干，边框/间距明确 | [两路实际导出](compatibility.md#g0-05-决策记录html-会话树不受工具-renderer-控制)；100×24 简短 call 填入原有行，结果仍第 13–14 行，正文无重复；冻结 `renderShell: "self"` + 简短 call。HTML 侧栏仍由 Pi 显示原参数。 | PASS / — |
+| G0-06 | 公开按键、粘贴和尺寸契约可用，小窗可降级 | `lifecycle.py`：40×12 及回程、原始按键与 CSI-u Ctrl+Enter；PageUp/PageDown 被宿主消费，维护者确认改用已收到的 `[`/`]`；非 CSI-u 使用 Done 焦点。 | PASS / — |
+| G0-07 | 两种静态同名次序的既有工具获调用；模型可用，嵌套不可用 | [G0 对照命令](compatibility.md#复现)：`existing-first`/`existing-last` 均执行既有 ask；公开 `executeTool()` 拒绝 `model-only`，其他工具清单不含探针 ask。 | PASS / — |
+| G0-08 | 完成生产引用/manifest 盘点，确认 ApprovalView 可迁移 | [G0 迁移决策](compatibility.md#门禁状态)：保留结构化注入与独立键匹配，对照测试/基准迁独立 fixture，Pi TUI 1.7.0 对照 8/8。候选产物及实际审批另见 DEP 与 APP。 | PASS / R-deps（后续隔离审查） |
+
+## A01–A24 产品验收
+
+复跑定位：从 `pi-ask/` 构建相应工作树后，用 `node --test --test-name-pattern=Axx tests/unit/*.test.mjs`（测试名含 ID）或 `python3 tests/pty/controller.py`（T06 专用真实宿主夹具，不是产品交互全覆盖）。产品入口用 `PI_ASK_TEST_ENTRY=/path/to/installed/pi-ask/dist/index.js PI_ASK_EXPORT=/tmp/pi-ask-export.html python3 tests/pty/product.py`；固定 `submit/cancel/small` 加重启导出，分别预期选 PostgreSQL、Esc 取消、20×8 不挂载及重启找回答案。[候选安装证据](../evidence/p6/0.10.0/raw/)与[性能 PTY](../evidence/p6/0.10.0/perf-pty.json)是不同夹具。
+
+| ID | 期望 | 实际、证据或待补复跑 | 结论 / 审阅 |
+|---|---|---|---|
+| A01 | 推荐不预选；显式单选 Enter 返回正确 label，一次结果 | C 正式安装帧与 [`session.jsonl`](../evidence/p6/0.10.0/raw/session.jsonl) 记录单选 Blue 后返回一次；S 的 `schema`/`state` A01 明确核对推荐默认不选，但未见同 C 的该项逐例日志。 | NOT RUN / R-core、R-art（各自子范围） |
+| A02 | 多选可切换或取消、Other 独立、按索引排序无重复，空集不提交 | S `state`/`result` A02 断言 Other、备注和索引；M 的 `note` 确认多选带备注结果。无 Other/空集错误的产品 PTY 终态证据。 | NOT RUN / R-core |
+| A03 | 多题切换保留草稿、Review 返回修改、确认后一次完整结果 | S `state` A03、`host` A05/A16 有回访及更改；M 的 `three` 有三题结果，未留产品 PTY Review 返回修改并提交的完整记录。 | NOT RUN / R-core、R-host |
+| A04 | 缺答或非法编辑定位错误，UI 留存且无成功结果 | S `result`/`state` A04 校验缺答、未选备注与首个未答；M `perf-pty.json` 记录错误帧；未留非法编辑整条 PTY 判定。 | NOT RUN / R-core |
+| A05 | Unicode/LF 原义、备注绑到选项，取消保留旧值 | S `result`/`state` A05 及 `host` 键盘夹具；M `note` 核对备注结果。缺同一样本在真实 PTY 的 Unicode/LF 和取消编辑证据。 | NOT RUN / R-core、R-host |
+| A06 | 仅显式发送讨论文字，不夹带草稿、不另发消息 | S `state`/`host` A06 覆盖保存/发送分离和取消；M 有 Discuss 帧，没有真实产品 PTY 发出讨论后的模型请求断言。 | NOT RUN / R-core、R-host |
+| A07 | 0/1/8/9 题、非法/重复 ID/label、无效索引和未知字段；参数及结果 32767/32768/32769 UTF-8 字节（含转义），超限可继续编辑 | `bash scripts/ci.sh coverage` 的核心测试通过，覆盖这组输入/结果边界、嵌套字段错误路径及超限后编辑；见 [Ask 覆盖率原始输出](../evidence/p6/0.10.0/ci-ask-coverage.txt) 与 SRC-01 对应源码。 | PASS（本地单测） / R-core（历史审查范围） |
+| A08 | ESC/OSC52/OSC8/APC/C0/C1/bidi、原型及深对象不注入、不抛出；固定种子 fuzz | T14 静态复核及 S `schema`/`state`/`host`/`history` 的定向断言定位了控制字符、粘贴、原型和坏历史；未见 §9 的 10,000 输入与随机 action 日志。 | NOT RUN / R-sec |
+| A09 | 打开前后、factory、编辑/Review 及提交竞态取消，无残留/默认答案 | C 产品 Esc、G 宿主 Abort/重置已留证；T06 `controller.py` 有 `abort/factory-abort/host-dispose`，S `controller` A09 有编辑、Review、提交竞态断言；缺该矩阵与 C 一起的运行记录。 | NOT RUN / R-core |
+| A10 | 同批两个 ask 依序；重入 busy；ask/Bash 双序焦点唯一且恢复 | C [`coexist`](../evidence/p6/0.10.0/coexist/) 两序取消/拒绝，Bash 未执行、编辑器恢复；S `controller` A10 有独立重入；未见同批两个产品 ask 依序完成的 PTY。 | NOT RUN / R-core |
+| A11 | `/new`、resume、fork、reload、quit；活跃时应取消且旧回调无效；宿主禁止则记录并在 Abort 后重做 | G 记录运行中 `/new`/`/reload` 拒绝及 Abort 后可执行；C 安装有卸载后 reload，产品夹具支持重启；S `controller`/`registration` A11 覆盖旧回调。无 C 的 resume/fork/quit 及不可达分支完整日志。 | NOT RUN / R-core、R-host |
+| A12 | custom throw/reject、render throw、重复 done、晚回调不崩、不误提交，能恢复或明确隔离 | S `controller`/`host` A12 及 `registration` 有单次关闭、异常、安全隔离、后续重置断言；未见完整 C 集成注入结果。 | NOT RUN / R-core、R-host |
+| A13 | print/RPC/JSON 不等待；实际子 Agent 无工具声明，显式装载也拒绝；嵌套不可调 | G 的 `headless.py`、`child.mjs` 以及嵌套探针已过；S `registration` A13 校验产品策略。无 C 的实际模式与真实子 Agent 整组证据。 | NOT RUN / R-host |
+| A14 | ui-state/layout/theme：0/1/2 列与规定宽高合法；焦点、推荐、勾选可区分，缩窗恢复；透明/深浅/plain 无双边框 | S `host` A14 和 pi-ui `ask-view.test.ts`；C/ M 有 20×8 拒绝、常规尺寸与 B09 高度。无 40×12 全底栏下完成错误修复到提交、无实机主题切换证据。 | NOT RUN / R-host |
+| A15 | 中文、CJK、ZWJ/变体选择符/组合符按 grapheme 编辑；同样本 Review/历史/JSON 一致 | S `state`、`host` A15 有编辑与 resize 断言；未见同一样本的产品 PTY 全链路及实机中文 IME。见 MAN-01。 | NOT RUN / R-core、R-host |
+| A16 | 全程键盘，Other/Note/Discuss 保存不提交，长描述可读，编辑不误触命令，自定义宿主键无冲突 | S `host` A16 有翻页不激活、保存/修改/讨论放弃；G 已确认默认 `[`/`]`。缺全路径 PTY、实机和自定义键位结果。 | NOT RUN / R-host |
+| A17 | ui-result/terminal/frames：compact/expanded、七终态、坏/冲突元数据降级，重启与 HTML 正文无重复、全部题有摘要 | S `history` A17 与 pi-ui `ask-result.test.ts`；C 产品重启恢复单题，G 独立证明 partial/展开与 HTML 正文，C 安装保留原生 JSON。缺 C 的 8 题分片、全终态逐帧/导出及实机签署。 | NOT RUN / R-host |
+| A18 | 五个扩展同装，实机焦点、底栏、授权与文档审批行为不变 | C [`coexist`](../evidence/p6/0.10.0/coexist/) 自动双序拒绝、卡片/TODO/编辑器恢复、文档审批退出而未批准；旧消费者仍用原依赖。未执行 Ghostty/tmux（MAN-01/02）。 | NOT RUN / — |
+| A19 | 无 Pi 加载 UI 所有入口；两包无 peer；Ask 正常解析同候选 UI，无直接 pi-tui import/打包；CI 重验 | C 本地产物及无宿主导入通过独立复核，见 DEP-01/02；未见 CI 运行。 | NOT RUN / R-deps、R-art |
+| A20 | 1000 次混合结束后 lease/listener/view 清零、无未处理 rejection，渲染资源及成本合格 | M [`perf-gc.json`](../evidence/p6/0.10.0/perf-gc.json) 有 1000 次清理与强制 GC；S `controller` A20 历史定向 1/1（1008 次）。B04 的 C 历史常用样本覆盖未齐，§7.1 `ui-cost` 未关闭。 | NOT RUN / R-core |
+| A21 | Ask 回答不授权命令，不触发 spec/plan 批准 | T14 四项发现已处理，历史定向问答 26 项、历史组件 13 项；C 的 APP 拒绝/确认与共存的取消不授权已留证。未见提交各种 Ask 答案时对两类审批否定的集成证据。 | NOT RUN / R-sec、R-app |
+| A22 | 两 tarball 走 Pi 正式项目安装、问答、卸载/reload，消费者不受影响并可回滚 | C [`commands.json`](../evidence/p6/0.10.0/raw/commands.json) 退出 0；[`installed-frames.txt`](../evidence/p6/0.10.0/raw/installed-frames.txt) 提交 Blue，卸载/reload 后无 Ask，原生历史可读；Prompt 回旧 UI 0.9.0 后正常。仅回环 registry。 | PASS（本地） / R-art |
+| A23 | 只注册一次；静态同名两序实际归属及诊断；主模型可调用、嵌套拒绝 | G 真宿主两序与嵌套均通过；C 正式安装有主模型调用；S `registration` A23 有注册/既有工具优先断言。未见 C 的两种装载顺序与嵌套重验记录。 | NOT RUN / R-host |
+| A24 | B01–B12 全部达标并有原始数据/统计方法 | M 性能及回环可查；B04 的常用历史覆盖与 B12 的真实供应商用量未齐。 | NOT RUN / R-art（只核对样本与追溯缺口） |
+
+## B01–B12 性能与 Token
+
+以下实测值取自 **M**；[采样及复算方法](../evidence/p5/perf-report.md#采样和限制)（该页数字是历史样本）。冷启动 AB/BA 各为新 OS 进程，A 载 UI 基线，B 加 Ask；延迟为 nearest-rank P95；RSS 在 ready 后约 2 秒配对采样；组件每 fixture 预热 100 次、计时 1000 次；PTY 以同步帧判定，不是屏幕像素延迟。复跑准备见[命令模板](../evidence/p5/perf-report.md#复现)，改用 C 的归档和锁定 Pi；若脚本从源码重建 Ask，须另外核对产物 SHA，不等同直接测试归档。
+
+| ID | 期望 | M 实测及复现/证据 | 结论 / 审阅 |
+|---|---|---|---|
+| B01 | ready P95 差 B−A ≤20 ms | 50 对，−1.406 ms；[`perf-cold.json`](../evidence/p6/0.10.0/perf-cold.json)，`perf_pty.py cold`。 | PASS（样本） / R-art |
+| B02 | 空闲 RSS 配对中位增量 ≤5 MiB | +1.992 MiB；配对 P95 +8.359 MiB 是报告值、非门限；[`perf-rss.json`](../evidence/p6/0.10.0/perf-rss.json)，`perf_pty.py rss`。 | PASS（样本） / R-art |
+| B03 | 已校验参数到组件首帧 P95 ≤10 ms | 中英 8 组最大 0.211 ms；[`perf-component.json.zst`](../evidence/p6/0.10.0/perf-component.json.zst)，`perf-component.mjs layout`。 | PASS（样本） / — |
+| B04 | §8.1 稳态常用每组 ≤2 ms、极限 ≤10 ms，活跃及历史冷/热分开 | 同 `perf-component.json.zst`：12 组常用最大 0.025 ms，56 组极限最大 0.597 ms；覆盖常用/极限活跃及极限历史，未含 C 的常用历史与六种非成功终态全组。历史 P5 的 268 组不可替代；补跑 `perf-reuse-b04.sh` 并保留同候选原始样本。 | NOT RUN（已采子集达标） / — |
+| B05 | PTY 写键至正确帧 P95 ≤16 ms | 313 次，11.298 ms（尺寸最差 11.462 ms）；[`perf-pty.json`](../evidence/p6/0.10.0/perf-pty.json) `stats.keys`，`perf_pty.py keys`。 | PASS（样本） / R-art |
+| B06 | 初始化至完整 PTY 首帧 P95 ≤50 ms，不含模型 | 24 次，18.806 ms（尺寸最差 19.656 ms）；同 `stats.init`。 | PASS（样本） / R-art |
+| B07 | 强制 GC 后堆增量 ≤2 MiB，末五批相邻差不全为正 | +93,200 B；−2664 / +25816 / −5360 / +3232 B；[`perf-gc.json`](../evidence/p6/0.10.0/perf-gc.json)，`node --expose-gc --unhandled-rejections=strict scripts/perf-component.mjs gc ...`。 | PASS（样本） / R-art |
+| B08 | 稳态空闲中本扩展 timer/HTTP listener/子进程为 0 | 60 秒、B 组五次采样归因均为零；[`perf-idle.json`](../evidence/p6/0.10.0/perf-idle.json)，`perf_pty.py idle`。 | PASS（样本） / — |
+| B09 | 同尺寸切题/选项/编辑/Review/Discuss/错误/滚动高度变化 0 | `perf-pty.json` 的 `observed_heights` 和 `stats.height`：40×12、80×24、120×40、240×60 分别 6/18/20/20 行、各自不变。 | PASS（样本） / — |
+| B10 | 额外模型调用及问题文件中转为 0 | `perf-pty.json` 的 `routes`：28 次 Ask、56 次正常回环请求，新增文件 0；配合 B08 的归因采样，未观察到扩展 FS 资源。非任意原生 I/O 系统调用审计。 | PASS（样本） / — |
+| B11 | 固定生产序列化 A/B 的 hello 增量 ≤450 token（含工具 schema/提示） | [`token.json`](../evidence/p6/0.10.0/token.json) `hello`：A 718、B 914、+196；除新增 Ask 声明外请求一致。 | PASS（回环） / R-art |
+| B12 | 单题 3 选项、3 题各 4 选项、多选加备注；不重复题干/选项，无额外工具调用；实际供应商 input/output/cache 用量留证 | 同 `token.json` 的 `single`、`three`、`note` 每组两次正常模型请求、一次工具结果，回环输入对分别 914/1033、914/1177、914/1050，参数/结果为 44/18、140/38、44/32。供应商 output/cache 为 `null`，未实际调用，不能记零。 | NOT RUN（供应商） / R-art（回环范围） |
+
+回环复现：`uv run --with tiktoken==0.12.0 python scripts/token-bench.py /path/to/installed/pi-ask/dist/index.js /tmp/pi-ask-token.json`。固定生产 adapter `openai-completions`，GPT-4o `o200k_base` 计完整规范化 JSON，不是供应商账单。实测 B12 需在获准的供应商环境用相同三个 fixture，固定模型、system、工具与缓存状态，保存脱敏请求、结果和返回 usage 的 input/output/cache 字段。
+
+## CI、依赖、审批和签署
+
+| ID | 期望 | 实际与复现/证据 | 结论 / 审阅 |
+|---|---|---|---|
+| CI-01 | 两仓冻结安装、严格类型、unit/integration、build；pi-ui 原测试及独立兼容 fixture 不降格 | [Ask](../.github/workflows/acceptance.yml) 与 UI 的 `.github/workflows/compatibility.yml` 已配置。本机冻结安装后，Ask 类型/构建/测试与 UI 类型/构建/定向兼容通过；GitHub Actions 上未运行。 | NOT RUN（远端） / — |
+| CI-02 | CI 依赖边界、pack smoke、Linux 真实 Pi PTY；统一测试入口 | [本机检查和 PTY 输出](../evidence/p6/0.10.0/ci-check-pty.txt)：依赖及打包冒烟通过；Darwin 的 Pi 1.7.0 真实 PTY 9/9。Ask 候选缺失或哈希不符时 CI 失败；Linux job 未运行。 | NOT RUN（Linux） / — |
+| CI-03 | 核心行 ≥95%、分支 ≥90%；UI/适配器行 ≥85%、分支 ≥80% | [Ask](../evidence/p6/0.10.0/ci-ask-coverage.txt) 核心 97.96% / 97.36%，适配器 97.40% / 86.03%；[UI](../evidence/p6/0.10.0/ci-ui-coverage.txt) 98.42% / 92.41%。门限逐文件达标。 | PASS（本地） / — |
+| DEP-01 | 两份 packed manifest 无 peer；UI 无 Pi 下全公开入口可导入；Ask 无 pi-tui direct/dev/runtime 边界污染 | C：独立终审核对两个归档、Ask 宿主仅类型引用、无第二套宿主时 UI 全入口导入证据。复核输入为两个[归档](../evidence/p6/0.10.0/artifacts/)，可 `tar -xOf <tgz> package/package.json` 后在无 Pi 的临时 npm 项目安装、导入 manifest 的各 `exports`。 | PASS（本地） / R-deps、R-art |
+| DEP-02 | Ask 按普通依赖解析同 SHA UI，实际消费者替换前后路径可定位 | C [`installed-dependencies.json`](../evidence/p6/0.10.0/raw/installed-dependencies.json) 与 `commands.json` 从 Ask/Prompt 自身入口解析到 UI 0.10.0；baseline/rollback 的 Prompt 为 UI 0.9.0。审批实际路径另见 APP-01。 | PASS（Ask/Prompt 本地） / R-art |
+| DEP-03 | 全栈旧消费者分别验证原版和替换版，记录实际解析；发布前核对公共 npm 名称/权限与包内容 | 全栈 `coexist` 保留各扩展原依赖，不是全栈替换；仅 Prompt 和 gate 已有 C 替换证据。产物审查覆盖入口、README/license、映射等本地范围；未签署公共 registry 的名称/权限与安装。 | NOT RUN / R-spec、R-art |
+| APP-01 | 用真实发布 gate 而非 mock 面板；从 gate 入口实际解析候选 UI，进程同装候选 Ask | [`approval-review/provenance.json`](../evidence/p6/0.10.0/approval-review/provenance.json) 锁定 C、Pi 及 `pi-approval-gate@0.2.0` SHA-256 `8343c5d385f96721beffe1c52452d056e651377ff5e82afb20dfccd0c376cdd9`，含 `resolved_gate_ui`。 | PASS（本地替换） / R-app |
+| APP-02 | Esc、提前 Enter、明确确认、超时、宿主 Abort、翻页逐条核对授权、执行数及编辑器恢复 | [`approval-review/`](../evidence/p6/0.10.0/approval-review/) 的 `escape` 拒绝、`unarmed` 提前 Enter 保持面板后二次操作拒绝、`allow` 执行恰一次且下一次仍审批、`timeout`/`abort` 未执行、`scroll` PageDown/PageUp 后拒绝；每案有输入、帧、结果及进程/标记证据。早期 `approval/` 不含最终补测；旧依赖未跑同一套面板案例，不声明全面等价。 | PASS（本地六项） / R-app |
+| REV-01 | 独立规格与质量/安全审查，P1 ApprovalView 隔离单审，所有 blocker/high 关闭才签署 | R-spec 指出版本冲突、审批候选和 §11 等缺口；版本已改用 C；R-sec 四项经定向回归处理，R-deps 单审隔离；Linux CI、依赖替换、人工与完整追溯证据不能用审查替代。 | NOT RUN（全量签署） / R-spec、R-deps、R-sec |
+| REV-02 | T16 对相同 SHA 的本地产物、安装与审批做独立终审 | R-art 复核归档、实际解析和本地安装/回滚；R-app 重审 `unarmed` 后关闭提前 Enter 的高风险证据缺口。对应 APP-01/02、DEP-01/02、A22。 | PASS（本地终审） / R-art、R-app |
+| SRC-01 | 固定源码与构建依赖，从空目录重建两份原归档 | [源码追溯与复现](../evidence/p6/0.10.0/source-provenance.md)，[重建输出](../evidence/p6/0.10.0/source-rebuild.txt)：两份 tarball 与原件逐字节相同。原始 Git 提交绑定仍缺失，不将快照伪作历史提交。 | PASS（本地重建） / — |
+| REV-03 | §11 完整签署：全部门禁通过，双候选有源码追溯，获授权后才可发布 | REV-02 不等于 V1 或发布批准。保留上表所有 `NOT RUN`，没有最终发布签名；源码追溯另记。 | NOT RUN / — |
+| MAN-01 | macOS Ghostty + tmux，真实 IME、缩放、焦点、审批和恢复 | 未运行。装 C 并同时启用 5 个扩展，触发固定 3 问，用 IME 输入「兼容旧数据👨‍👩‍👧‍👦」，改选/备注，缩小扩大 pane 后 Review；Esc 后立即输入、拒绝无害标记命令、`/new` 或 `/reload` 后读历史。须留脱敏 transcript/视频与签名；编辑器恢复、无持续闪动、命令不执行。 | NOT RUN / — |
+| MAN-02 | 实机透明/普通主题和 8 问分片压力帧，卡片与底栏共存 | 未运行。在 MAN-01 同一候选上分别换主题并触发固定 8 问，录制等待到提交、compact/expanded、每题摘要，取消后立即输入；预期无双框、背景强制覆盖、闪动或重复卡片，文档审批不误批准。 | NOT RUN / — |
+
+Ask 从仓库根目录用 `bash scripts/ci.sh <入口>`：`test`、`typecheck`、`build`、`test:integration`、`test:pty`、`check:deps`、`coverage`。`check` 组合类型、构建、依赖和无宿主包验收；`bench` 转发 PTY 性能参数，使用 `uv` 及固定 `pyte` 版本，参数可用 `bench --help` 查看。基准不挂在共享 CI。
+
+UI 保留 `pnpm typecheck`、`pnpm test`、`pnpm test:compat` 和 `pnpm build`。先用 `pnpm install --frozen-lockfile` 安装根锁，再用 `pnpm --dir compatibility install --frozen-lockfile` 安装兼容 fixture。覆盖率另用 `pnpm --dir scripts/coverage-fixture install --frozen-lockfile --ignore-scripts` 和 `bash scripts/test-ask-coverage.sh`；无宿主打包检查用 `bash scripts/pack-smoke.sh`。
+
+审批替换复现（从 `pi-ask/`，输出目录须不存在）：
+
+```sh
+inputs=$(mktemp -d)
+npm pack --ignore-scripts --pack-destination "$inputs" \
+  https://registry.npmjs.org/@jackice/pi-approval-gate/-/pi-approval-gate-0.2.0.tgz
+uv run --no-project --with pyte==0.8.2 python scripts/test-approval.py \
+  /path/to/pi-1.7.0/node_modules/.bin/pi \
+  "$inputs/jackice-pi-approval-gate-0.2.0.tgz" "$inputs/approval"
+```
+
+A22 复现用 `uv run --no-project --with pyte==0.8.2 python scripts/test-install.py "$pi" "$out" "$ask" "$ui" "$prompt" "$old_ui" "$width"`；`$out` 须不存在，后五个参数的版本/哈希见 [`raw/artifacts.json`](../evidence/p6/0.10.0/raw/artifacts.json)。预期输出 `T15 / A22: exact local install, interactive ask, uninstall/reload, rollback and native history PASS`。

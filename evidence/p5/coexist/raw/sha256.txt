@@ -1,0 +1,3 @@
+241750faad7db1825c6be674353ceebee5b5de2063d7708f1af9c010e8a23979  /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/tmp.jJWzGLfj6M/jackice-pi-ui-0.9.3.tgz
+ab1136e544c7d79575ef028858504df9a5e8ed58057867774ef70b80573a0ef1  /tmp/pi-ask-coexist.BfDG4v/candidate/install/jackice-pi-ask-0.1.0.tgz
+e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774  /private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js

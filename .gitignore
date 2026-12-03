@@ -1,0 +1,5 @@
+node_modules/
+dist/
+!/evidence/p6/0.10.0/artifacts/jackice-pi-ask-0.1.0.tgz
+!/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz
+!/evidence/p6/0.10.0/source-inputs.tar.xz

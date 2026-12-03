@@ -1,0 +1,62 @@
+T15 / A22 — PASS（项目本地安装、真实 PTY 调用、卸载、回滚与原生历史）
+环境：Pi 1.7.0；Node v25.9.0；npm 11.15.0；Darwin arm64；100×32 PTY；退出码 0。
+
+候选包（P5 最终 SHA 完全一致，原始包保留于 artifacts/）：
+  SHA-256  ab1136e544c7d79575ef028858504df9a5e8ed58057867774ef70b80573a0ef1  jackice-pi-ask-0.1.0.tgz
+  SHA-256  241750faad7db1825c6be674353ceebee5b5de2063d7708f1af9c010e8a23979  jackice-pi-ui-0.9.3.tgz
+  SHA-256  e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774  Pi CLI
+  pi-ask 重包时尚无 Git HEAD；以同 P5 的 tarball SHA 标识。pi-ui 基线 HEAD 为
+  ed7166dbc7febbf54e837b670212f7aa9a20f4c7，加已测候选工作树改动；不是纯 HEAD 构建。
+  raw/artifacts.json 另含回滚用 pi-prompt、旧 pi-ui、宽度依赖的 SHA-256 和全部 tarball 的 SRI。
+
+运行已验证夹具（从 pi-ask 根目录；先备好锁定的 Pi 可执行文件和原始 npm tarball 缓存）：
+  dest=evidence/p6/install
+  inputs=$(mktemp -d)
+  npm pack --offline --ignore-scripts --pack-destination "$inputs" \
+    https://registry.npmjs.org/@jackice/pi-prompt/-/pi-prompt-0.3.0.tgz \
+    https://registry.npmjs.org/@jackice/pi-ui/-/pi-ui-0.9.0.tgz \
+    https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.6.0.tgz
+  pi=/tmp/pi-ask-host.MF2JzY/node_modules/.bin/pi
+  uv run --offline --no-project --with pyte==0.8.2 python scripts/test-install.py \
+    "$pi" "$inputs/evidence" \
+    "$dest/artifacts/jackice-pi-ask-0.1.0.tgz" "$dest/artifacts/jackice-pi-ui-0.9.3.tgz" \
+    "$inputs/jackice-pi-prompt-0.3.0.tgz" "$inputs/jackice-pi-ui-0.9.0.tgz" \
+    "$inputs/get-east-asian-width-1.6.0.tgz"
+  期望：T15 / A22: exact local install, interactive ask, uninstall/reload, rollback and native history PASS
+
+pi-ask 候选包的实测重建命令（npm 开发依赖已缓存）：
+  work=$(mktemp -d)
+  PI_ASK_HOST_TYPES=/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent \
+    npm_config_offline=true bash scripts/perf-prepare.sh \
+    "$(realpath "$dest/artifacts/jackice-pi-ui-0.9.3.tgz")" "$work/exact"
+  shasum -a 256 "$work/exact/install/jackice-pi-ask-0.1.0.tgz"
+
+实测：
+1. 新临时项目先用 `pi install npm:@jackice/pi-prompt@0.3.0 -l -a` 安装已验证组合。
+   基线及回滚依赖树：pi-prompt@0.3.0 → pi-ui@0.9.0 → get-east-asian-width@1.6.0。
+2. 仅在临时项目的 npm 根清单覆盖 pi-prompt 固定的 pi-ui 版本到 0.9.3，
+   再执行 `pi install npm:@jackice/pi-ask@0.1.0 -l -a`。通过回环 npm registry 取原始 tarball，
+   Pi 自己写项目配置并安装，无源码 link、无 `-e` 加载候选包、无全局安装。ask 清单的
+   普通 `^0.9.3` 依赖未被覆写，两个消费者实际解析到同一个候选 pi-ui 入口：
+     pi-ask@0.1.0 ────┐
+     pi-prompt@0.3.0 ─┴─ pi-ui@0.9.3 → get-east-asian-width@1.6.0
+   两个候选的清单均无 peer 声明或宿主运行时依赖；安装树无 @earendil-works 包。
+   同一树中独立导入 pi-ui 全部 exports 与 ask 主入口；检查 README、LICENSE、Pi 入口及候选
+   source map 边界（ask 无 map；pi-ui 66 份 map，无嵌入源码及绝对 source 路径）。
+3. 真实 Pi 自动加载 ask，单题选择 Blue 并提交。无害 faux 模型收到恰好一次真实工具结果，
+   pi-prompt 编辑器实例在问答后恢复。证据：installed-frames.txt 的 T15_SUBMIT_OK。
+4. 在 Pi 运行时执行 `pi uninstall npm:@jackice/pi-ask@0.1.0 -l -a`；列表、设置和实际安装树
+   均不再含 ask。然后在同进程 `/reload`：当前工具注册及模型可见活动工具均无 ask，
+   Pi 原生回退卡直接显示原有 JSON 正文；保留的 pi-prompt 仍能提交并渲染 T15_REMOVED_OK。
+5. 恢复基线 npm manifest/lock，使用 `npm ci --prefix <项目>/.pi/npm --legacy-peer-deps --no-audit --no-fund`，
+   树回到 pi-ui@0.9.0，无 0.9.3 残留。重新打开同一原生 session，用默认卡直接读到原始正文：
+     {"status":"submitted","answers":{"color":{"selected":["Blue"]}}}
+   原工具结果记录（含 details）保持不变；pi-prompt 仍工作，输出 T15_ROLLBACK_OK，ask 仍未注册或声明。
+
+raw/*-dependencies.json 保存实际项目设置、解析的路径/版本以及 npm lock 树；raw/commands.json
+保存实际 CLI 命令、输出和退出码；raw/registry.json 是回环请求；raw/*-process.json、*-frames.txt
+与 *-inputs.json 对应启动、终端帧和输入；raw/*.ansi 是含控制序列的原始终端，查看时优先使用
+解码帧。raw/session.jsonl 是真实 Pi 记录，仅含固定无害夹具。临时 HOME、agent、项目、session 和
+npm 验证缓存均隔离；没有真实模型请求、用户配置变更、发布或推送。
+
+范围：本项只覆盖本地 T15/A22 安装与回滚；不是 Ghostty/tmux 人工签署，也不是 B12 供应商用量或发布授权。

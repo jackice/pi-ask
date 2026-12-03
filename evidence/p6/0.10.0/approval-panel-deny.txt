@@ -1,0 +1,15 @@
+40x12 rows: [3, 4, 5, 6, 7, 8, 9, 10]
+probe cancelled (40, 12): PASS
+probe aborted (80, 24): PASS
+shutdown aborted (80, 24): PASS
+ask-first cancelled (100, 24): PASS
+gate-first cancelled (100, 24): PASS
+nested: PASS
+existing-first=True: PASS
+existing-first=False: PASS
+live-shutdown: PASS
+abort-export aborted (80, 24): PASS
+abort-before-open: PASS
+result cursor rows: {b'G0_RESULT_COMPACT': 13, b'G0_STREAM_ARG_UNIQUE_51': 14}
+streaming cancelled (100, 24): PASS
+public custom reset: PASS

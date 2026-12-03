@@ -1,0 +1,22 @@
+{
+  "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+  "argv": [
+    "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+    "--offline",
+    "-a",
+    "--no-mcp",
+    "--no-builtin-tools",
+    "--no-skills",
+    "--no-context-files",
+    "--no-prompt-templates",
+    "--model",
+    "faux",
+    "-e",
+    "/Users/jackice/dev/src/github.com/jackice/pi-ask/scripts/install-provider.ts",
+    "--session",
+    "/private/tmp/pi-ask-t15-gggi76ld/sessions/2026-12-03T01-15-30-109Z_01a23978-87bd-76db-9db7-71d8d895a98d.jsonl"
+  ],
+  "exit": 0,
+  "cols": 100,
+  "rows": 32
+}

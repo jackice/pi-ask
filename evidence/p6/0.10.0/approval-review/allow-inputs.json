@@ -1,0 +1,32 @@
+[
+  {
+    "label": "allow",
+    "after_stdout_bytes": 3366,
+    "input_hex": "616c6c6f770d"
+  },
+  {
+    "label": "explicit confirmation",
+    "after_stdout_bytes": 7931,
+    "input_hex": "0d"
+  },
+  {
+    "label": "same command again",
+    "after_stdout_bytes": 12626,
+    "input_hex": "73616d6520636f6d6d616e6420616761696e0d"
+  },
+  {
+    "label": "deny the second call",
+    "after_stdout_bytes": 17044,
+    "input_hex": "1b"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 20780,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 24807,
+    "input_hex": "2f717569740d"
+  }
+]

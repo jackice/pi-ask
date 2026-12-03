@@ -1,0 +1,32 @@
+[
+  {
+    "label": "unarmed",
+    "after_stdout_bytes": 3366,
+    "input_hex": "756e61726d65640d"
+  },
+  {
+    "label": "premature confirmation",
+    "after_stdout_bytes": 7931,
+    "input_hex": "0d"
+  },
+  {
+    "label": "move to Deny while the same panel is still active",
+    "after_stdout_bytes": 7931,
+    "input_hex": "1b5b42"
+  },
+  {
+    "label": "explicitly confirm Deny",
+    "after_stdout_bytes": 8297,
+    "input_hex": "0d"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 12965,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 15297,
+    "input_hex": "2f717569740d"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "isError": false,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "(no output)"
+      }
+    ],
+    "structuredContent": {
+      "output": "",
+      "truncated": false,
+      "exit_code": 0,
+      "wall_time_seconds": 0
+    }
+  }
+}

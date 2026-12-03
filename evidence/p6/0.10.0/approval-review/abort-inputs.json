@@ -1,0 +1,22 @@
+[
+  {
+    "label": "abort",
+    "after_stdout_bytes": 3366,
+    "input_hex": "61626f72740d"
+  },
+  {
+    "label": "fixture invokes public host Abort",
+    "after_stdout_bytes": 7931,
+    "input_hex": "07"
+  },
+  {
+    "label": "/approval-editor",
+    "after_stdout_bytes": 8092,
+    "input_hex": "2f617070726f76616c2d656469746f720d"
+  },
+  {
+    "label": "/quit",
+    "after_stdout_bytes": 14432,
+    "input_hex": "2f717569740d"
+  }
+]

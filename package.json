@@ -1,0 +1,19 @@
+{
+  "name": "@jackice/pi-ask",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "pi": { "extensions": ["./dist/index.js"] },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test:pty": "python3 tests/pty/controller.py"
+  },
+  "dependencies": { "@jackice/pi-ui": "^0.10.0" },
+  "devDependencies": { "typescript": "^5.9.0", "@types/node": "^24.0.0" }
+}

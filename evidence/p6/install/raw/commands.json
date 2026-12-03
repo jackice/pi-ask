@@ -1,0 +1,107 @@
+[
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js --version",
+    "exit": 0,
+    "stdout": "1.7.0\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "node --version",
+    "exit": 0,
+    "stdout": "v25.9.0\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "npm --version",
+    "exit": 0,
+    "stdout": "11.15.0\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js install npm:@jackice/pi-prompt@0.3.0 -l -a",
+    "exit": 0,
+    "stdout": "Installing npm:@jackice/pi-prompt@0.3.0...\n\nadded 3 packages in 133ms\nInstalled npm:@jackice/pi-prompt@0.3.0\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js list -a",
+    "exit": 0,
+    "stdout": "Project packages:\n  npm:@jackice/pi-prompt@0.3.0\n    /private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm",
+    "command": "node --experimental-import-meta-resolve --input-type=module -e '\nimport assert from '\"'\"'node:assert/strict'\"'\"';\nimport { readFileSync } from '\"'\"'node:fs'\"'\"';\nimport { pathToFileURL } from '\"'\"'node:url'\"'\"';\nconst packages = process.argv.slice(1);\nconst entries = {};\nfor (const pkg of packages) {\n  const manifestPath = `./node_modules/${pkg}/package.json`;\n  const manifest = JSON.parse(readFileSync(manifestPath, '\"'\"'utf8'\"'\"'));\n  const consumer = pathToFileURL(`${process.cwd()}/node_modules/${pkg}/${manifest.main}`);\n  const entry = import.meta.resolve('\"'\"'@jackice/pi-ui'\"'\"', consumer);\n  const ui = JSON.parse(readFileSync(new URL('\"'\"'../package.json'\"'\"', entry), '\"'\"'utf8'\"'\"'));\n  entries[pkg] = { version: manifest.version, consumer: consumer.href, ui: { version: ui.version, entry } };\n}\nif (packages.includes('\"'\"'@jackice/pi-ask'\"'\"')) {\n  for (const key of Object.keys(JSON.parse(readFileSync('\"'\"'./node_modules/@jackice/pi-ui/package.json'\"'\"')).exports)) {\n    await import(key.replace(/^\\./, '\"'\"'@jackice/pi-ui'\"'\"'));\n  }\n  assert.equal(typeof (await import('\"'\"'@jackice/pi-ask'\"'\"')).default, '\"'\"'function'\"'\"');\n}\nconsole.log(JSON.stringify(entries));\n' @jackice/pi-prompt",
+    "exit": 0,
+    "stdout": "{\"@jackice/pi-prompt\":{\"version\":\"0.3.0\",\"consumer\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt/index.ts\",\"ui\":{\"version\":\"0.9.0\",\"entry\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ui/dist/index.js\"}}}\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js install npm:@jackice/pi-ask@0.1.0 -l -a",
+    "exit": 0,
+    "stdout": "Installing npm:@jackice/pi-ask@0.1.0...\n\nadded 1 package, and changed 1 package in 126ms\nInstalled npm:@jackice/pi-ask@0.1.0\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js list -a",
+    "exit": 0,
+    "stdout": "Project packages:\n  npm:@jackice/pi-prompt@0.3.0\n    /private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt\n  npm:@jackice/pi-ask@0.1.0\n    /private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ask\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm",
+    "command": "node --experimental-import-meta-resolve --input-type=module -e '\nimport assert from '\"'\"'node:assert/strict'\"'\"';\nimport { readFileSync } from '\"'\"'node:fs'\"'\"';\nimport { pathToFileURL } from '\"'\"'node:url'\"'\"';\nconst packages = process.argv.slice(1);\nconst entries = {};\nfor (const pkg of packages) {\n  const manifestPath = `./node_modules/${pkg}/package.json`;\n  const manifest = JSON.parse(readFileSync(manifestPath, '\"'\"'utf8'\"'\"'));\n  const consumer = pathToFileURL(`${process.cwd()}/node_modules/${pkg}/${manifest.main}`);\n  const entry = import.meta.resolve('\"'\"'@jackice/pi-ui'\"'\"', consumer);\n  const ui = JSON.parse(readFileSync(new URL('\"'\"'../package.json'\"'\"', entry), '\"'\"'utf8'\"'\"'));\n  entries[pkg] = { version: manifest.version, consumer: consumer.href, ui: { version: ui.version, entry } };\n}\nif (packages.includes('\"'\"'@jackice/pi-ask'\"'\"')) {\n  for (const key of Object.keys(JSON.parse(readFileSync('\"'\"'./node_modules/@jackice/pi-ui/package.json'\"'\"')).exports)) {\n    await import(key.replace(/^\\./, '\"'\"'@jackice/pi-ui'\"'\"'));\n  }\n  assert.equal(typeof (await import('\"'\"'@jackice/pi-ask'\"'\"')).default, '\"'\"'function'\"'\"');\n}\nconsole.log(JSON.stringify(entries));\n' @jackice/pi-prompt @jackice/pi-ask",
+    "exit": 0,
+    "stdout": "{\"@jackice/pi-prompt\":{\"version\":\"0.3.0\",\"consumer\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt/index.ts\",\"ui\":{\"version\":\"0.9.3\",\"entry\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ui/dist/index.js\"}},\"@jackice/pi-ask\":{\"version\":\"0.1.0\",\"consumer\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ask/dist/index.js\",\"ui\":{\"version\":\"0.9.3\",\"entry\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ui/dist/index.js\"}}}\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js uninstall npm:@jackice/pi-ask@0.1.0 -l -a",
+    "exit": 0,
+    "stdout": "Removing npm:@jackice/pi-ask@0.1.0...\n\nremoved 1 package in 84ms\nRemoved npm:@jackice/pi-ask@0.1.0\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js list -a",
+    "exit": 0,
+    "stdout": "Project packages:\n  npm:@jackice/pi-prompt@0.3.0\n    /private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm",
+    "command": "node --experimental-import-meta-resolve --input-type=module -e '\nimport assert from '\"'\"'node:assert/strict'\"'\"';\nimport { readFileSync } from '\"'\"'node:fs'\"'\"';\nimport { pathToFileURL } from '\"'\"'node:url'\"'\"';\nconst packages = process.argv.slice(1);\nconst entries = {};\nfor (const pkg of packages) {\n  const manifestPath = `./node_modules/${pkg}/package.json`;\n  const manifest = JSON.parse(readFileSync(manifestPath, '\"'\"'utf8'\"'\"'));\n  const consumer = pathToFileURL(`${process.cwd()}/node_modules/${pkg}/${manifest.main}`);\n  const entry = import.meta.resolve('\"'\"'@jackice/pi-ui'\"'\"', consumer);\n  const ui = JSON.parse(readFileSync(new URL('\"'\"'../package.json'\"'\"', entry), '\"'\"'utf8'\"'\"'));\n  entries[pkg] = { version: manifest.version, consumer: consumer.href, ui: { version: ui.version, entry } };\n}\nif (packages.includes('\"'\"'@jackice/pi-ask'\"'\"')) {\n  for (const key of Object.keys(JSON.parse(readFileSync('\"'\"'./node_modules/@jackice/pi-ui/package.json'\"'\"')).exports)) {\n    await import(key.replace(/^\\./, '\"'\"'@jackice/pi-ui'\"'\"'));\n  }\n  assert.equal(typeof (await import('\"'\"'@jackice/pi-ask'\"'\"')).default, '\"'\"'function'\"'\"');\n}\nconsole.log(JSON.stringify(entries));\n' @jackice/pi-prompt",
+    "exit": 0,
+    "stdout": "{\"@jackice/pi-prompt\":{\"version\":\"0.3.0\",\"consumer\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt/index.ts\",\"ui\":{\"version\":\"0.9.3\",\"entry\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ui/dist/index.js\"}}}\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "npm ci --prefix /private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm --legacy-peer-deps --no-audit --no-fund",
+    "exit": 0,
+    "stdout": "\nadded 3 packages in 106ms\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project",
+    "command": "/private/tmp/pi-ask-host.MF2JzY/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js list -a",
+    "exit": 0,
+    "stdout": "Project packages:\n  npm:@jackice/pi-prompt@0.3.0\n    /private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt\n",
+    "stderr": ""
+  },
+  {
+    "cwd": "/private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm",
+    "command": "node --experimental-import-meta-resolve --input-type=module -e '\nimport assert from '\"'\"'node:assert/strict'\"'\"';\nimport { readFileSync } from '\"'\"'node:fs'\"'\"';\nimport { pathToFileURL } from '\"'\"'node:url'\"'\"';\nconst packages = process.argv.slice(1);\nconst entries = {};\nfor (const pkg of packages) {\n  const manifestPath = `./node_modules/${pkg}/package.json`;\n  const manifest = JSON.parse(readFileSync(manifestPath, '\"'\"'utf8'\"'\"'));\n  const consumer = pathToFileURL(`${process.cwd()}/node_modules/${pkg}/${manifest.main}`);\n  const entry = import.meta.resolve('\"'\"'@jackice/pi-ui'\"'\"', consumer);\n  const ui = JSON.parse(readFileSync(new URL('\"'\"'../package.json'\"'\"', entry), '\"'\"'utf8'\"'\"'));\n  entries[pkg] = { version: manifest.version, consumer: consumer.href, ui: { version: ui.version, entry } };\n}\nif (packages.includes('\"'\"'@jackice/pi-ask'\"'\"')) {\n  for (const key of Object.keys(JSON.parse(readFileSync('\"'\"'./node_modules/@jackice/pi-ui/package.json'\"'\"')).exports)) {\n    await import(key.replace(/^\\./, '\"'\"'@jackice/pi-ui'\"'\"'));\n  }\n  assert.equal(typeof (await import('\"'\"'@jackice/pi-ask'\"'\"')).default, '\"'\"'function'\"'\"');\n}\nconsole.log(JSON.stringify(entries));\n' @jackice/pi-prompt",
+    "exit": 0,
+    "stdout": "{\"@jackice/pi-prompt\":{\"version\":\"0.3.0\",\"consumer\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-prompt/index.ts\",\"ui\":{\"version\":\"0.9.0\",\"entry\":\"file:///private/tmp/pi-ask-t15-gggi76ld/project/.pi/npm/node_modules/@jackice/pi-ui/dist/index.js\"}}}\n",
+    "stderr": ""
+  }
+]

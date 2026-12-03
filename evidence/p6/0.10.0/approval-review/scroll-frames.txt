@@ -1,0 +1,231 @@
+== scroll: ready @ stdout byte 3366 ==
+01 
+02  ▀▀█  v1.7.0
+03  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+04  Press ctrl+o to show full startup help and loaded resources.
+05 
+06  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+07 
+08 [Extensions]
+09   approval-provider.ts, dist, package
+10 
+11 
+12  APPROVAL_READY
+13 
+14 
+15 
+16 
+17 
+18 
+19 
+20 
+21 
+22 
+23 
+24 
+25 
+26 
+27 
+28 ────────────────────────────────────────────────────────────────────────────────────────────────────
+29 
+30 ────────────────────────────────────────────────────────────────────────────────────────────────────
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 0.0%/128k (auto)                                                                              faux-1
+== candidate panel is active @ stdout byte 8543 ==
+01  # APPROVAL_SCROLL_08
+02  # APPROVAL_SCROLL_09
+03  # APPROVAL_SCROLL_10
+04  # APPROVAL_SCROLL_11
+05  # APPROVAL_SCROLL_12
+06  # APPROVAL_SCROLL_13
+07  # APPROVAL_SCROLL_14
+08  # APPROVAL_SCROLL_15
+09  # APPROVAL_SCROLL_16
+10  printf ok >> approval-marker
+11 
+12 
+13 ╭─ Approval · bash ────────────────────────────────────────────────────────────────────────── high ╮
+14 │ cwd  /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project      │
+15 │ always-ask mode                                                                                  │
+16 │                                                                                                  │
+17 │ # APPROVAL_SCROLL_01                                                                             │
+18 │ # APPROVAL_SCROLL_02                                                                             │
+19 │ # APPROVAL_SCROLL_03                                                                             │
+20 │ # APPROVAL_SCROLL_04                                                                             │
+21 │ # APPROVAL_SCROLL_05                                                                             │
+22 │ # APPROVAL_SCROLL_06                                                                             │
+23 │ # APPROVAL_SCROLL_07                                                                             │
+24 │ # APPROVAL_SCROLL_08                                                                             │
+25 │ ↓ 9 行（PgDn 查看）                                                                              │
+26 │                                                                                                  │
+27 │ > Allow once                                                                                     │
+28 │   Deny                                                                                           │
+29 │ ↑/↓ 选择 · Enter 确认 · Esc 拒绝 · PgUp/PgDn 滚动                                                │
+30 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 ↓100 W1.5k CH0.0% 1.3%/128k (auto)                                                            faux-1
+== first command page @ stdout byte 8543 ==
+01  # APPROVAL_SCROLL_08
+02  # APPROVAL_SCROLL_09
+03  # APPROVAL_SCROLL_10
+04  # APPROVAL_SCROLL_11
+05  # APPROVAL_SCROLL_12
+06  # APPROVAL_SCROLL_13
+07  # APPROVAL_SCROLL_14
+08  # APPROVAL_SCROLL_15
+09  # APPROVAL_SCROLL_16
+10  printf ok >> approval-marker
+11 
+12 
+13 ╭─ Approval · bash ────────────────────────────────────────────────────────────────────────── high ╮
+14 │ cwd  /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project      │
+15 │ always-ask mode                                                                                  │
+16 │                                                                                                  │
+17 │ # APPROVAL_SCROLL_01                                                                             │
+18 │ # APPROVAL_SCROLL_02                                                                             │
+19 │ # APPROVAL_SCROLL_03                                                                             │
+20 │ # APPROVAL_SCROLL_04                                                                             │
+21 │ # APPROVAL_SCROLL_05                                                                             │
+22 │ # APPROVAL_SCROLL_06                                                                             │
+23 │ # APPROVAL_SCROLL_07                                                                             │
+24 │ # APPROVAL_SCROLL_08                                                                             │
+25 │ ↓ 9 行（PgDn 查看）                                                                              │
+26 │                                                                                                  │
+27 │ > Allow once                                                                                     │
+28 │   Deny                                                                                           │
+29 │ ↑/↓ 选择 · Enter 确认 · Esc 拒绝 · PgUp/PgDn 滚动                                                │
+30 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 ↓100 W1.5k CH0.0% 1.3%/128k (auto)                                                            faux-1
+== second command page @ stdout byte 12522 ==
+01  # APPROVAL_SCROLL_09
+02  # APPROVAL_SCROLL_10
+03  # APPROVAL_SCROLL_11
+04  # APPROVAL_SCROLL_12
+05  # APPROVAL_SCROLL_13
+06  # APPROVAL_SCROLL_14
+07  # APPROVAL_SCROLL_15
+08  # APPROVAL_SCROLL_16
+09  printf ok >> approval-marker
+10 
+11 
+12 ╭─ Approval · bash ────────────────────────────────────────────────────────────────────────── high ╮
+13 │ cwd  /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project      │
+14 │ always-ask mode                                                                                  │
+15 │                                                                                                  │
+16 │ ↑ 8 行                                                                                           │
+17 │ # APPROVAL_SCROLL_09                                                                             │
+18 │ # APPROVAL_SCROLL_10                                                                             │
+19 │ # APPROVAL_SCROLL_11                                                                             │
+20 │ # APPROVAL_SCROLL_12                                                                             │
+21 │ # APPROVAL_SCROLL_13                                                                             │
+22 │ # APPROVAL_SCROLL_14                                                                             │
+23 │ # APPROVAL_SCROLL_15                                                                             │
+24 │ # APPROVAL_SCROLL_16                                                                             │
+25 │ ↓ 1 行（PgDn 查看）                                                                              │
+26 │                                                                                                  │
+27 │ > Allow once                                                                                     │
+28 │   Deny                                                                                           │
+29 │ ↑/↓ 选择 · Enter 确认 · Esc 拒绝 · PgUp/PgDn 滚动                                                │
+30 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 ↓100 W1.5k CH0.0% 1.3%/128k (auto)                                                            faux-1
+== returned to first page @ stdout byte 16468 ==
+01  # APPROVAL_SCROLL_08
+02  # APPROVAL_SCROLL_09
+03  # APPROVAL_SCROLL_10
+04  # APPROVAL_SCROLL_11
+05  # APPROVAL_SCROLL_12
+06  # APPROVAL_SCROLL_13
+07  # APPROVAL_SCROLL_14
+08  # APPROVAL_SCROLL_15
+09  # APPROVAL_SCROLL_16
+10  printf ok >> approval-marker
+11 
+12 
+13 ╭─ Approval · bash ────────────────────────────────────────────────────────────────────────── high ╮
+14 │ cwd  /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project      │
+15 │ always-ask mode                                                                                  │
+16 │                                                                                                  │
+17 │ # APPROVAL_SCROLL_01                                                                             │
+18 │ # APPROVAL_SCROLL_02                                                                             │
+19 │ # APPROVAL_SCROLL_03                                                                             │
+20 │ # APPROVAL_SCROLL_04                                                                             │
+21 │ # APPROVAL_SCROLL_05                                                                             │
+22 │ # APPROVAL_SCROLL_06                                                                             │
+23 │ # APPROVAL_SCROLL_07                                                                             │
+24 │ # APPROVAL_SCROLL_08                                                                             │
+25 │ ↓ 9 行（PgDn 查看）                                                                              │
+26 │                                                                                                  │
+27 │ > Allow once                                                                                     │
+28 │   Deny                                                                                           │
+29 │ ↑/↓ 选择 · Enter 确认 · Esc 拒绝 · PgUp/PgDn 滚动                                                │
+30 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 ↓100 W1.5k CH0.0% 1.3%/128k (auto)                                                            faux-1
+== turn finished @ stdout byte 24621 ==
+01 
+02 
+03  $ # APPROVAL_SCROLL_01
+04  # APPROVAL_SCROLL_02
+05  # APPROVAL_SCROLL_03
+06  # APPROVAL_SCROLL_04
+07  # APPROVAL_SCROLL_05
+08  # APPROVAL_SCROLL_06
+09  # APPROVAL_SCROLL_07
+10  # APPROVAL_SCROLL_08
+11  # APPROVAL_SCROLL_09
+12  # APPROVAL_SCROLL_10
+13  # APPROVAL_SCROLL_11
+14  # APPROVAL_SCROLL_12
+15  # APPROVAL_SCROLL_13
+16  # APPROVAL_SCROLL_14
+17  # APPROVAL_SCROLL_15
+18  # APPROVAL_SCROLL_16
+19  printf ok >> approval-marker
+20 
+21  Blocked by approval gate (deny); command was not executed.
+22 
+23  Took 0.0s
+24 
+25 
+26  APPROVAL_TURN_FINISHED
+27 
+28 ────────────────────────────────────────────────────────────────────────────────────────────────────
+29 APPROVAL_RESULT {"isError":true,"result":{"content":[{"type":"text","text":"Blocked by approval gat}
+30 ────────────────────────────────────────────────────────────────────────────────────────────────────
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 ↓106 R1.5k W1.7k CH92.7% 1.3%/128k (auto)                                                     faux-1
+== editor accepts commands again @ stdout byte 27767 ==
+01  $ # APPROVAL_SCROLL_01
+02  # APPROVAL_SCROLL_02
+03  # APPROVAL_SCROLL_03
+04  # APPROVAL_SCROLL_04
+05  # APPROVAL_SCROLL_05
+06  # APPROVAL_SCROLL_06
+07  # APPROVAL_SCROLL_07
+08  # APPROVAL_SCROLL_08
+09  # APPROVAL_SCROLL_09
+10  # APPROVAL_SCROLL_10
+11  # APPROVAL_SCROLL_11
+12  # APPROVAL_SCROLL_12
+13  # APPROVAL_SCROLL_13
+14  # APPROVAL_SCROLL_14
+15  # APPROVAL_SCROLL_15
+16  # APPROVAL_SCROLL_16
+17  printf ok >> approval-marker
+18 
+19  Blocked by approval gate (deny); command was not executed.
+20 
+21  Took 0.0s
+22 
+23 
+24  APPROVAL_TURN_FINISHED
+25 
+26  APPROVAL_EDITOR_OK
+27 
+28 ────────────────────────────────────────────────────────────────────────────────────────────────────
+29 APPROVAL_RESULT {"isError":true,"result":{"content":[{"type":"text","text":"Blocked by approval gat}
+30 ────────────────────────────────────────────────────────────────────────────────────────────────────
+31 /private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-approval-xenp490w/project
+32 ↓106 R1.5k W1.7k CH92.7% 1.3%/128k (auto)                                                     faux-1
