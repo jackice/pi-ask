@@ -1,6 +1,6 @@
 # Pi Ask V1.1 验收记录
 
-**本地候选终审通过；V1 未签署，P5 未关闭。** 维护者允许 Ghostty/tmux 与供应商 B12 待验时继续本地候选验证，不豁免任何门禁。未发布、未推送。下表按计划 §7–11 记录：`PASS` 只覆盖该行所列层级与范围；缺少必需的已运行证据记 `NOT RUN`，不把现有测试定义、自动 PTY、工作流配置或回环计数当作实机/CI/供应商证据。
+**本地候选终审通过；GitHub Actions 全绿；V1 未签署，P5 未关闭。** 维护者允许 Ghostty/tmux 与供应商 B12 待验时继续本地候选验证，不豁免任何门禁。尚未发布。下表按计划 §7–11 记录：`PASS` 只覆盖该行所列层级与范围；缺少必需的已运行证据记 `NOT RUN`，不把现有测试定义、自动 PTY、工作流配置或回环计数当作实机/CI/供应商证据。
 
 ## 版本、证据与审阅范围
 
@@ -84,9 +84,9 @@
 
 | ID | 期望 | 实际与复现/证据 | 结论 / 审阅 |
 |---|---|---|---|
-| CI-01 | 两仓冻结安装、严格类型、unit/integration、build；pi-ui 原测试及独立兼容 fixture 不降格 | [Ask](../.github/workflows/acceptance.yml) 与 UI 的 `.github/workflows/compatibility.yml` 已配置。Linux 容器（`node:25-bookworm`，`sha256:78839ac4…`，内核 7.0.11 aarch64）从绑定提交的 `git archive` 导出后，冻结安装、类型、UI 71 项原测试、Ask 单测与构建均通过；[完整日志](../evidence/p6/0.10.0/linux-ci.txt)。GitHub Actions 本身未运行。 | PASS（本地 Linux 容器） / — |
-| CI-02 | CI 依赖边界、pack smoke、Linux 真实 Pi PTY；统一测试入口 | 同一 Linux 运行中依赖边界、无宿主 pack smoke 通过，真实 Pi 1.7.0 PTY 9/9（提交、取消、Abort、历史、窄屏）；[日志](../evidence/p6/0.10.0/linux-ci.txt)。Ask 候选缺失或哈希不符时 CI 失败。GitHub Actions 与远端 runner 未运行。 | PASS（本地 Linux 容器） / — |
-| CI-03 | 核心行 ≥95%、分支 ≥90%；UI/适配器行 ≥85%、分支 ≥80% | [Ask](../evidence/p6/0.10.0/ci-ask-coverage.txt) 核心 97.96% / 97.36%，适配器 97.40% / 86.03%；[UI](../evidence/p6/0.10.0/ci-ui-coverage.txt) 98.42% / 92.41%。门限逐文件达标。 | PASS（本地） / — |
+| CI-01 | 两仓冻结安装、严格类型、unit/integration、build；pi-ui 原测试及独立兼容 fixture 不降格 | GitHub Actions 按 `ubuntu-latest` 运行通过：[pi-ask Acceptance run 47047146126](https://github.com/jackice/pi-ask/actions/runs/47047146126) 的 `check`、`coverage`、`test:pty` 全绿；[pi-ui Compatibility run 47047135351](https://github.com/jackice/pi-ui/actions/runs/47047135351) 全绿。对应提交 `pi-ask c4384c7c`、`pi-ui 9502555a`。 | PASS / — |
+| CI-02 | CI 依赖边界、pack smoke、Linux 真实 Pi PTY；统一测试入口 | 同一 [Actions run](https://github.com/jackice/pi-ask/actions/runs/47047146126) 在 Ubuntu 上完成依赖边界、无宿主 pack smoke 与真实 Pi 1.7.0 PTY 9/9（提交、取消、Abort、历史、窄屏）；候选缺失或哈希不符会使 job 失败。 | PASS / — |
+| CI-03 | 核心行 ≥95%、分支 ≥90%；UI/适配器行 ≥85%、分支 ≥80% | [Ask 本地日志](../evidence/p6/0.10.0/ci-ask-coverage.txt) 核心 97.96% / 97.36%，适配器 97.40% / 86.03%；[UI](../evidence/p6/0.10.0/ci-ui-coverage.txt) 98.42% / 92.41%。Actions 的 `coverage` job 同一门限通过。 | PASS / — |
 | DEP-01 | 两份 packed manifest 无 peer；UI 无 Pi 下全公开入口可导入；Ask 无 pi-tui direct/dev/runtime 边界污染 | C：独立终审核对两个归档、Ask 宿主仅类型引用、无第二套宿主时 UI 全入口导入证据。复核输入为两个[归档](../evidence/p6/0.10.0/artifacts/)，可 `tar -xOf <tgz> package/package.json` 后在无 Pi 的临时 npm 项目安装、导入 manifest 的各 `exports`。 | PASS（本地） / R-deps、R-art |
 | DEP-02 | Ask 按普通依赖解析同 SHA UI，实际消费者替换前后路径可定位 | C [`installed-dependencies.json`](../evidence/p6/0.10.0/raw/installed-dependencies.json) 与 `commands.json` 从 Ask/Prompt 自身入口解析到 UI 0.10.0；baseline/rollback 的 Prompt 为 UI 0.9.0。审批实际路径另见 APP-01。 | PASS（Ask/Prompt 本地） / R-art |
 | DEP-03 | 全栈旧消费者分别验证原版和替换版，记录实际解析；发布前核对公共 npm 名称/权限与包内容 | 全栈 `coexist` 保留各扩展原依赖，不是全栈替换；仅 Prompt 和 gate 已有 C 替换证据。产物审查覆盖入口、README/license、映射等本地范围；未签署公共 registry 的名称/权限与安装。 | NOT RUN / R-spec、R-art |
