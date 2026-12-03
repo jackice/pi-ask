@@ -63,9 +63,9 @@ def run(entry, evidence):
             except ProcessLookupError:
                 pass
             os.close(fd)
-            if evidence:
-                (evidence / 'a11.ansi').write_bytes(bytes(output))
-                (evidence / 'run.txt').write_text('a11 reload/new and Ctrl+D exit after cancel: PASS\n')
+        if evidence:
+            (evidence / 'a11.ansi').write_bytes(bytes(output))
+            (evidence / 'run.txt').write_text('a11 reload/new and Ctrl+D exit after cancel: PASS\n')
 
 
 if __name__ == '__main__':

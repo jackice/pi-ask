@@ -79,9 +79,9 @@ def run(entry, evidence):
             print('resume picker: PASS', flush=True)
         finally:
             stop(pid, fd)
-            if evidence:
-                (evidence / 'resume.ansi').write_bytes(bytes(resumed))
-                (evidence / 'run.txt').write_text('resume picker: PASS\n')
+        if evidence:
+            (evidence / 'resume.ansi').write_bytes(bytes(resumed))
+            (evidence / 'run.txt').write_text('resume picker: PASS\n')
 
 
 if __name__ == '__main__':

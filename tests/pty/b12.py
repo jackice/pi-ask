@@ -23,6 +23,7 @@ SCENARIOS = {
                    'id "db", question "B12_SINGLE", options Alpha, Beta, Gamma and recommended [0]. '
                    'Do not use any other tool. After the tool returns, reply exactly B12_DONE.'),
         'keys': [(0.0, b'\r')],
+        'expected': {'db': {'selected': ['Alpha']}},
     },
     'three': {
         'prompt': ('Use the ask tool exactly once. Ask three single-select questions in one call: '
@@ -30,12 +31,14 @@ SCENARIOS = {
                    'One, Two, Three, Four and recommended [0]. Do not use any other tool. '
                    'After the tool returns, reply exactly B12_DONE.'),
         'keys': [(0.0, b'\r'), (0.8, b'\r'), (1.6, b'\r'), (2.4, b'\t\t\t\r')],
+        'expected': {'q1': {'selected': ['One']}, 'q2': {'selected': ['One']}, 'q3': {'selected': ['One']}},
     },
     'note': {
         'prompt': ('Use the ask tool exactly once. Ask one multi-select question with id tags, '
                    'question "B12_NOTE", options Alpha, Beta, Gamma. Do not use any other tool. '
                    'After the tool returns, reply exactly B12_DONE.'),
         'keys': [(0.0, b' ' + DOWN + b' '), (0.6, b'n'), (0.9, b'note\r'), (1.5, b'\r')],
+        'expected': {'tags': {'selected': ['Alpha', 'Beta'], 'notes': [{'option': 'Beta', 'text': 'note'}]}},
     },
 }
 
@@ -136,12 +139,21 @@ def run(case, entry, evidence):
         assert results, (case, 'no ask result')
         args = calls[0].get('arguments')
         args = json.loads(args) if isinstance(args, str) else args
-        asset = {'model': MODEL, 'arguments': args, 'result': results[0].get('content'), 'usage': usages(rows)}
+        text = results[0].get('content', [{}])[0].get('text', '')
+        outcome = json.loads(text)
+        assert outcome.get('status') == 'submitted', outcome
+        assert outcome.get('answers') == spec['expected'], outcome
+        assert results[0].get('isError') is not True
+        models = sorted({(r['message'].get('provider'), r['message'].get('model')) for r in rows
+                         if isinstance(r.get('message'), dict) and r['message'].get('role') == 'assistant'})
+        asset = {'model': MODEL, 'response_models': models, 'call_names': names, 'arguments': args,
+                 'result': results[0].get('content'), 'usage': usages(rows)}
         assert asset['usage'], (case, 'no usage')
         print(f"b12 {case}: PASS usage={json.dumps(asset['usage'])}", flush=True)
         if evidence:
             evidence.mkdir(parents=True, exist_ok=True)
             (evidence / f'{case}.json').write_text(json.dumps(asset, ensure_ascii=False, indent=1))
+            (evidence / f'{case}.ansi').write_bytes(bytes(output))
 
 
 if __name__ == '__main__':

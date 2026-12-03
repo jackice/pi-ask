@@ -1,3 +1,5 @@
+tmux 3.8
+TERM=screen-256color
 
 
 Ask
@@ -20,7 +22,7 @@ Ask
 │                                                                              │
 │ [ ] page · 1–3 select                                                        │
 ╰ Enter submit · Esc cancel · Tab focus · ? discuss · ↑↓ move · Space select ──╯
-/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-man-l5kd0fon
+/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-man-u5_4b9o3
 ↓35 W1.5k CH0.0% 1.2%/128k (auto)                                         faux-1
 
 ---
@@ -46,5 +48,5 @@ Ask
 ────────────────────────────────────────────────────────────────────────────────
 
 ────────────────────────────────────────────────────────────────────────────────
-/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-man-l5kd0fon
+/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-man-u5_4b9o3
 ↓39 R1.5k W1.6k CH96.3% 1.3%/128k (auto)                                  faux-1

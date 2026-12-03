@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "name": "ask-a21-prov.nzxjmv",
+  "dependencies": {
+    "@jackice/pi-approval-gate": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/@jackice/pi-approval-gate/-/pi-approval-gate-0.2.0.tgz",
+      "overridden": false
+    },
+    "@jackice/pi-ask": {
+      "version": "0.1.0",
+      "resolved": "file:/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/p6/0.10.0/artifacts/jackice-pi-ask-0.1.0.tgz",
+      "overridden": false
+    },
+    "@jackice/pi-ui": {
+      "version": "0.10.0",
+      "resolved": "file:/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz",
+      "overridden": false
+    }
+  }
+}

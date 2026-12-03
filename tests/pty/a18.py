@@ -57,9 +57,9 @@ def run(entry, gate, evidence):
                 pass
             os.close(fd)
             os.waitpid(pid, 0)
-            if evidence:
-                (evidence / 'a18.ansi').write_bytes(bytes(output))
-                (evidence / 'run.txt').write_text('a18 cards coexist and focus restores: PASS\n')
+        if evidence:
+            (evidence / 'a18.ansi').write_bytes(bytes(output))
+            (evidence / 'run.txt').write_text('a18 cards coexist and focus restores: PASS\n')
 
 
 if __name__ == '__main__':

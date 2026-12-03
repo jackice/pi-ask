@@ -51,9 +51,9 @@ def run(entry, evidence):
                 pass
             os.close(fd)
             os.waitpid(pid, 0)
-            if evidence:
-                (evidence / 'a10.ansi').write_bytes(bytes(output))
-                (evidence / 'run.txt').write_text('a10 batched asks run in order: PASS\n')
+        if evidence:
+            (evidence / 'a10.ansi').write_bytes(bytes(output))
+            (evidence / 'run.txt').write_text('a10 batched asks run in order: PASS\n')
 
 
 if __name__ == '__main__':

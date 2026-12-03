@@ -82,10 +82,10 @@ def run(entry, evidence):
             print('fork --fork: PASS', flush=True)
         finally:
             stop(pid, fd)
-            if evidence:
-                (evidence / 'resume.ansi').write_bytes(bytes(resumed))
-                (evidence / 'fork.ansi').write_bytes(bytes(forked_output))
-                (evidence / 'run.txt').write_text('resume --session: PASS\nfork --fork: PASS\n')
+        if evidence:
+            (evidence / 'resume.ansi').write_bytes(bytes(resumed))
+            (evidence / 'fork.ansi').write_bytes(bytes(forked_output))
+            (evidence / 'run.txt').write_text('resume --session: PASS\nfork --fork: PASS\n')
 
 
 if __name__ == '__main__':

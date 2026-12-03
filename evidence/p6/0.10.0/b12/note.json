@@ -1,5 +1,14 @@
 {
  "model": "openai-codex/gpt-6-luna",
+ "response_models": [
+  [
+   "openai-codex",
+   "gpt-6-luna"
+  ]
+ ],
+ "call_names": [
+  "ask"
+ ],
  "arguments": {
   "questions": [
    {
@@ -28,13 +37,13 @@
  ],
  "usage": [
   {
-   "input": 1307,
+   "input": 1308,
    "output": 47,
    "cacheRead": 0,
    "cacheWrite": 0
   },
   {
-   "input": 1394,
+   "input": 1395,
    "output": 7,
    "cacheRead": 0,
    "cacheWrite": 0

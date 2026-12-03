@@ -94,13 +94,16 @@ def run(case, entry, evidence):
                     except OSError:
                         chunk = b''
                     if not chunk:
-                        break
+                        done, status = os.waitpid(pid, 0)
+                        assert os.waitstatus_to_exitcode(status) == 0, bytes(output[-2000:])
+                        return
                     output.extend(chunk)
                 else:
                     done, status = os.waitpid(pid, os.WNOHANG)
                     if done:
-                        assert os.waitstatus_to_exitcode(status) == 0
+                        assert os.waitstatus_to_exitcode(status) == 0, bytes(output[-2000:])
                         return
+            raise AssertionError((case, 'did not exit', bytes(output[-2000:])))
 
         try:
             fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', 32, 100, 0, 0))

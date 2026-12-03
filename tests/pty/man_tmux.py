@@ -37,7 +37,9 @@ def run(entry, evidence):
             print('man tmux card: PASS', flush=True)
             if evidence:
                 evidence.mkdir(parents=True, exist_ok=True)
-                (evidence / 'tmux-card.txt').write_text(screen + '\n---\n' + answer)
+                version = subprocess.run(['tmux', '-V'], capture_output=True, text=True, check=True).stdout.strip()
+                (evidence / 'tmux-card.txt').write_text(
+                    f'{version}\nTERM=screen-256color\n' + screen + '\n---\n' + answer)
         finally:
             subprocess.run(['tmux', 'kill-session', '-t', name], check=False)
 

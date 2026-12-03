@@ -56,9 +56,9 @@ def run(entry, gate, evidence):
                 pass
             os.close(fd)
             os.waitpid(pid, 0)
-            if evidence:
-                (evidence / 'a21.ansi').write_bytes(bytes(output))
-                (evidence / 'run.txt').write_text('a21 answer does not authorize bash: PASS\n')
+        if evidence:
+            (evidence / 'a21.ansi').write_bytes(bytes(output))
+            (evidence / 'run.txt').write_text('a21 answer does not authorize bash: PASS\n')
 
 
 if __name__ == '__main__':
