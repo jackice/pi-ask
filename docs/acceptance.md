@@ -84,8 +84,8 @@
 
 | ID | 期望 | 实际与复现/证据 | 结论 / 审阅 |
 |---|---|---|---|
-| CI-01 | 两仓冻结安装、严格类型、unit/integration、build；pi-ui 原测试及独立兼容 fixture 不降格 | [Ask](../.github/workflows/acceptance.yml) 与 UI 的 `.github/workflows/compatibility.yml` 已配置。本机冻结安装后，Ask 类型/构建/测试与 UI 类型/构建/定向兼容通过；GitHub Actions 上未运行。 | NOT RUN（远端） / — |
-| CI-02 | CI 依赖边界、pack smoke、Linux 真实 Pi PTY；统一测试入口 | [本机检查和 PTY 输出](../evidence/p6/0.10.0/ci-check-pty.txt)：依赖及打包冒烟通过；Darwin 的 Pi 1.7.0 真实 PTY 9/9。Ask 候选缺失或哈希不符时 CI 失败；Linux job 未运行。 | NOT RUN（Linux） / — |
+| CI-01 | 两仓冻结安装、严格类型、unit/integration、build；pi-ui 原测试及独立兼容 fixture 不降格 | [Ask](../.github/workflows/acceptance.yml) 与 UI 的 `.github/workflows/compatibility.yml` 已配置。Linux 容器（`node:25-bookworm`，`sha256:78839ac4…`，内核 7.0.11 aarch64）从绑定提交的 `git archive` 导出后，冻结安装、类型、UI 71 项原测试、Ask 单测与构建均通过；[完整日志](../evidence/p6/0.10.0/linux-ci.txt)。GitHub Actions 本身未运行。 | PASS（本地 Linux 容器） / — |
+| CI-02 | CI 依赖边界、pack smoke、Linux 真实 Pi PTY；统一测试入口 | 同一 Linux 运行中依赖边界、无宿主 pack smoke 通过，真实 Pi 1.7.0 PTY 9/9（提交、取消、Abort、历史、窄屏）；[日志](../evidence/p6/0.10.0/linux-ci.txt)。Ask 候选缺失或哈希不符时 CI 失败。GitHub Actions 与远端 runner 未运行。 | PASS（本地 Linux 容器） / — |
 | CI-03 | 核心行 ≥95%、分支 ≥90%；UI/适配器行 ≥85%、分支 ≥80% | [Ask](../evidence/p6/0.10.0/ci-ask-coverage.txt) 核心 97.96% / 97.36%，适配器 97.40% / 86.03%；[UI](../evidence/p6/0.10.0/ci-ui-coverage.txt) 98.42% / 92.41%。门限逐文件达标。 | PASS（本地） / — |
 | DEP-01 | 两份 packed manifest 无 peer；UI 无 Pi 下全公开入口可导入；Ask 无 pi-tui direct/dev/runtime 边界污染 | C：独立终审核对两个归档、Ask 宿主仅类型引用、无第二套宿主时 UI 全入口导入证据。复核输入为两个[归档](../evidence/p6/0.10.0/artifacts/)，可 `tar -xOf <tgz> package/package.json` 后在无 Pi 的临时 npm 项目安装、导入 manifest 的各 `exports`。 | PASS（本地） / R-deps、R-art |
 | DEP-02 | Ask 按普通依赖解析同 SHA UI，实际消费者替换前后路径可定位 | C [`installed-dependencies.json`](../evidence/p6/0.10.0/raw/installed-dependencies.json) 与 `commands.json` 从 Ask/Prompt 自身入口解析到 UI 0.10.0；baseline/rollback 的 Prompt 为 UI 0.9.0。审批实际路径另见 APP-01。 | PASS（Ask/Prompt 本地） / R-art |

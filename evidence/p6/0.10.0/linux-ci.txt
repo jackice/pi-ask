@@ -1,0 +1,297 @@
+# Linux acceptance run
+# image node:25-bookworm sha256:78839ac448c23517f8eab2e8f7943d9b4f73979eb7f8bed2c73dbf72ff869e7b
+# kernel Linux 7.0.11-orbstack aarch64; Pi 1.7.0; pi-ui commit 1c5e2414; pi-ask commit c2125a70
+1.7.0
+$ tsc -p tsconfig.json --noEmit
+$ vitest run
+
+ RUN  v3.2.7 /work/ui
+
+5:57:31 AM [vite] (ssr) Failed to load source map for /work/ui/src/core/pi-tui-compat.ts.
+Error: An error occurred while trying to read the map file at utils.js.map
+Error: ENOENT: no such file or directory, open '/work/ui/src/core/utils.js.map'
+    at async open (node:internal/fs/promises:1281:25)
+    at async Object.readFile (node:internal/fs/promises:1929:14)
+    at async extractSourcemapFromFile (file:///work/ui/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:8066:65)
+    at async loadAndTransform (file:///work/ui/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22885:22)
+ ✓ tests/unit/limits.test.ts (8 tests) 42ms
+ ✓ tests/unit/panel.test.ts (6 tests) 6ms
+ ✓ tests/unit/segment-bar.test.ts (9 tests) 4ms
+ ✓ tests/unit/panel-frame.test.ts (18 tests) 18ms
+ ✓ tests/unit/lsp-view.test.ts (6 tests) 23ms
+ ✓ tests/unit/read-view.test.ts (17 tests) 24ms
+ ✓ tests/unit/debug-view.test.ts (13 tests) 53ms
+ ✓ tests/unit/ask-result.test.ts (13 tests) 46ms
+ ✓ tests/unit/ask-view.test.ts (22 tests) 45ms
+ ✓ tests/unit/inline-gauge.test.ts (9 tests) 12ms
+ ✓ tests/unit/diff-adapter.test.ts (4 tests) 3ms
+ ✓ tests/unit/status-line.test.ts (7 tests) 6ms
+ ✓ tests/unit/tool-card.test.ts (6 tests) 12ms
+ ✓ tests/unit/theme.test.ts (3 tests) 4ms
+ ✓ tests/unit/write-view.test.ts (40 tests) 189ms
+ ✓ tests/unit/ask-text.test.ts (6 tests) 2ms
+ ✓ tests/unit/widths.test.ts (2 tests) 21ms
+ ✓ tests/unit/separator.test.ts (4 tests) 3ms
+ ✓ tests/unit/code-block.test.ts (17 tests) 246ms
+ ✓ tests/unit/layout.test.ts (5 tests) 2ms
+ ✓ tests/unit/bash-view.test.ts (29 tests) 247ms
+ ✓ tests/unit/viewport.test.ts (9 tests) 352ms
+   ✓ layoutTailViewport > keeps capacity, monotonic growth and tail visibility for random inputs  349ms
+ ✓ tests/unit/output-block.test.ts (14 tests) 373ms
+
+ Test Files  23 passed (23)
+      Tests  267 passed (267)
+   Start at  05:57:30
+   Duration  644ms (transform 889ms, setup 0ms, collect 2.55s, tests 1.73s, environment 2ms, prepare 747ms)
+
+$ vitest run --config compatibility/vitest.config.ts
+
+ RUN  v3.2.7 /work/ui
+
+5:57:31 AM [vite] (ssr) Failed to load source map for /work/ui/src/core/pi-tui-compat.ts.
+Error: An error occurred while trying to read the map file at utils.js.map
+Error: ENOENT: no such file or directory, open '/work/ui/src/core/utils.js.map'
+    at async open (node:internal/fs/promises:1281:25)
+    at async Object.readFile (node:internal/fs/promises:1929:14)
+    at async extractSourcemapFromFile (file:///work/ui/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:8066:65)
+    at async loadAndTransform (file:///work/ui/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22885:22)
+ ✓ compatibility/unit/ansi.test.ts (21 tests) 14ms
+ ✓ compatibility/unit/tree-list.test.ts (5 tests) 14ms
+ ✓ compatibility/unit/ansi-oracle.test.ts (2 tests) 37ms
+ ✓ compatibility/unit/code-frame.test.ts (8 tests) 22ms
+ ✓ compatibility/unit/todo-view.test.ts (6 tests) 22ms
+ ✓ compatibility/unit/approval-view.test.ts (8 tests) 25ms
+ ✓ compatibility/unit/edit-view.test.ts (12 tests) 28ms
+ ✓ compatibility/snapshots/render.test.ts (9 tests) 13ms
+
+ Test Files  8 passed (8)
+      Tests  71 passed (71)
+   Start at  05:57:31
+   Duration  334ms (transform 421ms, setup 0ms, collect 1.17s, tests 176ms, environment 0ms, prepare 218ms)
+
+$ tsc -p tsconfig.build.json
+
+added 2 packages in 144ms
+13 个入口通过无宿主安装验证
+
+ RUN  v3.2.7 /work/ui
+      Coverage enabled with v8
+
+ ✓ tests/unit/ask-text.test.ts (6 tests) 1ms
+5:57:36 AM [vite] (ssr) Failed to load source map for /work/ui/src/core/pi-tui-compat.ts.
+Error: An error occurred while trying to read the map file at utils.js.map
+Error: ENOENT: no such file or directory, open '/work/ui/src/core/utils.js.map'
+    at async open (node:internal/fs/promises:1281:25)
+    at async Object.readFile (node:internal/fs/promises:1929:14)
+    at async extractSourcemapFromFile (file:///work/ui/scripts/coverage-fixture/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:8066:65)
+    at async loadAndTransform (file:///work/ui/scripts/coverage-fixture/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22885:22)
+ ✓ tests/unit/ask-result.test.ts (13 tests) 23ms
+ ✓ tests/unit/ask-view.test.ts (22 tests) 33ms
+ ✓ tests/unit/viewport.test.ts (9 tests) 244ms
+
+ Test Files  4 passed (4)
+      Tests  50 passed (50)
+   Start at  05:57:36
+   Duration  423ms (transform 143ms, setup 0ms, collect 295ms, tests 302ms, environment 0ms, prepare 126ms)
+
+ % Coverage report from v8
+----------------|---------|----------|---------|---------|----------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+----------------|---------|----------|---------|---------|----------------------
+All files       |   98.42 |    92.41 |     100 |   98.42 |                      
+ core           |     100 |     87.5 |     100 |     100 |                      
+  ask-text.ts   |     100 |      100 |     100 |     100 |                      
+  viewport.ts   |     100 |    86.66 |     100 |     100 | 40,52                
+ views          |   98.33 |    92.64 |     100 |   98.33 |                      
+  ask-result.ts |   99.51 |    88.52 |     100 |   99.51 | 146                  
+  ask.ts        |    97.6 |    94.95 |     100 |    97.6 | ...9,236-238,408-409 
+----------------|---------|----------|---------|---------|----------------------
+/work/ask/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 2s
+
+> @jackice/pi-ask@0.1.0 typecheck
+> tsc --noEmit
+
+
+> @jackice/pi-ask@0.1.0 build
+> tsc
+
+Ask source/declaration boundaries and emitted runtime imports: PASS
+
+up to date in 103ms
+
+added 3 packages in 89ms
+Frozen production-only install, Ask entry, and all pi-ui exports: PASS
+/work/ask/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 2s
+== core coverage (line >= 95%, branch >= 90% per file) ==
+✔ A10 在 show 前同步占用同一 surface；无排队且不同 surface 可独立结算 (1.264661ms)
+✔ A09/A12 提交和取消只请求关闭一次；释放与交付都等待实际关闭 (0.145254ms)
+✔ A09 已 Abort 不展示；注册时发现的 Abort 也原样拒绝且不占用 surface (0.256757ms)
+✔ A09 pending factory 取得 done 后只关闭一次，不接受输入并等待宿主确认 (0.089419ms)
+✔ A09 pending factory 在 Abort 后拒绝可直接清理，并忽略晚到的 factory (0.108003ms)
+✔ A09 提交前复核已可见的 Abort，即使控制器监听器还没运行 (0.078669ms)
+✔ A09 编辑态和 Review 态 Abort 不交付草稿，关闭确认前仍占用 surface (0.408053ms)
+✔ A09 宿主正因 Abort 移除组件时保留 reason，且不用 done 恢复旧界面 (0.074711ms)
+✔ A11/A12 主动 dispose 独立结算；旧 Promise 拒绝或 resolve 不干扰新 lease (0.275633ms)
+✔ A11 shutdown 可终止尚未挂载和编辑中的问答，不把退出当成编辑取消 (0.108253ms)
+✔ A12 show 在 factory 前 throw/reject 可释放；晚到 factory 不得操作宿主 (0.075335ms)
+✔ A12 factory 后 throw/reject 或 done throw 都隔离 surface，须由宿主明确恢复 (0.209714ms)
+✔ A09/A12 Abort 保留原始 reason，关闭失败仍隔离 surface (0.073627ms)
+✔ A12 非终态改变只请求一次渲染；渲染和组件异常走同一关闭路径 (0.142212ms)
+✔ A20 混合执行 1008 次终止，清除 listener、视图状态和 lease (8.515785ms)
+✔ A02/A05 保留 Other 语义，并按索引排序选项与备注 (1.010862ms)
+✔ A04 拒绝缺答、越界、重复选项及未选选项的备注 (0.113837ms)
+✔ A07 拒绝超限字段与超限结果而不截断内容 (0.203339ms)
+✔ A07 编辑预算允许未答题，且与提交共享转义后的 32 KiB 边界 (1.13795ms)
+✔ A01 推荐项只作为元数据，默认题型是单选 (0.981278ms)
+✔ A07 错误定位到具体字段且不回显值 (0.168005ms)
+✔ A07 拒绝非对象外壳、错误字段类型和非法推荐，同时保留合法多选推荐 (0.251341ms)
+✔ A07 题量和 UTF-8 字段边界 (0.105294ms)
+✔ A07 JSON 整体 32767/32768/32769 字节，包括转义 (1.904763ms)
+✔ A08 拒绝控制字符、孤立 surrogate、原型字段和循环值 (0.31555ms)
+✔ A01 单题推荐不预选，数字选择、Space 切换，普通选项 Enter 显式确认 (1.601546ms)
+✔ A02/A05 多选 Enter 不改集合，Other 独立编辑及移除，取消勾选删除对应备注 (0.597308ms)
+✔ A05 单选 Other 替换选择，移除后未答；空白备注仅清除原备注 (0.24609ms)
+✔ A03/A04 左右与 Tab 导航保留草稿，Review 显式提交并定位首个未答题 (0.199131ms)
+✔ A03 重访已答单选题后直接确认，不用推荐项覆盖答案 (0.129379ms)
+✔ A06 Discuss 保存与发送分离；从 Review 返回原焦点且不污染答案 (0.17463ms)
+✔ A06 从发送讨论重新编辑后 Esc 放弃讨论，恢复原答题焦点 (0.070419ms)
+✔ A07 Other、备注及 Discuss 按 UTF-8 字节拒绝超限粘贴，保留上限原文 (0.275341ms)
+✔ A08/A15/A16 编辑按 grapheme 和行移动，粘贴仅为文本并原子拒绝非法输入 (0.243549ms)
+✔ A15 拼接后重新计算 grapheme，组合符和 ZWJ 不能留下半个字符的光标 (0.299217ms)
+✔ A07 超出结果 JSON 32 KiB 时完整保留编辑缓冲和光标，缩短到恰好上限后可确认 (1.957348ms)
+✔ A07 候选选项超预算不改选择，删减旧草稿后同一选项可选 (1.586462ms)
+✔ A04/A08 确定性随机动作不会越界、隐式提交或污染旧快照 (34.827077ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.083465
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------
+ℹ src            |        |          |         | 
+ℹ  controller.ts |  95.71 |    94.38 |  100.00 | 83-85 87-89 134-136
+ℹ  result.ts     | 100.00 |    95.59 |  100.00 | 
+ℹ  schema.ts     | 100.00 |    99.09 |  100.00 | 
+ℹ  state.ts      |  97.91 |    98.10 |   94.87 | 300-305 317-318
+ℹ -------------------------------------------------------------------
+ℹ all files      |  97.96 |    97.36 |   97.18 | 
+ℹ -------------------------------------------------------------------
+ℹ end of coverage report
+== adapter coverage (line >= 85%, branch >= 80% per file) ==
+✔ A10 在 show 前同步占用同一 surface；无排队且不同 surface 可独立结算 (1.49446ms)
+✔ A09/A12 提交和取消只请求关闭一次；释放与交付都等待实际关闭 (0.170671ms)
+✔ A09 已 Abort 不展示；注册时发现的 Abort 也原样拒绝且不占用 surface (0.312343ms)
+✔ A09 pending factory 取得 done 后只关闭一次，不接受输入并等待宿主确认 (0.099128ms)
+✔ A09 pending factory 在 Abort 后拒绝可直接清理，并忽略晚到的 factory (0.122295ms)
+✔ A09 提交前复核已可见的 Abort，即使控制器监听器还没运行 (0.087003ms)
+✔ A09 编辑态和 Review 态 Abort 不交付草稿，关闭确认前仍占用 surface (0.474931ms)
+✔ A09 宿主正因 Abort 移除组件时保留 reason，且不用 done 恢复旧界面 (0.082878ms)
+✔ A11/A12 主动 dispose 独立结算；旧 Promise 拒绝或 resolve 不干扰新 lease (0.211798ms)
+✔ A11 shutdown 可终止尚未挂载和编辑中的问答，不把退出当成编辑取消 (0.102086ms)
+✔ A12 show 在 factory 前 throw/reject 可释放；晚到 factory 不得操作宿主 (0.078461ms)
+✔ A12 factory 后 throw/reject 或 done throw 都隔离 surface，须由宿主明确恢复 (0.243424ms)
+✔ A09/A12 Abort 保留原始 reason，关闭失败仍隔离 surface (0.164505ms)
+✔ A12 非终态改变只请求一次渲染；渲染和组件异常走同一关闭路径 (0.147754ms)
+✔ A20 混合执行 1008 次终止，清除 listener、视图状态和 lease (15.127557ms)
+✔ A17/ui-frames 不将流式参数或 partial 内容写入 TUI/HTML 正文 (0.900859ms)
+✔ A17/ui-result 无 args 的历史按 details 题序联结内容并保留选项、备注和 Unicode (11.773961ms)
+✔ A17/ui-terminal 七种协议终态只编码公开内容和安全原因 (2.146645ms)
+✔ A08/A17/ui-terminal 损坏或未知 details 不回显问题或伪造确认 (0.41047ms)
+✔ A17/ui-terminal 若 args 可用，题序、文本、选项及题型必须匹配 (0.318926ms)
+✔ A07/A08/A17 损坏 payload、未知字段、重复键和越界内容仅显示固定提示 (0.578433ms)
+✔ A08 合法内容允许 JSON 空白和需要转义的文本，fallback 也不会输出控制序列 (0.141254ms)
+✔ A16 blank and omitted headers have distinguishable navigation labels (3.331345ms)
+✔ A21 Kitty Enter repeat does not send a saved discussion (0.531557ms)
+✔ A14 rejects a 39×12 initial viewport without installing a component (0.105711ms)
+✔ A14 rejects a 40×11 initial viewport without installing a component (0.118503ms)
+✔ A14/A15 preserves Unicode editing and focus across real height and width changes (10.083371ms)
+✔ A16/ui-input flips reading pages without activation and first Enter/Space only reveals offscreen focus (0.688603ms)
+✔ A05/A16 selects, edits Other and notes, navigates Review, and submits the revised answers by keyboard (1.924847ms)
+✔ A06/A16 keeps paste as data and lets Discuss discard without changing a previous selection (0.689144ms)
+✔ A08 rejects an unsafe paste as one input and does not send its embedded command (0.310592ms)
+✔ A15/A16 handles Kitty keys and rejects unsafe associated text atomically (0.248799ms)
+✔ A09/A12 host-driven dispose never calls done, and stale input cannot act on the next surface owner (0.348635ms)
+✔ A09 pending Abort closes before install and does not get converted to a viewport refusal (0.428471ms)
+✔ A12 render/read errors close through the host, while a failed close quarantines the surface (0.10442ms)
+✔ A12 handled input errors cannot become success, and normal custom resolution releases the surface (0.066044ms)
+✔ A13/A23 仅在可交互 TUI 注册一个顺序执行的 model-only ask，不覆盖已有工具 (0.76098ms)
+✔ A07/A13 非交互调用和非法参数不进入问答界面 (0.370135ms)
+✔ A11/A12 new session recovers a quarantined surface without registering ask again (0.70627ms)
+✔ A02/A05 保留 Other 语义，并按索引排序选项与备注 (1.710633ms)
+✔ A04 拒绝缺答、越界、重复选项及未选选项的备注 (0.102419ms)
+✔ A07 拒绝超限字段与超限结果而不截断内容 (0.335052ms)
+✔ A07 编辑预算允许未答题，且与提交共享转义后的 32 KiB 边界 (1.4375ms)
+✔ A01 推荐项只作为元数据，默认题型是单选 (0.999403ms)
+✔ A07 错误定位到具体字段且不回显值 (0.169422ms)
+✔ A07 拒绝非对象外壳、错误字段类型和非法推荐，同时保留合法多选推荐 (0.441638ms)
+✔ A07 题量和 UTF-8 字段边界 (0.160588ms)
+✔ A07 JSON 整体 32767/32768/32769 字节，包括转义 (1.529711ms)
+✔ A08 拒绝控制字符、孤立 surrogate、原型字段和循环值 (0.208297ms)
+✔ A01 单题推荐不预选，数字选择、Space 切换，普通选项 Enter 显式确认 (1.885387ms)
+✔ A02/A05 多选 Enter 不改集合，Other 独立编辑及移除，取消勾选删除对应备注 (0.684103ms)
+✔ A05 单选 Other 替换选择，移除后未答；空白备注仅清除原备注 (0.234924ms)
+✔ A03/A04 左右与 Tab 导航保留草稿，Review 显式提交并定位首个未答题 (0.247507ms)
+✔ A03 重访已答单选题后直接确认，不用推荐项覆盖答案 (0.172963ms)
+✔ A06 Discuss 保存与发送分离；从 Review 返回原焦点且不污染答案 (0.169838ms)
+✔ A06 从发送讨论重新编辑后 Esc 放弃讨论，恢复原答题焦点 (0.075502ms)
+✔ A07 Other、备注及 Discuss 按 UTF-8 字节拒绝超限粘贴，保留上限原文 (0.442262ms)
+✔ A08/A15/A16 编辑按 grapheme 和行移动，粘贴仅为文本并原子拒绝非法输入 (0.474388ms)
+✔ A15 拼接后重新计算 grapheme，组合符和 ZWJ 不能留下半个字符的光标 (1.32733ms)
+✔ A07 超出结果 JSON 32 KiB 时完整保留编辑缓冲和光标，缩短到恰好上限后可确认 (2.461612ms)
+✔ A07 候选选项超预算不改选择，删减旧草稿后同一选项可选 (1.963848ms)
+✔ A04/A08 确定性随机动作不会越界、隐式提交或污染旧快照 (37.552322ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.944424
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------------
+ℹ file        | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------------
+ℹ src         |        |          |         | 
+ℹ  editor.ts  | 100.00 |    92.31 |  100.00 | 
+ℹ  history.ts |  99.41 |    84.93 |   88.89 | 327-328
+ℹ  host.ts    |  95.07 |    86.42 |   90.91 | 54-56 142-144 148-149 167-173 264-265 273-274 366-367
+ℹ  index.ts   | 100.00 |    80.95 |   80.00 | 
+ℹ --------------------------------------------------------------------------------------------------
+ℹ all files   |  97.40 |    86.03 |   90.00 | 
+ℹ --------------------------------------------------------------------------------------------------
+ℹ end of coverage report
+/work/ask/evidence/p6/0.10.0/artifacts/jackice-pi-ui-0.10.0.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 2s
+
+> @jackice/pi-ask@0.1.0 build
+> tsc
+
+
+up to date in 90ms
+
+added 3 packages in 92ms
+Frozen production-only install, Ask entry, and all pi-ui exports: PASS
+1.7.0
+submit: PASS
+cancel: PASS
+abort: PASS
+factory-abort: PASS
+host-dispose: PASS
+actual ask submit: PASS
+actual ask history restart: PASS
+actual ask cancel: PASS
+actual ask small: PASS
