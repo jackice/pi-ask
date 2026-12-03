@@ -24,16 +24,36 @@ ESC = b'\x1b'
 
 # (op, argument): wait marker, send bytes, assert marker absent after mark, run a shell-free check.
 STEPS = {
-    'single': [('ASK_ACCEPT_SINGLE', b'\r')],
-    'multi': [('ASK_ACCEPT_MULTI', b' ' + DOWN + b' ' + b'\r')],
-    'other': [('ASK_ACCEPT_OTHER', DOWN + DOWN + b'\r'), ('Done', paste('自定义') + b'\r'), ('Submit', b'\r')],
-    'note': [('ASK_ACCEPT_NOTE', b' n'), ('Done', paste('备注') + b'\r'), ('Submit', b'\r')],
-    'text': [('ASK_ACCEPT_TEXT', b'\r'), ('Done', paste('兼容旧数据👨‍👩‍👧‍👦\n继续') + CTRL_ENTER), ('Submit', b'\r')],
-    'discuss': [('ASK_ACCEPT_DISCUSS', b'?'), ('Done', paste('讨论内容') + CTRL_ENTER), ('Send Discuss', b'\r')],
-    'three': [('ASK_ACCEPT_THREE_1', b'\r'), ('ASK_ACCEPT_THREE_2', b' ' + DOWN + b' ' + b'\r'),
-              ('ASK_ACCEPT_THREE_3', b'\r'), ('Done', paste('完成') + CTRL_ENTER + b'\r'),
-              ('Review', b'\t\t\t\r')],
+    'single': [('wait', 'ASK_ACCEPT_SINGLE'), ('send', b'\r')],
+    'multi': [('wait', 'ASK_ACCEPT_MULTI'), ('send', b' ' + DOWN + b' ' + b'\r')],
+    'other': [('wait', 'ASK_ACCEPT_OTHER'), ('send', DOWN + DOWN + b'\r'), ('wait', 'Done'),
+              ('send', paste('自定义') + b'\r'), ('wait', 'Submit'), ('send', b'\r')],
+    'note': [('wait', 'ASK_ACCEPT_NOTE'), ('send', b' n'), ('wait', 'Done'),
+             ('send', paste('备注') + b'\r'), ('wait', 'Submit'), ('send', b'\r')],
+    'text': [('wait', 'ASK_ACCEPT_TEXT'), ('send', b'\r'), ('wait', 'Done'),
+             ('send', paste('兼容旧数据👨‍👩‍👧‍👦\n继续') + CTRL_ENTER), ('wait', 'Submit'), ('send', b'\r')],
+    'discuss': [('wait', 'ASK_ACCEPT_DISCUSS'), ('send', b'?'), ('wait', 'Done'),
+                ('send', paste('讨论内容') + CTRL_ENTER), ('wait', 'Send Discuss'), ('send', b'\r')],
+    'three': [('wait', 'ASK_ACCEPT_THREE_1'), ('send', b'\r'), ('wait', 'ASK_ACCEPT_THREE_2'),
+              ('send', b' ' + DOWN + b' ' + b'\r'), ('wait', 'ASK_ACCEPT_THREE_3'), ('send', b'\r'),
+              ('wait', 'Done'), ('send', paste('完成') + CTRL_ENTER + b'\r'), ('wait', 'Review'),
+              ('send', b'\t\t\t\r')],
+    'unanswered': [('wait', 'ASK_ACCEPT_UNANSWERED'), ('send', b'\r'),
+                   ('wait', 'Answer this question first.'), ('send', ESC)],
+    'blanktext': [('wait', 'ASK_ACCEPT_BLANKTEXT'), ('send', b'\r'), ('wait', 'Done'),
+                  ('send', CTRL_ENTER), ('wait', 'Enter a non-blank answer.'), ('send', ESC), ('send', ESC)],
+    'badedit': [('wait', 'ASK_ACCEPT_BADEDIT'), ('send', b'\r'), ('wait', 'Done'),
+                ('send', paste('safe')), ('send', paste('\u202eBAD')), ('wait', 'Text contains unsupported characters.'),
+                ('absent', 'BAD'), ('send', ESC), ('send', ESC)],
+    'cancel-edit': [('wait', 'ASK_ACCEPT_CANCELEDIT'), ('send', b'\r'), ('wait', 'Done'),
+                    ('send', paste('draft')), ('send', ESC), ('send', ESC)],
+    'cancel-review': [('wait', 'ASK_ACCEPT_REVIEW_1'), ('send', b'\r'), ('wait', 'ASK_ACCEPT_REVIEW_2'),
+                      ('send', b'\r'), ('wait', 'Review'), ('send', ESC)],
+    'reload-gate': [('wait', 'ASK_ACCEPT_RELOAD'), ('send', b'/reload'), ('send', b'\r')],
+    'new-gate': [('wait', 'ASK_ACCEPT_NEW'), ('send', b'/new'), ('send', b'\r')],
+    'quit-gate': [('wait', 'ASK_ACCEPT_QUIT'), ('send', b'/quit'), ('send', b'\r')],
 }
+POST = {'reload-gate': (b'/reload\r', 'Reloaded'), 'new-gate': (b'/new\r', 'New session started'), 'quit-gate': (b'/quit\r', None)}
 
 
 def run(case, entry, evidence):
@@ -76,6 +96,7 @@ def run(case, entry, evidence):
             fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', 32, 100, 0, 0))
             wait_for(b'ASK_ACCEPT_READY')
             os.write(fd, (case + '\r').encode())
+            start = len(output)
             for op, value in STEPS[case]:
                 if op == 'wait':
                     wait_for(value.encode())
@@ -87,6 +108,17 @@ def run(case, entry, evidence):
                     assert value.encode() not in output[mark:], (case, value, bytes(output[mark:][-2000:]))
             wait_for(f'ASK_ACCEPT_{case}_DONE'.encode())
             wait_for(f'ASK_ACCEPT_{case}_TURN_DONE'.encode())
+            if case in POST:
+                command, marker = POST[case]
+                if case == 'reload-gate':
+                    assert b'Reloaded' not in output[start:]
+                elif case == 'new-gate':
+                    assert b'New session started' not in output[start:]
+                os.write(fd, command)
+                if marker is None:
+                    wait_exit()
+                else:
+                    wait_for(marker.encode())
             if evidence:
                 (evidence / f'{case}.ansi').write_bytes(bytes(output))
             print(f'accept {case}: PASS', flush=True)
