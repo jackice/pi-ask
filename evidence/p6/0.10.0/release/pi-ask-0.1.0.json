@@ -1,0 +1,77 @@
+{
+  "_id": "@jackice/pi-ask@0.1.0",
+  "_rev": "2-866c0625025c01a309819d05939d54bb",
+  "name": "@jackice/pi-ask",
+  "dist-tags": {
+    "latest": "0.1.0"
+  },
+  "versions": [
+    "0.0.0-stage",
+    "0.1.0"
+  ],
+  "time": {
+    "created": "2026-12-03T09:46:20.922Z",
+    "modified": "2026-12-03T09:49:29.146Z",
+    "0.0.0-stage": "2026-12-03T09:46:20.922Z",
+    "0.1.0": "2026-12-03T09:49:28.982Z"
+  },
+  "description": "A terminal questionnaire tool for Pi 1.7.0. It is available only in an interactive Pi session and cannot authorize commands. Answers are visible to the model and may be retained in session history.",
+  "maintainers": [
+    "jackice <275500122@qq.com>"
+  ],
+  "readmeFilename": "README.md",
+  "license": "MIT",
+  "_contentLength": 4306,
+  "pi": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  },
+  "dist": {
+    "shasum": "46c4b2afc480a9ce901ac1d0c32e79dcac7fa89a",
+    "tarball": "https://registry.npmjs.org/@jackice/pi-ask/-/pi-ask-0.1.0.tgz",
+    "fileCount": 19,
+    "integrity": "sha512-ARYVea1IjHZ5u9wgcrtvsuafs3QIYDLeDDBkkyo6nFj9cjyV6DUFVu1xDbDBWCb8TsygjVLn1sKoBnjQux2Bog==",
+    "signatures": [
+      {
+        "sig": "MEUCIFvGlksXjAsEzjG6P7rvzccvBx28gyhaIJ/GFkWHwpaGAiEAjV4CZ/ZkLkzIYy8ESGHN+QivtNQZMTikXmtcfqF4ne0=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+        "sig": "MEYCIQCfTmZuTLKLxaPU5lRudr7VXF1vEgIUbJErUBlmb9CGJAIhALcY1MU2sG5tZ2RzWWsgMi51awO8EjIbFdbjL1N2kKno"
+      }
+    ],
+    "unpackedSize": 88082
+  },
+  "main": "./dist/index.js",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "gitHead": "91bc5081db48b988c09f7f1cf659afce79726751",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "build": "tsc",
+    "test:pty": "python3 tests/pty/controller.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "0.1.0",
+  "_npmUser": "jackice <275500122@qq.com>",
+  "_npmVersion": "11.15.0",
+  "directories": {},
+  "_nodeVersion": "25.9.0",
+  "dependencies": {
+    "@jackice/pi-ui": "^0.10.0"
+  },
+  "_hasShrinkwrap": false,
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0"
+  },
+  "_npmOperationalInternal": {
+    "host": "s3://npm-registry-packages-npm-production",
+    "tmp": "tmp/pi-ask_0.1.0_1796291368883_0.04776736317173058"
+  }
+}
