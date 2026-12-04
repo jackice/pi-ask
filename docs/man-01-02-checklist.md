@@ -48,9 +48,10 @@ pi --agent-dir "$MAN/agent" -ne \
 1. 输入 `man3` 回车。出现 `MAN_SINGLE` 单题（A/B）。
 2. 按 `1` 选中 A，再回车进入 `MAN_MULTI`。
 3. 在 `MAN_MULTI`：空格选 C，`↓` 到 D，空格选 D，回车进入 `MAN_TEXT`。
-4. 在 `MAN_TEXT` 回车进入编辑；用系统中文 IME（`Ctrl+Space`）输入：
-   `兼容旧数据👨‍👩‍👧‍👦`
-   必须经过候选框上屏，不用粘贴。确认组合符/ZWJ 不拆字；`Ctrl+Enter` 保存，再回车提交。
+4. 在 `MAN_TEXT` 回车进入编辑：
+   - 中文用系统 IME（`Ctrl+Space`）输入 `兼容旧数据`，必须经过候选框上屏。
+   - emoji 用剪贴板粘贴（`Cmd+V`）输入 `👨‍👩‍👧‍👦`。Pi 1.7/1.8 的自定义组件输入会把非 BMP 字符替换成 U+FFFD；bracketed paste 路径保留原字符（A15 已覆盖）。
+   确认组合符/ZWJ 不拆字；`Ctrl+Enter` 保存，再回车提交。
 5. Review 页应显示三题答案；`Tab` 到 Submit 回车。出现 `MAN3_DONE`。
 6. 缩放：`Ctrl+b` 后按方向键调整 pane，或拖动 Ghostty 窗口边缘，缩到约 60 列再放大。卡片不崩、不双框、题干/选项仍可读。
 7. 焦点恢复：提交后在编辑器输入任意文字，确认可见并可删除。
