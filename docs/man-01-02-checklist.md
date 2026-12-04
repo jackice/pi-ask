@@ -88,7 +88,7 @@ pi --agent-dir "$MAN/agent" -ne \
 1. 输入 `man8` 回车。应看到 Q1–Q8 与 Review 标签、`1/8` 指示、每题 4 个选项与长描述。
 2. 缩到约 60 列再恢复；等待帧、首帧、Review 各截一张图，确认无重复卡片、无双边框、无背景强制覆盖。
 3. 用数字+回车逐题选择，最后在 Review 提交；确认每题摘要与选项正确。
-4. 主题：打开 Ghostty 配置（`Cmd+,` 或 `ghostty +edit-config`），临时加入：
+4. 主题：打开 Ghostty 配置（另一终端执行 `ghostty +edit-config`），临时加入：
    ```ini
    theme = catppuccin-mocha
    background-opacity = 0.85
