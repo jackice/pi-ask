@@ -1,0 +1,41 @@
+
+[Extensions]
+  dist, man8-provider.ts
+
+
+ MAN8_READY
+
+
+ man8
+
+
+Ask
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Update Available
+ New version 1.8.0 is available. Run pi update
+ Changelog: https://pi.dev/changelog
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+╭─ Ask ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 5/8 ╮
+│ Q1✓  Q2✓  Q3✓  Q4✓  [Q5]  Q6  Q7  Q8  Review                                                                                                                              ↓ │
+│   MAN_Q5                                                                                                                                                                    │
+│ > ( ) 1. A5 (Recommended)                                                                                                                                                   │
+│       Choice A with a longer description for layout pressure.                                                                                                               │
+│   ( ) 2. B5                                                                                                                                                                 │
+│       Choice B with a longer description for layout pressure.                                                                                                               │
+│   ( ) 3. C5                                                                                                                                                                 │
+│       Choice C with a longer description for layout pressure.                                                                                                               │
+│   ( ) 4. D5                                                                                                                                                                 │
+│       Choice D with a longer description for layout pressure.                                                                                                               │
+│   ( ) 5. Other (custom)                                                                                                                                                     │
+│   Go to Q1                                                                                                                                                                  │
+│   Go to Q2                                                                                                                                                                  │
+│   Go to Q3                                                                                                                                                                  │
+│   Go to Q4                                                                                                                                                                  │
+│   Go to Q5                                                                                                                                                                  │
+│   Go to Q6                                                                                                                                                                  │
+│                                                                                                                                                                             │
+╰ Enter next · Esc cancel · Tab focus · ? discuss · ↑↓ move · Space select · ←→ question · [ ] page · 1–5 select ─────────────────────────────────────────────────────────────╯
+/private/var/folders/gy/mgqndl815b70zf9p_4spxjw80000gn/T/ask-man8-5b6yebll
+↓825 W1.5k CH0.0% 1.9%/128k (auto)                                                                                                                                       faux-1

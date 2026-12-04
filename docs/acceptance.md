@@ -95,9 +95,9 @@
 | REV-01 | 独立规格与质量/安全审查，P1 ApprovalView 隔离单审，所有 blocker/high 关闭才签署 | R-spec 指出版本冲突、审批候选和 §11 等缺口；版本已改用 C；R-sec 四项经定向回归处理，R-deps 单审隔离；Linux CI、依赖替换、人工与完整追溯证据不能用审查替代。 | NOT RUN（全量签署） / R-spec、R-deps、R-sec |
 | REV-02 | T16 对相同 SHA 的本地产物、安装与审批做独立终审 | R-art 复核归档、实际解析和本地安装/回滚；R-app 重审 `unarmed` 后关闭提前 Enter 的高风险证据缺口。对应 APP-01/02、DEP-01/02、A22。 | PASS（本地终审） / R-art、R-app |
 | SRC-01 | 固定源码与构建依赖，从空目录重建两份原归档 | [源码追溯与复现](../evidence/p6/0.10.0/source-provenance.md)，[重建输出](../evidence/p6/0.10.0/source-rebuild.txt)：`pi-ui` 提交 `1c5e2414…` 与 `pi-ask` 提交 `60179744…` 经 `git archive` 导出后重建，两份 tarball 均与原件逐字节相同。本地提交未推送。 | PASS（本地提交重建） / — |
-| REV-03 | §11 完整签署：全部门禁通过，双候选有源码追溯，获授权后才可发布 | REV-02 不等于 V1 或发布批准。保留上表所有 `NOT RUN`，没有最终发布签名；源码追溯另记。 | NOT RUN / — |
-| MAN-01 | macOS Ghostty + tmux，真实 IME、缩放、焦点、审批和恢复 | 未运行。装 C 并同时启用 5 个扩展，触发固定 3 问，用 IME 输入「兼容旧数据👨‍👩‍👧‍👦」，改选/备注，缩小扩大 pane 后 Review；Esc 后立即输入、拒绝无害标记命令、`/new` 或 `/reload` 后读历史。须留脱敏 transcript/视频与签名；编辑器恢复、无持续闪动、命令不执行。 | NOT RUN / — 新增 tmux 3.8、80×24、`TERM=screen-256color` 结构检查：Ask 卡片渲染并提交成功（`tests/pty/man_tmux.py`，`evidence/p6/0.10.0/man-tmux`）。Ghostty、真实 IME、透明主题仍未跑。|
-| MAN-02 | 实机透明/普通主题和 8 问分片压力帧，卡片与底栏共存 | 未运行。在 MAN-01 同一候选上分别换主题并触发固定 8 问，录制等待到提交、compact/expanded、每题摘要，取消后立即输入；预期无双框、背景强制覆盖、闪动或重复卡片，文档审批不误批准。 | NOT RUN / — tmux 结构检查覆盖卡片与底栏共存的 80×24 基本布局；透明/普通主题与 8 问分片压力帧仍未实机跑。|
+| REV-03 | §11 完整签署：全部门禁通过，双候选有源码追溯，获授权后才可发布 | 两个包已按用户指示在签署前发布；REV-01/REV-03 仍未签署。阻塞项：MAN-01 未执行、MAN-02 仅自动化子集、DEP-03 全栈替换未做。 | NOT SIGNED / — | 不能以本地证据替代 MAN-01 人工执行。 |
+| MAN-01 | macOS Ghostty + tmux，真实 IME、缩放、焦点、审批和恢复 | 未完成。已在真实 Ghostty 窗口渲染 8 问 Ask 卡片并截图（`man-ghostty/`），但 3 问 IME 输入、缩放/焦点、审批恢复与编辑器行为未按本条执行。 | NOT RUN（仅结构截图）/ — | 需要人在 Ghostty 中执行固定 3 问、真实中文 IME、改选/备注、缩放、Esc 后输入、拒绝命令与 `/new`/`/reload`。 |
+| MAN-02 | 实机透明/普通主题和 8 问分片压力帧，卡片与底栏共存 | 真实 Ghostty 窗口：8 题各 4 选项、长描述、Q1..Q8/Review 标签与 1/8 指示正常，卡片单框、无强制背景；默认与 `catppuccin-mocha`+`background-opacity=0.85` 各留截图（`man-ghostty/`）。提交/摘要、闪动与实时主题切换未验证。 | PASS（自动化子集）/ — | 主题在本次截图中未见明显差异，需人工确认 Ghostty 主题实际生效。 |
 
 Ask 从仓库根目录用 `bash scripts/ci.sh <入口>`：`test`、`typecheck`、`build`、`test:integration`、`test:pty`、`check:deps`、`coverage`。`check` 组合类型、构建、依赖和无宿主包验收；`bench` 转发 PTY 性能参数，使用 `uv` 及固定 `pyte` 版本，参数可用 `bench --help` 查看。基准不挂在共享 CI。
 
