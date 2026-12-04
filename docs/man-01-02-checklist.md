@@ -14,7 +14,7 @@ mkdir -p agent evidence
 cat > agent/settings.json <<'JSON'
 {"approvalGate":{"mode":"always-ask","panel":true}}
 JSON
-node -e "console.log(require('@jackice/pi-ui/package.json').version)"   # 必须为 0.10.0
+node -p "JSON.parse(require('fs').readFileSync('node_modules/@jackice/pi-ui/package.json','utf8')).version"   # 0.10.0
 ```
 
 确认只装一份 UI：
