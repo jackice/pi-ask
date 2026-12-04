@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "name": "ask-dedupe.gtwpjl",
+  "dependencies": {
+    "@jackice/pi-approval-gate": {
+      "version": "0.2.2",
+      "resolved": "https://registry.npmjs.org/@jackice/pi-approval-gate/-/pi-approval-gate-0.2.2.tgz",
+      "overridden": false
+    },
+    "@jackice/pi-ask": {
+      "version": "0.1.0",
+      "resolved": "https://registry.npmjs.org/@jackice/pi-ask/-/pi-ask-0.1.0.tgz",
+      "overridden": false
+    }
+  }
+}
