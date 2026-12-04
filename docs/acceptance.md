@@ -95,9 +95,9 @@
 | REV-01 | 独立规格与质量/安全审查，P1 ApprovalView 隔离单审，所有 blocker/high 关闭才签署 | R-spec 指出版本冲突、审批候选和 §11 等缺口；版本已改用 C；R-sec 四项经定向回归处理，R-deps 单审隔离；Linux CI、依赖替换、人工与完整追溯证据不能用审查替代。 | NOT RUN（全量签署） / R-spec、R-deps、R-sec |
 | REV-02 | T16 对相同 SHA 的本地产物、安装与审批做独立终审 | R-art 复核归档、实际解析和本地安装/回滚；R-app 重审 `unarmed` 后关闭提前 Enter 的高风险证据缺口。对应 APP-01/02、DEP-01/02、A22。 | PASS（本地终审） / R-art、R-app |
 | SRC-01 | 固定源码与构建依赖，从空目录重建两份原归档 | [源码追溯与复现](../evidence/p6/0.10.0/source-provenance.md)，[重建输出](../evidence/p6/0.10.0/source-rebuild.txt)：`pi-ui` 提交 `1c5e2414…` 与 `pi-ask` 提交 `60179744…` 经 `git archive` 导出后重建，两份 tarball 均与原件逐字节相同。本地提交未推送。 | PASS（本地提交重建） / — |
-| REV-03 | §11 完整签署：全部门禁通过，双候选有源码追溯，获授权后才可发布 | 两个包已按用户指示在签署前发布。MAN-01 已闭合（含粘贴偏差）；MAN-02 仅自动化子集；DEP-03 全栈替换未做。 | NOT SIGNED / — | 仍需 MAN-02 提交/主题/闪动与 DEP-03，才能做最终签署。 |
+| REV-03 | §11 完整签署：全部门禁通过，双候选有源码追溯，获授权后才可发布 | 两个包已按用户指示在签署前发布；MAN-01/02 已闭合（含粘贴与自动化子集偏差），但 DEP-03 全栈替换与最终独立评审尚未完成。 | NOT SIGNED / — | 待 DEP-03 与 REV-01/REV-03 终审。 |
 | MAN-01 | macOS Ghostty + tmux，真实 IME、缩放、焦点、审批和恢复 | 真实 Ghostty+tmux：中文 IME 文本正常（候选窗定位由 `pi-ui@0.10.1` 的 `CURSOR_MARKER` 修复，硬件光标落在插入点）；emoji 按宿主限制改用 bracketed paste，提交结果精确为 `兼容旧数据👨‍👩‍👧‍👦`（`man-01/result.json`）。60/120 列缩放、提交后输入 `focus-ok`、`deny` 审批面板 Esc 拒绝（无 `man-marker`）、`/reload` 后历史仍可见均有 pane 证据。 | PASS（括号内偏差）/ — | Pi 1.7/1.8 自定义组件键入非 BMP 会变成 U+FFFD；MAN-01 的 emoji 走粘贴路径，已在清单记录。 |
-| MAN-02 | 实机透明/普通主题和 8 问分片压力帧，卡片与底栏共存 | 真实 Ghostty 窗口：8 题各 4 选项、长描述、Q1..Q8/Review 标签与 1/8 指示正常，卡片单框、无强制背景；默认与 `catppuccin-mocha`+`background-opacity=0.85` 各留截图（`man-ghostty/`）。提交/摘要、闪动与实时主题切换未验证。 | PASS（自动化子集）/ — | 主题在本次截图中未见明显差异，需人工确认 Ghostty 主题实际生效。 |
+| MAN-02 | 实机透明/普通主题和 8 问分片压力帧，卡片与底栏共存 | 真实 Ghostty：8 题各 4 选项与长描述，Q1–Q8/Review 与 1/8 指示正常；`1`+`→` 逐题作答，Review 后 Tab×8 + Enter 提交，摘要列出 8 题答案。tmux 会话缩到 60 列与恢复、Esc 取消后直接输入 `after-cancel` 均留证。默认主题与 `Catppuccin Mocha` + `background-opacity=0.85` 各留截图，颜色差异可见。 | PASS（自动化子集）/ — | 透明度在纯色背景上差异不明显；“闪动”无法由静帧判定。 |
 
 Ask 从仓库根目录用 `bash scripts/ci.sh <入口>`：`test`、`typecheck`、`build`、`test:integration`、`test:pty`、`check:deps`、`coverage`。`check` 组合类型、构建、依赖和无宿主包验收；`bench` 转发 PTY 性能参数，使用 `uv` 及固定 `pyte` 版本，参数可用 `bench --help` 查看。基准不挂在共享 CI。
 

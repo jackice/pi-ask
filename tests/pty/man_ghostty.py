@@ -47,10 +47,15 @@ def run(entry, evidence, theme, opacity):
                    f'-e {entry} -e {HERE / "man8-provider.ts"} --model faux')
         subprocess.run(['tmux', 'new-session', '-d', '-s', session, '-x', '100', '-y', '36', command], check=True)
         args = ['open', '-na', 'Ghostty', '--args', f'--title={tag}']
-        if theme:
-            args.append(f'--theme={theme}')
-        if opacity:
-            args.append(f'--background-opacity={opacity}')
+        if theme or opacity:
+            config = Path(f'/tmp/man-ghostty-{abs(hash(tag)) % 10000}.conf')
+            lines = []
+            if theme:
+                lines.append(f'theme = {theme}')
+            if opacity:
+                lines.append(f'background-opacity = {opacity}')
+            config.write_text('\n'.join(lines) + '\n')
+            args.append(f'--config-file={config}')
         args += ['-e', 'tmux', 'attach', '-t', session]
         subprocess.run(args, check=True)
         try:
@@ -59,10 +64,30 @@ def run(entry, evidence, theme, opacity):
             subprocess.run(['tmux', 'send-keys', '-t', session, 'man8', 'Enter'], check=True)
             wait(session, 'MAN_Q1')
             capture(tag, evidence / f'{tag}-q1.png')
-            for _ in range(4):
-                subprocess.run(['tmux', 'send-keys', '-t', session, 'Enter'], check=True)
-                time.sleep(0.4)
-            capture(tag, evidence / f'{tag}-mid.png')
+            for _ in range(8):
+                subprocess.run(['tmux', 'send-keys', '-t', session, '-l', '1'], check=True)
+                time.sleep(0.25)
+                subprocess.run(['tmux', 'send-keys', '-t', session, 'Right'], check=True)
+                time.sleep(0.25)
+            wait(session, 'Review')
+            capture(tag, evidence / f'{tag}-review.png')
+            for _ in range(8):
+                subprocess.run(['tmux', 'send-keys', '-t', session, 'Tab'], check=True)
+                time.sleep(0.15)
+            subprocess.run(['tmux', 'send-keys', '-t', session, 'Enter'], check=True)
+            wait(session, 'MAN8_DONE', timeout=30)
+            capture(tag, evidence / f'{tag}-done.png')
+            subprocess.run(['tmux', 'resize-window', '-t', session, '-x', '60', '-y', '30'], check=True)
+            time.sleep(0.6)
+            capture(tag, evidence / f'{tag}-narrow.png')
+            subprocess.run(['tmux', 'send-keys', '-t', session, '-l', 'man8'], check=True)
+            subprocess.run(['tmux', 'send-keys', '-t', session, 'Enter'], check=True)
+            wait(session, 'MAN_Q1')
+            subprocess.run(['tmux', 'send-keys', '-t', session, 'Escape'], check=True)
+            time.sleep(0.4)
+            subprocess.run(['tmux', 'send-keys', '-t', session, '-l', 'after-cancel'], check=True)
+            time.sleep(0.5)
+            capture(tag, evidence / f'{tag}-cancel-focus.png')
             (evidence / f'{tag}.pane.txt').write_text(pane(session))
             print(f'{tag}: PASS', flush=True)
         finally:
@@ -87,4 +112,4 @@ for w in list {
 }
 ''')
     run(entry, out, None, None)
-    run(entry, out, 'catppuccin-mocha', '0.85')
+    run(entry, out, 'Catppuccin Mocha', '0.85')
