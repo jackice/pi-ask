@@ -92,7 +92,7 @@ case $phase in
     npm run build
     pack_smoke
     mkdir "$work/home"
-    pi_env=(env -i "HOME=$work/home" "PATH=$work/ci/node_modules/.bin:$PATH" PI_TELEMETRY=0)
+    pi_env=(env -i "HOME=$work/home" "PATH=$work/ci/node_modules/.bin:$PATH" PI_TELEMETRY=0 PI_OFFLINE=1)
     "${pi_env[@]}" pi --version
     "${pi_env[@]}" python3 tests/pty/controller.py
     "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \

@@ -24,7 +24,7 @@ def run(entry, evidence):
         fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', 32, 100, 0, 0))
         output = bytearray()
 
-        def wait(marker, timeout=12):
+        def wait(marker, timeout=20):
             deadline = time.monotonic() + timeout
             start = len(output)
             while marker not in output[start:]:

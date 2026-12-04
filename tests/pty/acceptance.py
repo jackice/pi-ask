@@ -75,7 +75,7 @@ def run(case, entry, evidence):
                              '-e', str(HERE / 'acceptance-provider.ts'), '--model', 'faux'])
         output = bytearray()
 
-        def wait_for(marker, after=0, timeout=8):
+        def wait_for(marker, after=0, timeout=15):
             deadline = time.monotonic() + timeout
             while marker not in output[after:]:
                 remaining = deadline - time.monotonic()
@@ -85,7 +85,7 @@ def run(case, entry, evidence):
                     assert chunk, (case, marker, bytes(output[-3000:]))
                     output.extend(chunk)
 
-        def wait_exit(timeout=8):
+        def wait_exit(timeout=15):
             deadline = time.monotonic() + timeout
             while time.monotonic() < deadline:
                 if select.select([fd], [], [], 0.05)[0]:

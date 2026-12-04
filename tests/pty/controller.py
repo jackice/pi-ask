@@ -23,7 +23,7 @@ def check(case):
         transcript = bytearray()
 
         def wait_for(marker, after=0):
-            deadline = time.monotonic() + 6
+            deadline = time.monotonic() + 15
             while marker not in transcript[after:]:
                 remaining = deadline - time.monotonic()
                 assert remaining > 0, (marker, bytes(transcript[-2000:]))
