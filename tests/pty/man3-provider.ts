@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
 import { fauxAssistantMessage, fauxProvider, fauxToolCall } from '@earendil-works/pi-ai';
 
@@ -19,7 +20,9 @@ export default function (pi: ExtensionAPI): void {
         (context) => {
           const result = context.messages.filter((m) => m.role === 'toolResult')
             .filter((m) => m.toolName === 'ask').at(-1);
-          process.stderr.write(`MAN3_RESULT ${result?.content?.[0]?.text ?? ''}\n`);
+          const text = result?.content?.[0]?.text ?? '';
+          if (process.env.MAN3_RESULT_FILE) writeFileSync(process.env.MAN3_RESULT_FILE, text);
+          process.stderr.write(`MAN3_RESULT ${text}\n`);
           return fauxAssistantMessage('MAN3_DONE');
         },
       ]);
