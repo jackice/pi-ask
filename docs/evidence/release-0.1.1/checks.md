@@ -30,7 +30,9 @@ Pi 设置仅接受 `outputPad` 0/1，真实 PTY 验证这两档；渲染器单�
 
 ## 未完成项与发布约束
 
-- 本次提交的 GitHub Actions 结果需在推送后核对。
+- 源码候选提交：`c30c4f2f508d5f64e3a7542d03deeb998b6922ae`。[GitHub Actions 48694194149](https://github.com/jackice/pi-ask/actions/runs/48694194149) 的 check、coverage、test:pty 全部通过。该提交从空目录导出后，使用同一开发工具链重建的 Ask tarball 与本次产物 SHA-256 完全一致；这不等同独立冻结构建依赖验证。
 - DEP-03 全栈旧消费者原版/替换版、受候选变化影响的性能和实机人工验收、REV-01/REV-03 全量签署尚未完成。本次自动检查不将其改为 PASS。
-- 用户此前选择先补齐原发布手册全部门禁，因此在上述门禁关闭前，不执行 npm 发布或提升 `latest`。
-- npm 上现有 `latest` 为 0.1.0；0.1.1 当前仅为本地候选。未来发布须先使用 `next`，registry 复验后才提升 `latest`；pi-ui 0.11.6 已发布，不重复发布它。
+- 维护者已明确调整本次范围：按本次补丁检查结果发布 0.1.1，历史全量验收缺口单独保留；不宣称 V1 全量验收完成。
+- 已使用 `npm publish <tarball> --access public --tag next` 发布 0.1.1。registry 下载产物 SHA-256 与上述候选一致；精确版本干净安装无宿主生产依赖，提交、历史重启、取消、小窗口四项产品测试通过，之后提升 `latest`。
+- 已回读确认 `latest=0.1.1`、`next=0.1.1`，并通过 `npm install --prefer-online --ignore-scripts @jackice/pi-ask@latest` 确认安装版本为 0.1.1。发布处理、标签传播与本地 npm 元数据缓存曾短暂返回旧值；未重复发布版本。pi-ui 0.11.6 已发布，不重复发布它。
+- 发布元数据与 registry 安装依赖树见同目录 `registry.json`、`npm-ls.json`。

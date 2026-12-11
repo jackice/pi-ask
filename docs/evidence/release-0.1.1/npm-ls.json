@@ -1,0 +1,24 @@
+{
+  "name": "install",
+  "dependencies": {
+    "@jackice/pi-ask": {
+      "version": "0.1.1",
+      "resolved": "https://registry.npmjs.org/@jackice/pi-ask/-/pi-ask-0.1.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@jackice/pi-ui": {
+          "version": "0.11.6",
+          "resolved": "https://registry.npmjs.org/@jackice/pi-ui/-/pi-ui-0.11.6.tgz",
+          "overridden": false,
+          "dependencies": {
+            "get-east-asian-width": {
+              "version": "1.6.0",
+              "resolved": "https://registry.npmjs.org/get-east-asian-width/-/get-east-asian-width-1.6.0.tgz",
+              "overridden": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
