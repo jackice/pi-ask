@@ -26,7 +26,7 @@ cp -R "$root"/{src,tests,package.json,tsconfig.json,README.md,LICENSE} "$work/pr
 ln -s "$work/ci/node_modules" "$work/project/node_modules"
 cd "$work/project"
 
-unit=(tests/unit/{schema,state,controller,result,fuzz}.test.mjs)
+unit=(tests/unit/{schema,state,controller,result,fuzz,pty-contract}.test.mjs)
 integration=(tests/unit/{registration,host,history}.test.mjs)
 
 coverage() {
@@ -94,6 +94,12 @@ case $phase in
     mkdir "$work/home"
     pi_env=(env -i "HOME=$work/home" "PATH=$work/ci/node_modules/.bin:$PATH" PI_TELEMETRY=0 PI_OFFLINE=1)
     "${pi_env[@]}" pi --version
+    python3 -m venv "$work/python"
+    "$work/python/bin/python" -m pip install --disable-pip-version-check --no-deps pyte==0.8.2 wcwidth==0.2.13
+    "${pi_env[@]}" PI_EXPECT_VERSION=1.7.0 \
+      PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
+      PI_ASK_PAD_EVIDENCE="${PI_ASK_PAD_EVIDENCE:-$work/ask-pad}" \
+      "$work/python/bin/python" tests/pty/ask-pad.py
     "${pi_env[@]}" python3 tests/pty/controller.py
     "${pi_env[@]}" PI_ASK_TEST_ENTRY="$work/smoke/node_modules/@jackice/pi-ask/dist/index.js" \
       python3 tests/pty/headless.py
