@@ -15,7 +15,7 @@ for (const fields of [askManifest, uiManifest]) {
 }
 assert.deepEqual(Object.keys(askManifest.dependencies), [ui]);
 assert.deepEqual(Object.keys(uiManifest.dependencies), ['get-east-asian-width']);
-assert.equal(uiManifest.version, '0.10.0');
+assert.equal(uiManifest.version, '0.11.6');
 assert.deepEqual(askManifest.pi.extensions, [askManifest.main]);
 assert.deepEqual(readdirSync(packageDir(ask)).sort(), ['LICENSE', 'README.md', 'dist', 'package.json']);
 const productionLock = JSON.parse(readFileSync('package-lock.json', 'utf8')).packages;

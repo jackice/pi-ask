@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "gate": "A-H3E",
+  "candidate": {
+    "package": "@jackice/pi-ui",
+    "version": "0.10.2",
+    "tarball": "pi-ui/docs/evidence/artifacts/jackice-pi-ui-0.10.2.tgz",
+    "sha256": "7670bf733b0b56e64c58d1ec6d1e72b8b31d330989cfa413193757d25b0845ec"
+  },
+  "repo": "pi-ask",
+  "commit": "bc7c4358f4e352813d12948518da4ba0724eadb6",
+  "tree": "309e295adb7cc87f0e0dabe8f46c3e59695e9859",
+  "statusShort": [
+    "## main...origin/main",
+    " M package.json",
+    " M src/history.ts",
+    " M tests/unit/history.test.mjs",
+    " M tests/unit/host.test.mjs",
+    "?? docs/evidence/ecosystem-layout/ask-pad-1.7.0-p0.json",
+    "?? docs/evidence/ecosystem-layout/ask-pad-1.7.0-p1.json",
+    "?? docs/evidence/ecosystem-layout/ask-pad-1.8.0-p0.json",
+    "?? docs/evidence/ecosystem-layout/ask-pad-1.8.0-p1.json",
+    "?? docs/evidence/ecosystem-layout/candidate-0.10.2.json",
+    "?? docs/review-handoff-2026-12-04.md",
+    "?? \"evidence/p6/0.10.0/man-01/Recording 2026-12-04 at 10-59-23.mp4\"",
+    "?? evidence/p6/0.10.0/man-ghostty/MAN8-default-None-review.png",
+    "?? tests/pty/ask-pad-provider.ts",
+    "?? tests/pty/ask-pad.py"
+  ],
+  "install": "候选 tarball 解包覆盖 node_modules/@jackice/pi-ui；pnpm 仓库补 get-east-asian-width 链接",
+  "results": {
+    "tests": 67,
+    "pty": {
+      "1.7.0": "PASS",
+      "1.8.0": "PASS"
+    },
+    "changes": [
+      "src/history.ts 使用公共 Inset/outputPad",
+      "tests/unit/history.test.mjs 新增 E01 几何用例",
+      "host.test.mjs 容忍 pi-ui 既有 CURSOR_MARKER"
+    ],
+    "commands": [
+      "npm run typecheck",
+      "npm run build",
+      "npm test",
+      "python3 tests/pty/controller.py"
+    ],
+    "pad": "PASS: tests/pty/ask-pad.py pad 0/1 on 1.7.0/1.8.0; leading == pad",
+    "rerun": "2026-12-05 with final pi-ui 7670bf73"
+  },
+  "generatedAt": "2026-12-04T14:16:41.205053+00:00"
+}

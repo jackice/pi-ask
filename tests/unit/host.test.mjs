@@ -116,7 +116,7 @@ test('A14/A15 preserves Unicode editing and focus across real height and width c
   assert.ok(ui.frame().length <= 6);
   ui.key(enter);
   ui.key(paste('1?n[]中文👨‍👩‍👧‍👦\r\ne\u0301'));
-  assert.match(ui.frame().join('\n'), /é▏/u);
+  assert.match(ui.frame().join('\n'), /é(?:\u001B_pi:c\u0007)?▏/u);
   ui.focus(false);
   ui.key('X');
   ui.key(escape);
@@ -130,7 +130,7 @@ test('A14/A15 preserves Unicode editing and focus across real height and width c
   }
   ui.terminal.rows = 12;
   assert.equal(ui.host.viewportTooSmall, false);
-  assert.match(ui.frame().join('\n'), /é▏/u);
+  assert.match(ui.frame().join('\n'), /é(?:\u001B_pi:c\u0007)?▏/u);
   ui.key('\x7f');
   ui.key('\x1b[13;5u');
   assert.equal(ui.requested, false, '保存不提交');

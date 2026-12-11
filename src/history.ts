@@ -1,5 +1,5 @@
 import type { ToolDefinition } from '@earendil-works/pi-coding-agent';
-import { AskResultView, fromPiTheme, normalizeWidth, truncate, type AskResultViewModel } from '@jackice/pi-ui';
+import { AskResultView, Inset, fromPiTheme, normalizeWidth, truncate, type AskResultViewModel } from '@jackice/pi-ui';
 import type { AskOutcome } from './controller.ts';
 import type { SubmittedResult } from './result.ts';
 import { askLimits, isAskId, normalizeAnswerText, validateAskParams, type AskParamsValidation, type AskQuestion } from './schema.ts';
@@ -318,21 +318,25 @@ export const renderAskResult: ResultRenderer = (result, options, theme, context)
           status: outcome.status, questions, ...(message === undefined ? {} : { message }),
           expanded: options.expanded, framed: true,
         });
+        const pad = context.outputPad ?? 1;
+        const framed = new Inset(view, pad);
+        const fallback = new Inset({ render: (width: number) => renderFallback(width, outcome) }, pad);
         return {
           render(width) {
             try {
               // Pi 需要可变行数组；缓存及其只读行归 pi-ui 组件所有。
-              return [...view.render(width)];
+              return [...framed.render(width)];
             } catch {
-              return renderFallback(width, outcome);
+              return [...fallback.render(width)];
             }
           },
-          invalidate() { view.invalidate(); },
+          invalidate() { framed.invalidate(); },
         };
       }
     }
   } catch {
     // 无论是 JSON 损坏还是宿主传入异常对象，都不能退回原始参数或结果。
   }
-  return { render: width => renderFallback(width, outcome), invalidate() {} };
+  const fallback = new Inset({ render: (width: number) => renderFallback(width, outcome) }, context.outputPad ?? 1);
+  return { render: (width) => [...fallback.render(width)], invalidate() {} };
 };

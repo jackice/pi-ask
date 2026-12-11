@@ -3,6 +3,7 @@ import test from 'node:test';
 import { encodeAskOutcome, renderAskCall, renderAskResult } from '../../src/history.ts';
 import { encodeSubmitted } from '../../src/result.ts';
 import { validateAskParams } from '../../src/schema.ts';
+import { displayWidth } from '@jackice/pi-ui';
 
 const theme = { fg: (_tone, text) => text, bold: (text) => text };
 const args = { questions: [
@@ -140,4 +141,17 @@ test('A08 合法内容允许 JSON 空白和需要转义的文本，fallback 也�
   const content = [{ type: 'text', text: JSON.stringify({ text, status: 'discuss' }, null, 2) }];
   assert.ok(render({ content, details }).includes(text));
   assert.ok(render({ content: [{ ...content[0], text: '{"status":"discuss","text":"CLASSIFIED\\u001b"}' }] }).match(unreadable));
+});
+
+test('E01 outputPad 0/1/2/4 在历史卡片上只应用一次', () => {
+  const reordered = wire({ status: 'submitted', answers: { extra: complete.answers.extra, features: complete.answers.features } }, submitted.details);
+  for (const pad of [0, 1, 2, 4]) {
+    const lines = render(reordered, { outputPad: pad, width: 80 }).split('\n');
+    for (const line of lines) assert.equal(displayWidth(line), 80, `pad=${pad}`);
+    const border = lines[0].indexOf('╭');
+    assert.equal(border, Math.min(pad, 39), `pad=${pad}`);
+  }
+  const cancelled = render(wire({ status: 'cancelled' }, { version: 1, status: 'cancelled' }), { outputPad: 1, width: 60 }).split('\n');
+  assert.equal(cancelled[0].indexOf('Ask'), 4);
+  assert.ok(cancelled.every((line) => displayWidth(line) === 60));
 });
