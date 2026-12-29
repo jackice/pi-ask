@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runAsk } from '../../src/controller.ts';
+import { AskView } from '@jackice/pi-ui';
 import { createAskHost } from '../../src/host.ts';
 
 const enter = '\r';
@@ -324,4 +325,28 @@ test('A12 handled input errors cannot become success, and normal custom resoluti
   ui.close();
   assert.deepEqual(await pending, { status: 'failed', code: 'ui_error' });
   assert.deepEqual(ui.frame(), []);
+});
+
+test('A12 视图销毁异常不阻断关闭确认、交互结算和后续问答', async () => {
+  const original = AskView.prototype.dispose;
+  try {
+    const ui = session();
+    const pending = runAsk(ui.host, optionQuestions);
+    await ui.ready;
+    AskView.prototype.dispose = () => { throw new Error('private dispose error'); };
+    ui.key('\x1b[B');
+    ui.key(enter);
+    ui.close();
+    assert.equal(ui.requested, true);
+    assert.deepEqual(resultJson(await pending).answers.db, { selected: ['PostgreSQL'] });
+
+    const second = session();
+    const secondPending = runAsk(second.host, textQuestions);
+    await second.ready;
+    second.remove();
+    assert.deepEqual(await secondPending, cancelled);
+    second.reject();
+  } finally {
+    AskView.prototype.dispose = original;
+  }
 });

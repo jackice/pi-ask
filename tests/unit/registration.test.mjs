@@ -56,3 +56,14 @@ test('A11/A12 new session recovers a quarantined surface without registering ask
   assert.equal(tools.length, 1);
   assert.deepEqual(await execute(), { status: 'failed', code: 'host_error' });
 });
+
+test('A07 参数验证抛错时返回结构化 invalid，且不泄露异常内容', async () => {
+  const [tool] = boot('tui').tools;
+  const ui = { custom() { assert.fail('不应打开界面'); } };
+  const params = { questions: [{ id: 'q', question: 'Q?', type: 'text' }] };
+  Object.defineProperty(params.questions[0], 'id', { enumerable: true, get() { throw new Error('private getter error'); } });
+  const invalid = await tool.execute('fixture', params, undefined, undefined, { mode: 'tui', hasUI: true, ui });
+  assert.equal(invalid.isError, true);
+  assert.deepEqual(JSON.parse(invalid.content[0].text), { status: 'invalid', code: 'expected_object', path: 'questions' });
+  assert.doesNotMatch(invalid.content[0].text, /private getter error/);
+});
