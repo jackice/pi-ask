@@ -1,0 +1,22 @@
+{
+  "name": "@jackice/pi-ask",
+  "version": "0.1.2",
+  "dist-tags": {
+    "latest": "0.1.2",
+    "next": "0.1.2"
+  },
+  "dist.integrity": "sha512-wmlPHpSe7kJ24DCUFM1Mkui8dfyAFoKgqQ7BVK8J2Em659s2Ron5uUHGcqjVgRflnnxA6SCWMy6Sn8/3GOeMaw==",
+  "dist.shasum": "ef74397a4c7b5e094ec36ef14271c92454885927",
+  "dist.tarball": "https://registry.npmjs.org/@jackice/pi-ask/-/pi-ask-0.1.2.tgz",
+  "dependencies": {
+    "@jackice/pi-ui": "^0.11.6"
+  },
+  "time": {
+    "created": "2026-12-03T09:46:20.922Z",
+    "modified": "2026-12-29T14:31:53.959Z",
+    "0.0.0-stage": "2026-12-03T09:46:20.922Z",
+    "0.1.0": "2026-12-03T09:49:28.982Z",
+    "0.1.1": "2026-12-11T02:13:49.277Z",
+    "0.1.2": "2026-12-29T14:30:57.956Z"
+  }
+}
