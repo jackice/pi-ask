@@ -31,8 +31,11 @@ export function createAskHost(ctx: ExtensionToolContext, surface: object): AskHo
           const close = () => {
             if (closing) return;
             closing = true;
-            component?.stop();
-            done(undefined);
+            try {
+              component?.stop();
+            } finally {
+              done(undefined);
+            }
           };
           const requestRender = () => tui.requestRender();
           const interaction = attach({ done: close, requestRender });
@@ -176,13 +179,20 @@ class AskComponent {
     const live = this.live;
     this.live = undefined;
     this.focused = false;
-    live?.view.dispose();
+    try {
+      live?.view.dispose();
+    } catch {
+      // 视图释放异常不得阻断关闭确认或覆盖原始交互结果。
+    }
   }
 
   dispose(): void {
     const interaction = this.live?.interaction;
-    this.stop();
-    interaction?.dispose();
+    try {
+      this.stop();
+    } finally {
+      interaction?.dispose();
+    }
   }
 }
 

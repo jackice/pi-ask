@@ -24,7 +24,13 @@ export default function registerAsk(pi: ExtensionAPI): void {
         if (toolCtx.mode !== 'tui' || !toolCtx.hasUI) {
           return encodeAskOutcome({ status: 'unavailable', code: 'unsupported_mode' });
         }
-        const parsed = validateAskParams(params);
+        let parsed: ReturnType<typeof validateAskParams>;
+        try {
+          parsed = validateAskParams(params);
+        } catch {
+          // 读取参数时抛错的异常对象也必须返回结构化 invalid，且不回显原始错误。
+          parsed = { ok: false, code: 'expected_object', path: 'questions' };
+        }
         if (!parsed.ok) return encodeAskOutcome(parsed);
         const host = createAskHost(toolCtx, surface);
         const outcome = await runAsk(host, parsed.questions, signal);
