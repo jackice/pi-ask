@@ -1,0 +1,2 @@
+MAN8-default-None: PASS
+MAN8-Catppuccin Mocha-0.85: PASS

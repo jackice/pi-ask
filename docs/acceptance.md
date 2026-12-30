@@ -266,3 +266,23 @@ shasum -a 256 jackice-pi-ui-0.11.9.tgz jackice-pi-ask-0.1.3.tgz
 ## 回滚
 
 成对恢复 `@jackice/pi-ask@0.1.3` + `@jackice/pi-ui@0.11.9`（或更早已验证的 `0.1.2` + `0.11.8`）；先更新 `latest` dist-tag，再在生产 `~/.pi/agent/npm` 重新安装配对版本并恢复依赖范围，避免 `^0.11.10` 单边回退失配。
+
+---
+
+# 默认高度优化（2026-12-30）
+
+- 背景：80×24 下单题正文视口使用 14 行，简单问题留下较多空白。保持同尺寸高度稳定前提下，将 `AskView` 默认内容视口上限 `MAX_CONTENT_ROWS` 从 16 收紧为 10。
+- 尺寸变化：40×12 保持内容 2 行 / 总高 6；80×24 内容 14 → 10、总高 18 → 14；120×40 与 240×60 内容 16 → 10、总高 20 → 14。
+- 代码提交：pi-ui `9b1c90d`（含 RED 失败测试与 contentRows 回归）与 `b793359`（版本/changelog）；pi-ask `5816611`（候选升级、paging 场景适配、证据）。
+- 候选与发布：
+  - `@jackice/pi-ui@0.11.11`，tarball SHA-256 `5cc63f07b0e8a772c1a25269f1bb828c98bb85fbcc5deaed7708d5157331fa14`，integrity `sha512-FZdpilkuBVmwEhofMP3HjNE1hS1ePNTt1qtLq821p16JGojXw8TKKZwT06wAGMHJru7LlzScRTUyJxefOuWg4A==`，发布时间 `2026-12-30T03:28:33.466Z`。
+  - `@jackice/pi-ask@0.1.5`，tarball SHA-256 `4df8e32e893bdedb9e916042b2c94395c3fd5ec35d124b29f56d38b053f6df9d`，依赖 `@jackice/pi-ui ^0.11.11`，integrity `sha512-qssNkEvTAwliRKyePKzskPdDnyAhZjHcaMr3pjhK7WFkolutRN6uH24hbGSGPHnAhSFRmF1WcB/flikiKQpcVA==`，发布时间 `2026-12-30T03:33:04.873Z`。
+- 生产接入：`pi update npm:@jackice/pi-ask` 由 0.1.4 升至 0.1.5；生产解析 `@jackice/pi-ask@0.1.5` + `@jackice/pi-ui@0.11.11`，`npm ls --depth=0` 无 invalid/missing，生产 dist 中 `MAX_CONTENT_ROWS = 10`。
+- 验证：
+  - pi-ui：typecheck / build PASS，394 单测、71 兼容测试 PASS。
+
+  - pi-ask：78 单测、`ci.sh check`、`ci.sh coverage`、`ci.sh test:pty` 全部 PASS（Pi 1.7.0 候选）。
+  - 适配 `tests/pty/acceptance.py` `paging` 场景：10 行视口初始自动跟随选项区，改为先确认 `DESC_END` 可见，再以 `[`/`]` 往返验证 `DESC_01` 与 `DESC_END`。
+  - 生产入口复验：`product.py`、`acceptance.py paging review-edit review-missing`、`man_ghostty.py` 全部 PASS；默认主题与 Catppuccin 0.85 的 14 行帧截图归档于 `evidence/ux-v1.0/man-ghostty-0.1.5/`。
+- 证据：`evidence/ux-v1.0/candidate-sha256-0.1.5.txt`、`ci-check-0.1.5.txt`、`ci-coverage-0.1.5.txt`、`ci-test-pty-0.1.5.txt`、`prod-entry-0.1.5.txt`、`man-ghostty-production-0.1.5.txt`。
+- 回滚：成对恢复 `@jackice/pi-ask@0.1.4` + `@jackice/pi-ui@0.11.10`（更高层回退 `0.1.3` + `0.11.9`）。
