@@ -1,0 +1,18 @@
+/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.11.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 1s
+
+> @jackice/pi-ask@0.1.5 typecheck
+> tsc --noEmit
+
+
+> @jackice/pi-ask@0.1.5 build
+> tsc
+
+Ask source/declaration boundaries and emitted runtime imports: PASS
+
+up to date in 101ms
+
+added 3 packages in 110ms
+Frozen production-only install, Ask entry, and all pi-ui exports: PASS

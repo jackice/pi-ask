@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 - 2026-12-30
+
+- Requires `@jackice/pi-ui` `^0.11.11` so the live Ask panel uses a 10-row content viewport cap (80×24 frame 18 → 14 lines) while keeping height stable.
+- Update candidate verification to pi-ui `0.11.11`.
+
 ## 0.1.4 - 2026-12-30
 
 - Requires `@jackice/pi-ui` `^0.11.10` so two-line help displays primary actions first and secondary hints or errors second.
