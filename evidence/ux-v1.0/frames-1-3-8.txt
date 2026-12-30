@@ -1,0 +1,383 @@
+### initial (80x24)
+╭─ Ask ──────────────────────────────────────────────────────────── 0 selected ╮
+│                                                                              │
+│   Question q1?                                                               │
+│ > [ ] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Submit                                                                     │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select                                                                   │
+╰ Enter submit · Esc cancel · Space toggle · ↑↓ move · Tab action · ? discuss ─╯
+
+### initial (40x12)
+Ask                           0 selected
+                                       ↓
+  Question q1?
+> [ ] 1. Alpha (Recommended)
+Space toggle · 1–4 · ? · [ ]
+Enter submit · Esc cancel · ↑↓ · Tab
+
+### initial (80x24)
+╭─ Ask ────────────────────────────────────────────────────── 1/3 · 0 selected ╮
+│ [Q1]  Q2  Q3                                                                 │
+│   Question q1?                                                               │
+│ > [ ] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select · ? discuss                                                       │
+╰ Enter next · Esc cancel · Space toggle · ↑↓ move · ←→ question · Tab action ─╯
+
+### initial (80x24)
+╭─ Ask ────────────────────────────────────────────────────── 1/3 · 0 selected ╮
+│ [Q1]  Q2  Q3                                                                 │
+│   Question q1?                                                               │
+│ > [ ] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select · ? discuss                                                       │
+╰ Enter next · Esc cancel · Space toggle · ↑↓ move · ←→ question · Tab action ─╯
+
+### after number select (80x24)
+╭─ Ask ────────────────────────────────────────────────────── 1/3 · 1 selected ╮
+│ [Q1✓]  Q2  Q3                                                                │
+│   Question q1?                                                               │
+│ > [x] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ n add note · 1–4 select · ? discuss                                          │
+╰ Enter next · Esc cancel · Space toggle · ↑↓ move · ←→ question · Tab action ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 2/3 ╮
+│ Q1✓  [Q2]  Q3                                                                │
+│   Question q2?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 3/3 ╮
+│ Q1✓  Q2✓  [Q3]                                                               │
+│   Question q3?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Review                                                                     │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select · Space toggle · ? discuss                                        │
+╰ Enter review · Esc cancel · ↑↓ select · ←→ question · Tab action ────────────╯
+
+### after Enter (80x24)
+╭─ Ask ───────────────────────────────────────────────── Review · 3/3 answered ╮
+│ Q1✓  Q2✓  Q3✓                                                                │
+│ > 1. Question q1?                                                            │
+│   ✓ Alpha                                                                    │
+│   2. Question q2?                                                            │
+│   ✓ Alpha                                                                    │
+│   3. Question q3?                                                            │
+│   ✓ Alpha                                                                    │
+│   Submit answers                                                             │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰ Enter edit · Esc cancel · Tab submit · ↑↓ move · ← back · ? discuss ─────────╯
+
+### initial (40x12)
+Ask                     1/3 · 0 selected
+[Q1]  Q2  Q3                           ↓
+  Question q1?
+> [ ] 1. Alpha (Recommended)
+↑↓ · ←→ · Tab · 1–4 · ? · [ ]
+Enter next · Esc cancel · Space toggle
+
+### initial (80x24)
+╭─ Ask ────────────────────────────────────────────────────── 1/8 · 0 selected ╮
+│ [Q1]  Q2  Q3  Q4  Q5  Q6  Q7  Q8                                             │
+│   Question q1?                                                               │
+│ > [ ] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select · ? discuss                                                       │
+╰ Enter next · Esc cancel · Space toggle · ↑↓ move · ←→ question · Tab action ─╯
+
+### initial (80x24)
+╭─ Ask ────────────────────────────────────────────────────── 1/8 · 0 selected ╮
+│ [Q1]  Q2  Q3  Q4  Q5  Q6  Q7  Q8                                             │
+│   Question q1?                                                               │
+│ > [ ] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select · ? discuss                                                       │
+╰ Enter next · Esc cancel · Space toggle · ↑↓ move · ←→ question · Tab action ─╯
+
+### after number select (80x24)
+╭─ Ask ────────────────────────────────────────────────────── 1/8 · 1 selected ╮
+│ [Q1✓]  Q2  Q3  Q4  Q5  Q6  Q7  Q8                                            │
+│   Question q1?                                                               │
+│ > [x] 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   [ ] 2. Beta                                                                │
+│   [ ] 3. Gamma                                                               │
+│   [ ] 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ n add note · 1–4 select · ? discuss                                          │
+╰ Enter next · Esc cancel · Space toggle · ↑↓ move · ←→ question · Tab action ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 2/8 ╮
+│ Q1✓  [Q2]  Q3  Q4  Q5  Q6  Q7  Q8                                            │
+│   Question q2?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 3/8 ╮
+│ Q1✓  Q2✓  [Q3]  Q4  Q5  Q6  Q7  Q8                                           │
+│   Question q3?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 4/8 ╮
+│ Q1✓  Q2✓  Q3✓  [Q4]  Q5  Q6  Q7  Q8                                          │
+│   Question q4?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 5/8 ╮
+│ Q1✓  Q2✓  Q3✓  Q4✓  [Q5]  Q6  Q7  Q8                                         │
+│   Question q5?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 6/8 ╮
+│ Q1✓  Q2✓  Q3✓  Q4✓  Q5✓  [Q6]  Q7  Q8                                        │
+│   Question q6?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 7/8 ╮
+│ Q1✓  Q2✓  Q3✓  Q4✓  Q5✓  Q6✓  [Q7]  Q8                                       │
+│   Question q7?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Next                                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Space toggle · ? discuss                                                     │
+╰ Enter next · Esc cancel · ↑↓ select · ←→ question · Tab action · 1–4 select ─╯
+
+### after Enter (80x24)
+╭─ Ask ─────────────────────────────────────────────────────────────────── 8/8 ╮
+│ Q1✓  Q2✓  Q3✓  Q4✓  Q5✓  Q6✓  Q7✓  [Q8]                                      │
+│   Question q8?                                                               │
+│ > ( ) 1. Alpha (Recommended)                                                 │
+│       First option                                                           │
+│   ( ) 2. Beta                                                                │
+│   ( ) 3. Gamma                                                               │
+│   ( ) 4. Other (custom)                                                      │
+│   Review                                                                     │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ 1–4 select · Space toggle · ? discuss                                        │
+╰ Enter review · Esc cancel · ↑↓ select · ←→ question · Tab action ────────────╯
+
+### after Enter (80x24)
+╭─ Ask ───────────────────────────────────────────────── Review · 8/8 answered ╮
+│ Q1✓  Q2✓  Q3✓  Q4✓  Q5✓  Q6✓  Q7✓  Q8✓                                     ↓ │
+│ > 1. Question q1?                                                            │
+│   ✓ Alpha                                                                    │
+│   2. Question q2?                                                            │
+│   ✓ Alpha                                                                    │
+│   3. Question q3?                                                            │
+│   ✓ Alpha                                                                    │
+│   4. Question q4?                                                            │
+│   ✓ Alpha                                                                    │
+│   5. Question q5?                                                            │
+│   ✓ Alpha                                                                    │
+│   6. Question q6?                                                            │
+│   ✓ Alpha                                                                    │
+│   7. Question q7?                                                            │
+│   ✓ Alpha                                                                    │
+│ [ ] page                                                                     │
+╰ Enter edit · Esc cancel · Tab submit · ↑↓ move · ← back · ? discuss ─────────╯
+
+### initial (40x12)
+Ask                     1/8 · 0 selected
+[Q1]  Q2  Q3  Q4  Q5  Q6  Q7  Q8       ↓
+  Question q1?
+> [ ] 1. Alpha (Recommended)
+↑↓ · ←→ · Tab · 1–4 · ? · [ ]
+Enter next · Esc cancel · Space toggle

@@ -115,3 +115,96 @@ uv run --no-project --with pyte==0.8.2 python scripts/test-approval.py \
 ```
 
 A22 复现用 `uv run --no-project --with pyte==0.8.2 python scripts/test-install.py "$pi" "$out" "$ask" "$ui" "$prompt" "$old_ui" "$width"`；`$out` 须不存在，后五个参数的版本/哈希见 [`raw/artifacts.json`](../evidence/p6/0.10.0/raw/artifacts.json)。预期输出 `T15 / A22: exact local install, interactive ask, uninstall/reload, rollback and native history PASS`。
+---
+
+# Pi Ask UI/UX V1.0 验收记录（2026-12-30）
+
+状态：本地候选 `@jackice/pi-ui@0.11.9` + `@jackice/pi-ask@0.1.3` 的单元、类型、边界、打包、真实 Pi 1.7.0/1.9.1 PTY、tmux 结构、ask-pad 0/1 与性能采样通过；独立评审 P0=0、P1=0（发现项已关闭）。**未执行真实 Ghostty GUI/IME/透明主题人工验收、供应商 B12 和本轮 B01/B02 cold/RSS 复采样；未 push、未发布 npm。** 上文 V1.1 记录保留为历史证据。
+
+## 版本、候选与证据
+
+| 项目 | 记录 |
+|---|---|
+| 计划基线 | `dotfiles/docs/pi-ask/pi-ask-ui-ux-refinement-implementation-plan-v1.0.md` |
+| pi-ask 源码 | 基线 `b45860e837d2f47d9a93f944e7ae9459bdb0a2fc`；实现提交 `08142d3be074c48e5eaa38bafcbbbab62ce4d987`；候选版本 0.1.3，生产依赖 `@jackice/pi-ui ^0.11.9` |
+| pi-ui 源码 | 基线 `731eb5d0e9cf31a3b9200a9064012554571c9f0e`；实现提交 `bd4b17364cc0dce01062dc62a3b0f87d316a7464`；候选版本 0.11.9 |
+| pi-ask 候选归档 | [`jackice-pi-ask-0.1.3.tgz`](../evidence/ux-v1.0/artifacts/jackice-pi-ask-0.1.3.tgz) SHA-256 `29fde9f86ccb605adae472de82c8134677b21d851aace554ccb1b4bb9cdbd244` |
+| pi-ui 候选归档 | [`jackice-pi-ui-0.11.9.tgz`](../evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.9.tgz) SHA-256 `c31add03e12745172b71b16e86e4b7ca65774ee2d384e1915ef7eea537ea4587` |
+| 环境 | Darwin arm64、Node v25.9.0、Pi 1.7.0（CI/候选隔离安装）与 Pi 1.9.1（`/Users/jackice/.bun/bin/pi`，隔离 HOME + wrapper 预置 `radiusIntroShown` 跳过首次 Radius 引导弹窗） |
+| 候选哈希清单 | [`candidate-sha256.txt`](../evidence/ux-v1.0/candidate-sha256.txt) |
+
+## 执行命令与结果
+
+| 命令 / 范围 | 结果 | 证据 |
+|---|---|---|
+| pi-ui `npm run typecheck`、`npm test`、`npm run test:compat`、`npm run build` | PASS；391 单测、71 兼容测试 | 本轮执行日志 |
+| pi-ask `npm run typecheck`、`npm test` | PASS；78 单测 | 本轮执行输出 |
+| `bash scripts/ci.sh check` | PASS；模板检查、构建、依赖边界、无宿主 pack smoke 与全部 pi-ui exports | [`ci-check.txt`](../evidence/ux-v1.0/ci-check.txt) |
+| `bash scripts/ci.sh coverage` | PASS；核心 97.51% 行 / 87.84% 分支，适配器门限通过 | [`ci-coverage.txt`](../evidence/ux-v1.0/ci-coverage.txt) |
+| `bash scripts/ci.sh test:pty`（Pi 1.7.0，候选 tarball 隔离安装） | PASS；controller/headless/product/acceptance（新增 `review-edit`、`review-missing`）/history/session/duplicate/a11/a18/resume/a10 | [`ci-test-pty.txt`](../evidence/ux-v1.0/ci-test-pty.txt) |
+| 精确候选 tarball 安装（Pi 1.7.0） | PASS；product、acceptance（含新增 Review 场景）、history | [`final-candidate-1.7.0.txt`](../evidence/ux-v1.0/final-candidate-1.7.0.txt)、[`pty-1.7.0/`](../evidence/ux-v1.0/pty-1.7.0/) |
+| Pi 1.9.1 隔离安装 + `radiusIntroShown` wrapper | PASS；controller/headless/product/acceptance/history/session/duplicate/a11/a18/resume/a10 | [`pi-1.9.1-pty.txt`](../evidence/ux-v1.0/pi-1.9.1-pty.txt)、[`wrapper`](../evidence/ux-v1.0/pi-1.9.1-wrapper-pi.sh) |
+| `python3 tests/pty/man_tmux.py`（Pi 1.7.0 候选，真实 tmux 80×24） | PASS；Ask 卡片、`Enter submit` 与提交可见 | [`tmux-1.7.0.txt`](../evidence/ux-v1.0/tmux-1.7.0.txt)、[`tmux-card.txt`](../evidence/ux-v1.0/tmux-1.7.0/tmux-card.txt) |
+| `uv run --no-project --with pyte==0.8.2 python tests/pty/ask-pad.py` | PASS；outputPad 0/1 前导空格 0/1 | [`ask-pad.txt`](../evidence/ux-v1.0/ask-pad.txt) |
+| 1/3/8 题与 40×12 帧 | PASS；无 `Go to`，1/3/8 Review 标题显示 `answered`，正常/窄窗帧留存 | [`frames-1-3-8.txt`](../evidence/ux-v1.0/frames-1-3-8.txt) |
+| 性能（见下表） | PASS；B03/B04/B05/B06/B07/B08/B09 | 见下 |
+
+## 性能样本（Pi 1.7.0 + 候选 tarball，同一环境）
+
+| 指标 | 实测 / 门限 | 证据 |
+|---|---|---|
+| B03/B09 组件布局与高度 | 76 fixtures，failed 0；四尺寸高度固定 | [`perf-component-layout.json`](../evidence/ux-v1.0/perf-component-layout.json) |
+| B04 活跃/历史复用 | 268 组，worst p95 `1.531 ms`（limit 10 ms） | [`perf-reuse-b04.json.zst`](../evidence/ux-v1.0/perf-reuse-b04.json.zst) |
+| B05 PTY 键入到正确帧 | 313 次，p95 `11.405 ms`（≤16 ms） | [`perf-pty-keys.json`](../evidence/ux-v1.0/perf-pty-keys.json) |
+| B06 初始化到完整首帧 | 24 次，p95 `21.155 ms`（≤50 ms） | 同上 |
+| B07 清理与堆 | 10×100 次混合后 delta `108,088 B`（≤2 MiB），末五批相邻差 `[7976,23392,-5360,2800]`；pass | [`perf-component-gc.json`](../evidence/ux-v1.0/perf-component-gc.json) |
+| B08 空闲资源 | 60 秒 A/B 采样无扩展 timer/listener 残留，pass | [`perf-pty-idle.json`](../evidence/ux-v1.0/perf-pty-idle.json) |
+| B09 同尺寸高度 | `perf-pty-keys.json` 的 `height.pass=true`；各尺寸固定行数 | [`perf-pty-keys.json`](../evidence/ux-v1.0/perf-pty-keys.json) |
+
+未重跑：B01/B02 cold/RSS 采样；B12 真实供应商；真实 Ghostty GUI 截图、硬件光标与 IME 候选窗人工验收；透明 Catppuccin 实机主题观感。以上不宣称通过。
+
+## UX01–UX18 对照
+
+| ID | 结论 | 证据摘要 |
+|---|---|---|
+| UX01 / A14 | PASS | `frames-1-3-8.txt` 无 `Go to`；state/host/pi-ui 单题无 1/1、多题只读进度、唯一主操作；8 题无逐题跳转行 |
+| UX02 / A01/A16 | PASS | state A01/U01/U02 + host U02/U05 + Pi PTY `single`/`keys`；Tab 一步主操作、Shift+Tab 返回 |
+| UX03 / A02 | PASS | state A02/A05、host 多选/备注、PTY `multi`/`note`/`other`；空集 required、重复数字不反选 |
+| UX04 / A03 | PASS | state A03/U01 + host A16 空 header、真实 ←/→；PTY `three`/`review-edit`/`review-missing` |
+| UX05 / A03 | PASS | state Review 初始聚焦首个未答、Tab→Submit、显式 Enter；host/PTY 覆盖不默认 Submit |
+| UX06 / A03 | PASS | state U01（单/多选/Text/Note/Other/Discuss 保持标记）、host A05/A16、PTY `review-edit`/`review-missing` 修改确认回 Review 原题 |
+| UX07 / A04 | PASS | state U01/U05；PTY `review-missing` 跳过 Q2 后 Submit 定位 Q2，修复回 Review，再显式 Submit |
+| UX08 / A05 | PASS | state U02 + host U02/U08（非焦点 Note 行、`n add/edit note`、不可见首键只 reveal）；PTY `note`/`keys` |
+| UX09 / A05 | PASS | state A02/A05/U02、host U09 Remove Other 可见/可聚焦与提交保余项、PTY `other` |
+| UX10 / A06 | PASS | state A06、host A06/A21、PTY `discuss`；保存与发送分离、重复 Enter 不发送 |
+| UX11 / A15/A16 | PASS（unit/PTY）；Mac IME NOT RUN | state A08/A15/A16、host A08/A15/A16、PTY `unicode`/`text`；真实中文 IME/Kitty 实机未跑 |
+| UX12 / A14/B09 | PASS | pi-ui 0/1/2 列、20×8、四尺寸固定高度；host A14 resize 新提示；PTY `resize`/`paging` |
+| UX13 / A14/A16 | PASS（unit/snapshot）；实机主题 NOT RUN | pi-ui 主题契约/快照/安全清洗；plain/semantic tone 测试；透明 Catppuccin Ghostty 实机未跑 |
+| UX14 / A16 | PASS | host A16 翻页首键 reveal、U08 `n` reveal、state；PTY `paging` |
+| UX15 / A10–A12/A20 | PASS | controller/host 关闭与异常隔离测试、PTY controller/a10/a11/session/resume、B07 清理 pass |
+| UX16 / A17/A18/A21 | PASS（自动化）；实机 NOT RUN | history/session/product PTY、a18 共存、ask-pad outputPad 0/1（见 `ask-pad.txt`）；静态历史不受 AskView 改动，审批真实面板沿用历史证据 |
+| UX17 / A19/A22/A23 | PASS | `ci.sh check` pack smoke、headless/duplicate PTY；候选安装与卸载沿用 `test-install.py` 未改；无 peer/宿主机运行时依赖 |
+| UX18 / A20/A24/B04/B05/B07/B08/B09 | PASS（性能子集）；B01/B02/B12 NOT RUN | 见性能表；折行缓存仍为 2，缓存/主题复用断言通过 |
+
+## 独立评审与关闭
+
+- 独立只读 reviewer：**P0 = 0，P1 = 2，P2 = 2，P3 = 3**；评审范围覆盖两仓库实现、测试、CI/脚本与计划边界，未发现不可达焦点、误提交、`returnToReview` 泄漏、`viewModel` 复用过期或 VM 字段破坏。
+- P1-1（`scripts/ci.sh` 未复制 CHANGELOG 导致 pack-smoke 失败）：已修 `scripts/ci.sh:25` 与 `scripts/test-candidate.sh:14`；复跑 `ci.sh check`、`ci.sh test:pty` PASS（见上方日志）。
+- P1-2（新候选 tarball 被全局 `*.tgz` 忽略，干净检出缺失）：已在 `.gitignore` 增加两个候选包的 negation；两 tarball 现随本提交纳入，`candidate-sha256.txt` 校验一致。
+- P2-3（题干折行仅续行可见时导航槽重复预览）：`views/ask.ts` 改为仅题干整行滚出视窗才显示预览；新增 ask-view 回归测试。
+- P2-4（64 列也触发帮助全量缩写）：紧凑缩写现在只在终端 `width < 64` 启用；64 列保留完整含义，新增 ask-view 回归测试。
+- P3-1（40 列多行编辑帮助首/次行）：主行填充改为不满宽即换行，40 列现输出 `Ctrl+Enter save · Esc discard` / `Tab Done · Enter newline`，新增断言。
+- P3-2（Remove Other 用例未断言提交保留余项）：host U09 改为提交并断言 `{ selected: ['SQLite'] }`。
+- P3-3（验收文档缺口）：本节补齐 UX01–UX18 与证据索引；P0/P1 关闭证据为上述最终 `ci.sh` 日志、候选 tarball 安装日志与 pi-ui 391 测试。
+
+## 候选安装与回滚
+
+```sh
+# 在隔离目录安装候选（不安装 pi-ui/pi-tui 作为 peer）
+npm install --ignore-scripts --no-audit --no-fund \
+  ./jackice-pi-ui-0.11.9.tgz ./jackice-pi-ask-0.1.3.tgz
+# 核对解析与哈希
+shasum -a 256 jackice-pi-ui-0.11.9.tgz jackice-pi-ask-0.1.3.tgz
+```
+
+回滚：记录当前生产解析版本后，成对恢复到已验证的上一发布组合 `@jackice/pi-ask@0.1.2` + `@jackice/pi-ui@0.11.8`；旧 Session 历史与 `details.version=1` 不变，无需迁移或清理配置。若只回退 pi-ask 会出现 `^0.11.9` 依赖不满足，禁止单边回滚新 pi-ask。尚未 push 或执行 npm 发布；发布需维护者另行授权。

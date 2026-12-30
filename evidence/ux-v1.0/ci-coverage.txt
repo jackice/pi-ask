@@ -1,0 +1,173 @@
+/Users/jackice/dev/src/github.com/jackice/pi-ask/evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.9.tgz: OK
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 132 packages in 1s
+== core coverage (line >= 95%, branch >= 90% per file) ==
+✔ A10 在 show 前同步占用同一 surface；无排队且不同 surface 可独立结算 (1.338042ms)
+✔ A09/A12 提交和取消只请求关闭一次；释放与交付都等待实际关闭 (0.150625ms)
+✔ A09 已 Abort 不展示；注册时发现的 Abort 也原样拒绝且不占用 surface (0.270167ms)
+✔ A09 pending factory 取得 done 后只关闭一次，不接受输入并等待宿主确认 (0.089125ms)
+✔ A09 pending factory 在 Abort 后拒绝可直接清理，并忽略晚到的 factory (0.103042ms)
+✔ A09 提交前复核已可见的 Abort，即使控制器监听器还没运行 (0.073459ms)
+✔ A09 编辑态和 Review 态 Abort 不交付草稿，关闭确认前仍占用 surface (0.57675ms)
+✔ A09 宿主正因 Abort 移除组件时保留 reason，且不用 done 恢复旧界面 (0.087458ms)
+✔ A11/A12 主动 dispose 独立结算；旧 Promise 拒绝或 resolve 不干扰新 lease (0.166416ms)
+✔ A11 shutdown 可终止尚未挂载和编辑中的问答，不把退出当成编辑取消 (0.094417ms)
+✔ A12 show 在 factory 前 throw/reject 可释放；晚到 factory 不得操作宿主 (0.072125ms)
+✔ A12 factory 后 throw/reject 或 done throw 都隔离 surface，须由宿主明确恢复 (0.198416ms)
+✔ A09/A12 Abort 保留原始 reason，关闭失败仍隔离 surface (0.077916ms)
+✔ A12 非终态改变只请求一次渲染；渲染和组件异常走同一关闭路径 (0.144ms)
+✔ A20 混合执行 1008 次终止，清除 listener、视图状态和 lease (8.36175ms)
+✔ A08 10,000 个非法/边界参数不抛出，成功结果不含控制序列或 bidi (43.29575ms)
+✔ A08 深层对象与污染键不会导致异常或默认选择 (0.198583ms)
+✔ A08 10,000 份随机答案编码不抛出，输出不含控制序列 (5.897958ms)
+✔ A08 1,000 份损坏历史只产生安全文本，不执行控制序列 (6.004792ms)
+✔ A02/A05 保留 Other 语义，并按索引排序选项与备注 (0.896875ms)
+✔ A04 拒绝缺答、越界、重复选项及未选选项的备注 (0.436083ms)
+✔ A07 拒绝超限字段与超限结果而不截断内容 (0.195625ms)
+✔ A07 编辑预算允许未答题，且与提交共享转义后的 32 KiB 边界 (0.91125ms)
+✔ A01 推荐项只作为元数据，默认题型是单选 (1.239958ms)
+✔ A07 错误定位到具体字段且不回显值 (0.285917ms)
+✔ A07 拒绝非对象外壳、错误字段类型和非法推荐，同时保留合法多选推荐 (0.406792ms)
+✔ A07 题量和 UTF-8 字段边界 (0.152333ms)
+✔ A07 JSON 整体 32767/32768/32769 字节，包括转义 (0.549209ms)
+✔ A08 拒绝控制字符、孤立 surrogate、原型字段和循环值 (0.213917ms)
+✔ A01 单题推荐不预选，数字选择、Space 切换，普通选项 Enter 显式确认 (1.715792ms)
+✔ A02/A05 多选 Enter 不改集合，Other 独立编辑及移除，取消勾选删除对应备注 (0.558875ms)
+✔ A05 单选 Other 替换选择，移除后未答；空白备注仅清除原备注 (0.214416ms)
+✔ A03/A04 左右与 Tab 导航保留草稿，Review 显式提交并定位首个未答题 (0.461625ms)
+✔ A03 重访已答单选题后直接确认，不用推荐项覆盖答案 (0.179917ms)
+✔ A06 Discuss 保存与发送分离；从 Review 返回原焦点且不污染答案 (0.120292ms)
+✔ A06 从发送讨论重新编辑后 Esc 放弃讨论，恢复原答题焦点 (0.089625ms)
+✔ A07 Other、备注及 Discuss 按 UTF-8 字节拒绝超限粘贴，保留上限原文 (0.267042ms)
+✔ A08/A15/A16 编辑按 grapheme 和行移动，粘贴仅为文本并原子拒绝非法输入 (0.227208ms)
+✔ A15 拼接后重新计算 grapheme，组合符和 ZWJ 不能留下半个字符的光标 (0.084042ms)
+✔ A07 超出结果 JSON 32 KiB 时完整保留编辑缓冲和光标，缩短到恰好上限后可确认 (2.29725ms)
+✔ A07 候选选项超预算不改选择，删减旧草稿后同一选项可选 (1.634417ms)
+✔ U01 精简焦点组：Tab 直达主操作，组环含 Remove Other，Tab 不执行动作 (0.1545ms)
+✔ U01/U05 Review 初始聚焦首个未答题，Tab 一步到 Submit，↑↓ 在题干与 Submit 间移动 (0.102583ms)
+✔ U01/U05 Review 缺答逐个定位且修改确认回到原题，只有全答显式提交才产生结果 (0.17075ms)
+✔ U01 修改模式保持返回标记：编辑取消/保存、Note、Other、Discuss 均不提前离开题目 (0.175208ms)
+✔ U02 n 仅对已选普通项生效；数字键进入 Other 编辑；Remove Other 仅在存在时可聚焦 (0.102708ms)
+✔ A04/A08 确定性随机动作不会越界、隐式提交或污染旧快照 (28.096875ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.444458
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------
+ℹ src            |        |          |         | 
+ℹ  controller.ts |  95.71 |    94.38 |  100.00 | 83-85 87-89 134-136
+ℹ  result.ts     | 100.00 |    95.65 |  100.00 | 
+ℹ  schema.ts     | 100.00 |    99.14 |  100.00 | 
+ℹ  state.ts      |  98.04 |    95.71 |   95.12 | 320-325 337-338
+ℹ -------------------------------------------------------------------
+ℹ all files      |  98.02 |    96.21 |   97.26 | 
+ℹ -------------------------------------------------------------------
+ℹ end of coverage report
+== adapter coverage (line >= 85%, branch >= 80% per file) ==
+✔ A10 在 show 前同步占用同一 surface；无排队且不同 surface 可独立结算 (1.565667ms)
+✔ A09/A12 提交和取消只请求关闭一次；释放与交付都等待实际关闭 (0.173875ms)
+✔ A09 已 Abort 不展示；注册时发现的 Abort 也原样拒绝且不占用 surface (0.428334ms)
+✔ A09 pending factory 取得 done 后只关闭一次，不接受输入并等待宿主确认 (0.120791ms)
+✔ A09 pending factory 在 Abort 后拒绝可直接清理，并忽略晚到的 factory (0.146417ms)
+✔ A09 提交前复核已可见的 Abort，即使控制器监听器还没运行 (0.104125ms)
+✔ A09 编辑态和 Review 态 Abort 不交付草稿，关闭确认前仍占用 surface (0.700583ms)
+✔ A09 宿主正因 Abort 移除组件时保留 reason，且不用 done 恢复旧界面 (0.15775ms)
+✔ A11/A12 主动 dispose 独立结算；旧 Promise 拒绝或 resolve 不干扰新 lease (0.1505ms)
+✔ A11 shutdown 可终止尚未挂载和编辑中的问答，不把退出当成编辑取消 (0.087333ms)
+✔ A12 show 在 factory 前 throw/reject 可释放；晚到 factory 不得操作宿主 (0.078208ms)
+✔ A12 factory 后 throw/reject 或 done throw 都隔离 surface，须由宿主明确恢复 (0.191125ms)
+✔ A09/A12 Abort 保留原始 reason，关闭失败仍隔离 surface (0.081209ms)
+✔ A12 非终态改变只请求一次渲染；渲染和组件异常走同一关闭路径 (0.157666ms)
+✔ A20 混合执行 1008 次终止，清除 listener、视图状态和 lease (13.481875ms)
+✔ A08 10,000 个非法/边界参数不抛出，成功结果不含控制序列或 bidi (47.34375ms)
+✔ A08 深层对象与污染键不会导致异常或默认选择 (0.204ms)
+✔ A08 10,000 份随机答案编码不抛出，输出不含控制序列 (6.03175ms)
+✔ A08 1,000 份损坏历史只产生安全文本，不执行控制序列 (6.285917ms)
+✔ A17/ui-frames 不将流式参数或 partial 内容写入 TUI/HTML 正文 (1.250167ms)
+✔ A17/ui-result 无 args 的历史按 details 题序联结内容并保留选项、备注和 Unicode (13.689458ms)
+✔ A17/ui-terminal 七种协议终态只编码公开内容和安全原因 (2.650458ms)
+✔ A08/A17/ui-terminal 损坏或未知 details 不回显问题或伪造确认 (0.40125ms)
+✔ A17/ui-terminal 若 args 可用，题序、文本、选项及题型必须匹配 (0.221667ms)
+✔ A07/A08/A17 损坏 payload、未知字段、重复键和越界内容仅显示固定提示 (0.213042ms)
+✔ A08 合法内容允许 JSON 空白和需要转义的文本，fallback 也不会输出控制序列 (0.216791ms)
+✔ E01 outputPad 0/1/2/4 在历史卡片上只应用一次 (1.3675ms)
+✔ A16 blank and omitted headers have distinguishable navigation labels (5.515042ms)
+✔ A21 Kitty Enter repeat does not send a saved discussion (0.420041ms)
+✔ A14 rejects a 39×12 initial viewport without installing a component (0.094542ms)
+✔ A14 rejects a 40×11 initial viewport without installing a component (0.054125ms)
+✔ A14/A15 preserves Unicode editing and focus across real height and width changes (9.83725ms)
+✔ A16/ui-input flips reading pages without activation and first Enter/Space only reveals offscreen focus (0.537292ms)
+✔ A05/A16 selects, edits Other and notes, navigates Review, and submits the revised answers by keyboard (1.393375ms)
+✔ A06/A16 keeps paste as data and lets Discuss discard without changing a previous selection (0.40775ms)
+✔ A08 rejects an unsafe paste as one input and does not send its embedded command (0.265292ms)
+✔ A15/A16 handles Kitty keys and rejects unsafe associated text atomically (0.283458ms)
+✔ U02/U08 选项备注显示为非焦点 Note 行，n 提示随选择与备注动态变化 (0.530166ms)
+✔ U02 多题每题只有一个主操作，Review 修改时主操作为 Review，且无 Go to (0.515375ms)
+✔ U08/U14 翻页后焦点不可见时 n 首次只揭示焦点，第二次才打开备注编辑 (0.222833ms)
+✔ U02/U09 Remove Other 仅在存在时可聚焦，移除后保留其余选择 (0.407ms)
+✔ A09/A12 host-driven dispose never calls done, and stale input cannot act on the next surface owner (0.176333ms)
+✔ A09 pending Abort closes before install and does not get converted to a viewport refusal (0.261667ms)
+✔ A12 render/read errors close through the host, while a failed close quarantines the surface (0.098417ms)
+✔ A12 handled input errors cannot become success, and normal custom resolution releases the surface (0.0725ms)
+✔ A12 视图销毁异常不阻断关闭确认、交互结算和后续问答 (0.158542ms)
+✔ A13/A23 仅在可交互 TUI 注册一个顺序执行的 model-only ask，不覆盖已有工具 (1.271125ms)
+✔ A07/A13 非交互调用和非法参数不进入问答界面 (0.422042ms)
+✔ A11/A12 new session recovers a quarantined surface without registering ask again (1.091708ms)
+✔ A07 参数验证抛错时返回结构化 invalid，且不泄露异常内容 (0.251334ms)
+✔ A02/A05 保留 Other 语义，并按索引排序选项与备注 (1.065875ms)
+✔ A04 拒绝缺答、越界、重复选项及未选选项的备注 (0.723417ms)
+✔ A07 拒绝超限字段与超限结果而不截断内容 (0.253958ms)
+✔ A07 编辑预算允许未答题，且与提交共享转义后的 32 KiB 边界 (0.781709ms)
+✔ A01 推荐项只作为元数据，默认题型是单选 (1.980417ms)
+✔ A07 错误定位到具体字段且不回显值 (0.267542ms)
+✔ A07 拒绝非对象外壳、错误字段类型和非法推荐，同时保留合法多选推荐 (0.929125ms)
+✔ A07 题量和 UTF-8 字段边界 (0.165833ms)
+✔ A07 JSON 整体 32767/32768/32769 字节，包括转义 (0.578125ms)
+✔ A08 拒绝控制字符、孤立 surrogate、原型字段和循环值 (0.124583ms)
+✔ A01 单题推荐不预选，数字选择、Space 切换，普通选项 Enter 显式确认 (2.182167ms)
+✔ A02/A05 多选 Enter 不改集合，Other 独立编辑及移除，取消勾选删除对应备注 (0.72925ms)
+✔ A05 单选 Other 替换选择，移除后未答；空白备注仅清除原备注 (0.246542ms)
+✔ A03/A04 左右与 Tab 导航保留草稿，Review 显式提交并定位首个未答题 (0.53725ms)
+✔ A03 重访已答单选题后直接确认，不用推荐项覆盖答案 (0.276583ms)
+✔ A06 Discuss 保存与发送分离；从 Review 返回原焦点且不污染答案 (0.260292ms)
+✔ A06 从发送讨论重新编辑后 Esc 放弃讨论，恢复原答题焦点 (0.122ms)
+✔ A07 Other、备注及 Discuss 按 UTF-8 字节拒绝超限粘贴，保留上限原文 (0.296291ms)
+✔ A08/A15/A16 编辑按 grapheme 和行移动，粘贴仅为文本并原子拒绝非法输入 (0.2255ms)
+✔ A15 拼接后重新计算 grapheme，组合符和 ZWJ 不能留下半个字符的光标 (0.079459ms)
+✔ A07 超出结果 JSON 32 KiB 时完整保留编辑缓冲和光标，缩短到恰好上限后可确认 (2.180167ms)
+✔ A07 候选选项超预算不改选择，删减旧草稿后同一选项可选 (1.492958ms)
+✔ U01 精简焦点组：Tab 直达主操作，组环含 Remove Other，Tab 不执行动作 (0.140291ms)
+✔ U01/U05 Review 初始聚焦首个未答题，Tab 一步到 Submit，↑↓ 在题干与 Submit 间移动 (0.093958ms)
+✔ U01/U05 Review 缺答逐个定位且修改确认回到原题，只有全答显式提交才产生结果 (0.16775ms)
+✔ U01 修改模式保持返回标记：编辑取消/保存、Note、Other、Discuss 均不提前离开题目 (0.371375ms)
+✔ U02 n 仅对已选普通项生效；数字键进入 Other 编辑；Remove Other 仅在存在时可聚焦 (0.270125ms)
+✔ A04/A08 确定性随机动作不会越界、隐式提交或污染旧快照 (34.031834ms)
+ℹ tests 78
+ℹ suites 0
+ℹ pass 78
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.678291
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------------
+ℹ file        | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------------
+ℹ src         |        |          |         | 
+ℹ  editor.ts  | 100.00 |    92.31 |  100.00 | 
+ℹ  history.ts |  99.42 |    87.78 |   86.84 | 330-331
+ℹ  host.ts    |  95.38 |    87.69 |   91.18 | 57-59 145-147 151-152 170-176 274-275 283-284 376-377
+ℹ  index.ts   | 100.00 |    82.61 |   80.00 | 
+ℹ --------------------------------------------------------------------------------------------------
+ℹ all files   |  97.51 |    87.84 |   89.16 | 
+ℹ --------------------------------------------------------------------------------------------------
+ℹ end of coverage report

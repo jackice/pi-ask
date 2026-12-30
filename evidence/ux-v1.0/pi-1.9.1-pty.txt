@@ -1,0 +1,47 @@
+== Pi 1.9.1 exact candidate install (wrapper pre-seeds radiusIntroShown) ==
+1.9.1
+submit: PASS
+cancel: PASS
+abort: PASS
+factory-abort: PASS
+host-dispose: PASS
+headless print: PASS
+headless json: PASS
+headless rpc: PASS
+actual ask submit: PASS
+actual ask history restart: PASS
+actual ask cancel: PASS
+actual ask small: PASS
+accept single: PASS
+accept multi: PASS
+accept other: PASS
+accept note: PASS
+accept text: PASS
+accept discuss: PASS
+accept three: PASS
+accept review-edit: PASS
+accept review-missing: PASS
+accept unanswered: PASS
+accept blanktext: PASS
+accept badedit: PASS
+accept cancel-edit: PASS
+accept cancel-review: PASS
+accept reload-gate: PASS
+accept new-gate: PASS
+accept quit-gate: PASS
+accept keys: PASS
+accept paging: PASS
+accept resize: PASS
+accept unicode: PASS
+history eight: PASS
+history discuss: PASS
+history cancel: PASS
+resume --session: PASS
+fork --fork: PASS
+duplicate candidate-first: PASS
+duplicate existing-first: PASS
+a11 reload/new and Ctrl+D exit after cancel: PASS
+a18 cards coexist and focus restores: PASS
+resume picker: PASS
+a10 batched asks run in order: PASS
+ALL 1.9.1 PTY PASS
