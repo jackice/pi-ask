@@ -68,9 +68,17 @@ test('A16 blank and omitted headers have distinguishable navigation labels', asy
   const ui = session();
   const run = runAsk(ui.host, [{ ...textQuestions[0], header: '   ' }, optionQuestions[0]]);
   await ui.ready;
-  const frame = ui.frame().join('\n');
-  assert.match(frame, /Go to Q1/);
-  assert.match(frame, /Go to Q2/);
+  const first = ui.frame().join('\n');
+  assert.doesNotMatch(first, /Go to/);
+  assert.match(first, /\[Q1\]/);
+  assert.match(first, /Q2/);
+  ui.key('\x1b[C');
+  const second = ui.frame().join('\n');
+  assert.match(second, /Q1/);
+  assert.match(second, /\[Q2\]/);
+  assert.match(second, /Which database\?/);
+  ui.key('\x1b[D');
+  assert.match(ui.frame().join('\n'), /\[Q1\]/);
   ui.key(escape);
   ui.close();
   assert.deepEqual(await run, cancelled);
@@ -123,7 +131,7 @@ test('A14/A15 preserves Unicode editing and focus across real height and width c
   ui.key(escape);
   ui.focus(true);
   ui.terminal.rows = 8;
-  assert.deepEqual(ui.frame(), ['Resize · Esc cancel']);
+  assert.deepEqual(ui.frame(), ['Resize · Esc back/cancel']);
   ui.key(paste('狭窄窗口忽略'));
   ui.key('\x1b[13;5u');
   for (const width of [0, 1, 2, 20]) {
@@ -196,10 +204,14 @@ test('A05/A16 selects, edits Other and notes, navigates Review, and submits the 
   assert.match(review, /Other: 兼容现有配置/);
   ui.key(enter); // 回到第一题，而不是提交。
   assert.equal(ui.requested, false);
-  ui.key('2');
-  ui.key('\x1b[C');
-  ui.key('\x1b[C');
-  ui.key('\x1b[Z'); // 从第一道 Review 题反向聚焦 Submit。
+  ui.key('2'); // 多选追加 PostgreSQL。
+  ui.key(enter); // 确认修改后立即回到 Review 原题。
+  const editedReview = ui.frame().join('\n');
+  assert.match(editedReview, /Review/);
+  assert.match(editedReview, /PostgreSQL/);
+  assert.equal(ui.requested, false);
+  ui.key('\t'); // 一步聚焦 Submit。
+  assert.match(ui.frame().join('\n'), /> Submit/);
   ui.key(enter);
   ui.close();
   assert.deepEqual(resultJson(await pending).answers, {
@@ -264,6 +276,125 @@ test('A15/A16 handles Kitty keys and rejects unsafe associated text atomically',
   ui.key(enter);
   ui.close();
   assert.deepEqual(resultJson(await pending).answers.text, { text: '前字👨‍👩‍👧‍👦?' });
+});
+
+test('U02/U08 选项备注显示为非焦点 Note 行，n 提示随选择与备注动态变化', async () => {
+  const questions = [{ ...optionQuestions[0], type: 'multi' }];
+  const ui = session({ columns: 120, rows: 40 });
+  const pending = runAsk(ui.host, questions);
+  await ui.ready;
+  let frame = ui.frame().join('\n');
+  assert.doesNotMatch(frame, /Go to/);
+  assert.match(frame, /Enter submit/);
+  assert.match(frame, /Space toggle/);
+  assert.doesNotMatch(frame, /n (?:add|edit) note/);
+  ui.key(' ');
+  frame = ui.frame().join('\n');
+  assert.match(frame, /> \[x\].*SQLite/);
+  assert.match(frame, /n add note/);
+  ui.key('n');
+  ui.key(paste('Enable WAL'));
+  ui.key(enter);
+  frame = ui.frame().join('\n');
+  assert.match(frame, /Note: Enable WAL/);
+  assert.doesNotMatch(frame, /> Note:/);
+  assert.match(frame, /Enter submit/);
+  assert.match(frame, /Shift\+Tab answer/);
+  ui.key('\t');
+  frame = ui.frame().join('\n');
+  assert.match(frame, /> \[x\].*SQLite/);
+  assert.match(frame, /n edit note/);
+  ui.key('n');
+  assert.match(ui.frame().join('\n'), /Enable WAL/);
+  ui.key(escape);
+  assert.match(ui.frame().join('\n'), /> \[x\].*SQLite/);
+  assert.equal(ui.requested, false);
+  ui.key(enter);
+  ui.close();
+  assert.deepEqual(resultJson(await pending).answers.db, {
+    selected: ['SQLite'], notes: [{ option: 'SQLite', text: 'Enable WAL' }],
+  });
+});
+
+test('U02 多题每题只有一个主操作，Review 修改时主操作为 Review，且无 Go to', async () => {
+  const questions = [
+    { ...optionQuestions[0] },
+    { ...optionQuestions[0], id: 'cache', question: 'Which cache?' },
+  ];
+  const ui = session({ columns: 40, rows: 24 });
+  const pending = runAsk(ui.host, questions);
+  await ui.ready;
+  assert.ok(!ui.frame().join('\n').includes('Go to'));
+  assert.ok(ui.frame().some((line) => line.trim() === 'Next'));
+  ui.key(enter);
+  assert.ok(ui.frame().some((line) => line.trim() === 'Review'));
+  assert.ok(!ui.frame().some((line) => line.trim() === 'Next'));
+  ui.key(enter);
+  assert.ok(ui.frame().some((line) => line.trim() === 'Submit answers'));
+  ui.key(enter);
+  assert.equal(ui.requested, false);
+  assert.ok(ui.frame().some((line) => line.trim() === 'Review'));
+  assert.ok(ui.frame().some((line) => line.trim() === 'Next') === false);
+  ui.key('\t');
+  assert.ok(ui.frame().some((line) => line.includes('> Review')));
+  ui.key(enter);
+  assert.equal(ui.requested, false);
+  ui.key('\t');
+  ui.key(enter);
+  ui.close();
+  assert.deepEqual(resultJson(await pending).answers, {
+    db: { selected: ['SQLite'] }, cache: { selected: ['SQLite'] },
+  });
+});
+
+test('U08/U14 翻页后焦点不可见时 n 首次只揭示焦点，第二次才打开备注编辑', async () => {
+  const description = Array.from({ length: 10 }, (_, index) => `Line ${index + 1}`).join('\n');
+  const questions = [{
+    ...optionQuestions[0], type: 'multi',
+    options: [{ label: 'SQLite', description }, { label: 'PostgreSQL' }],
+  }];
+  const ui = session({ columns: 40, rows: 12 });
+  const pending = runAsk(ui.host, questions);
+  await ui.ready;
+  ui.key(' ');
+  ui.key(']');
+  assert.doesNotMatch(ui.frame().join('\n'), /> \[x\].*SQLite/);
+  const renders = ui.renders;
+  ui.key('n');
+  assert.equal(ui.renders, renders + 1, '首次 n 只滚动揭示焦点');
+  assert.match(ui.frame().join('\n'), /> \[x\].*SQLite/);
+  assert.doesNotMatch(ui.frame().join('\n'), /Note · SQLite/);
+  ui.key('n');
+  assert.match(ui.frame().join('\n'), /Note · SQLite/);
+  ui.key(escape);
+  assert.match(ui.frame().join('\n'), /> \[x\].*SQLite/);
+  ui.key(escape);
+  ui.close();
+  assert.deepEqual(await pending, cancelled);
+});
+
+test('U02/U09 Remove Other 仅在存在时可聚焦，移除后保留其余选择', async () => {
+  const questions = [{ ...optionQuestions[0], type: 'multi' }];
+  const ui = session({ columns: 120, rows: 40 });
+  const pending = runAsk(ui.host, questions);
+  await ui.ready;
+  assert.doesNotMatch(ui.frame().join('\n'), /Remove Other/);
+  ui.key('1'); // 选中 SQLite。
+  ui.key('3'); // 打开 Other 编辑。
+  ui.key(paste('自定义'));
+  ui.key(enter);
+  assert.match(ui.frame().join('\n'), /Remove Other/);
+  ui.key('\t'); // 主操作 → Remove Other。
+  assert.match(ui.frame().join('\n'), /> Remove Other/);
+  ui.key(enter);
+  const frame = ui.frame().join('\n');
+  assert.doesNotMatch(frame, /Remove Other/);
+  assert.match(frame, /> \[ \] 3\. Other \(custom\)/);
+  ui.key('\t');
+  assert.match(ui.frame().join('\n'), /> Submit/);
+  ui.key(enter);
+  ui.close();
+  assert.deepEqual(resultJson(await pending).answers.db, { selected: ['SQLite'] });
 });
 
 test('A09/A12 host-driven dispose never calls done, and stale input cannot act on the next surface owner', async () => {
@@ -340,12 +471,19 @@ test('A12 视图销毁异常不阻断关闭确认、交互结算和后续问答'
     assert.equal(ui.requested, true);
     assert.deepEqual(resultJson(await pending).answers.db, { selected: ['PostgreSQL'] });
 
-    const second = session();
+    const second = session({ surface: ui.surface });
     const secondPending = runAsk(second.host, textQuestions);
     await second.ready;
-    second.remove();
-    assert.deepEqual(await secondPending, cancelled);
-    second.reject();
+    ui.key(enter);
+    ui.remove();
+    ui.reject();
+    assert.equal(second.requested, false);
+    second.key(enter);
+    second.key(paste('next answer'));
+    second.key('\x1b[13;5u');
+    second.key(enter);
+    second.close();
+    assert.deepEqual(resultJson(await secondPending).answers.text, { text: 'next answer' });
   } finally {
     AskView.prototype.dispose = original;
   }

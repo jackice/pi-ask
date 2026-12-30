@@ -3,8 +3,8 @@ import { encodeSubmitted, fitsAnswerBudget, type AskAnswer, type SubmittedResult
 import { askLimits, type AskQuestion } from './schema.ts';
 
 export type AskFocus =
-  | { readonly kind: 'option' | 'note' | 'questionTab' | 'reviewQuestion'; readonly index: number }
-  | { readonly kind: 'other' | 'removeOther' | 'text' | 'next' | 'submit' | 'reviewTab' | 'editor' | 'done' | 'sendDiscuss' };
+  | { readonly kind: 'option' | 'reviewQuestion'; readonly index: number }
+  | { readonly kind: 'other' | 'removeOther' | 'text' | 'next' | 'submit' | 'editor' | 'done' | 'sendDiscuss' };
 
 type AskEditTarget = { readonly kind: 'other' | 'text' | 'discuss' }
   | { readonly kind: 'note'; readonly option: number };
@@ -26,6 +26,7 @@ type AskDraftState = {
   readonly activeQuestion: number | 'review';
   readonly answers: readonly AskAnswer[];
   readonly focus: AskFocus;
+  readonly returnToReview?: true | undefined;
   readonly editing?: AskEditor | undefined;
   readonly discussion?: { readonly text: string; readonly returnFocus: AskFocus } | undefined;
   readonly error?: AskError | undefined;
@@ -100,39 +101,56 @@ function confirmationFocus(state: AskState): AskFocus {
   return { kind: state.questions.length === 1 ? 'submit' : 'next' };
 }
 
-function visit(state: AskState, activeQuestion: AskState['activeQuestion'], answers = state.answers): AskState {
-  if (state.activeQuestion === activeQuestion) return state;
-  const focus: AskFocus = activeQuestion === 'review'
-    ? { kind: 'reviewQuestion', index: 0 }
-    : firstFocus(state.questions[activeQuestion]!, answers[activeQuestion]);
-  return update(state, { activeQuestion, answers, focus, error: undefined }, true);
+function reviewFocus(answers: readonly AskAnswer[]): AskFocus {
+  const missing = answers.findIndex((answer) => !answered(answer));
+  return { kind: 'reviewQuestion', index: missing === -1 ? 0 : missing };
+}
+
+type VisitTarget = AskState['activeQuestion'];
+type VisitOptions = {
+  readonly answers?: readonly AskAnswer[];
+  readonly focus?: AskFocus;
+  readonly returnToReview?: true;
+  readonly error?: AskError;
+};
+
+function visit(state: AskState, activeQuestion: VisitTarget, options: VisitOptions = {}): AskState {
+  const answers = options.answers ?? state.answers;
+  const focus = options.focus ?? (activeQuestion === 'review'
+    ? reviewFocus(answers)
+    : firstFocus(state.questions[activeQuestion]!, answers[activeQuestion]));
+  const error = options.error;
+  const returnToReview = options.returnToReview;
+  if (state.activeQuestion === activeQuestion && state.answers === answers && sameFocus(state.focus, focus)
+    && state.error === error && state.returnToReview === returnToReview) return state;
+  return update(state, { activeQuestion, answers, focus, error, returnToReview }, true);
+}
+
+function isAnswerFocus(question: AskQuestion, focus: AskFocus): boolean {
+  return question.type === 'text'
+    ? focus.kind === 'text'
+    : focus.kind === 'option' || focus.kind === 'other';
 }
 
 function tabFocus(state: AskState, reverse: boolean | undefined): AskState {
-  const order: AskFocus[] = [];
+  const forward = reverse !== true;
   const index = state.activeQuestion;
   if (index === 'review') {
-    for (let i = 0; i < state.questions.length; i++) order.push({ kind: 'reviewQuestion', index: i });
-    order.push({ kind: 'submit' });
-  } else {
-    const question = state.questions[index]!;
-    const answer = state.answers[index]!;
-    if (question.type === 'text') order.push({ kind: 'text' });
-    else {
-      for (let i = 0; i < question.options!.length; i++) order.push({ kind: 'option', index: i });
-      order.push({ kind: 'other' });
-      if (answer.other !== undefined) order.push({ kind: 'removeOther' });
-      for (const i of answer.selected) order.push({ kind: 'note', index: i });
-    }
-    if (state.questions.length > 1) {
-      for (let i = 0; i < state.questions.length; i++) order.push({ kind: 'questionTab', index: i });
-      order.push({ kind: 'reviewTab' });
-    }
-    order.push(confirmationFocus(state));
+    const inQuestions = state.focus.kind === 'reviewQuestion';
+    return setFocus(state, inQuestions ? { kind: 'submit' } : reviewFocus(state.answers));
   }
-  const current = order.findIndex((focus) => sameFocus(state.focus, focus));
-  const next = (current + (reverse ? -1 : 1) + order.length) % order.length;
-  return setFocus(state, order[next]!);
+  const question = state.questions[index]!;
+  const answer = state.answers[index]!;
+  const primary = confirmationFocus(state);
+  const ring: ('answer' | 'primary' | 'removeOther')[] = answer.other !== undefined
+    ? ['answer', 'primary', 'removeOther'] : ['answer', 'primary'];
+  const group = state.focus.kind === 'removeOther' ? 'removeOther'
+    : sameFocus(state.focus, primary) ? 'primary'
+      : isAnswerFocus(question, state.focus) ? 'answer' : 'answer';
+  const next = ring[(ring.indexOf(group) + (forward ? 1 : -1) + ring.length) % ring.length]!;
+  if (next === 'primary') return setFocus(state, primary);
+  if (next === 'removeOther') return setFocus(state, { kind: 'removeOther' });
+  return setFocus(state, firstFocus(question, answer));
 }
 
 function moveFocus(state: AskState, direction: Extract<AskAction, { type: 'move' }>['direction']): AskState {
@@ -291,9 +309,11 @@ function submit(state: AskState, answers = state.answers): Transition {
   if (missing !== -1) {
     const focus = firstFocus(state.questions[missing]!);
     if (state.activeQuestion === missing) return { state: errorAt(state, 'required', focus) };
-    return { state: update(state, {
-      activeQuestion: missing, focus, error: { code: 'required', question: missing, focus },
-    }, true) };
+    const error: AskError = { code: 'required', question: missing, focus };
+    if (state.activeQuestion === 'review') {
+      return { state: visit(state, missing, { answers, focus, error, returnToReview: true }) };
+    }
+    return { state: visit(state, missing, { answers, focus, error }) };
   }
   const result = encodeSubmitted(state.questions, answers);
   if (!result) {
@@ -316,8 +336,11 @@ function confirmQuestion(state: AskState, index: number, answers = state.answers
   if (answers !== state.answers && !fitsAnswerBudget(state.questions, answers)) {
     return { state: errorAt(state, 'result_too_large') };
   }
+  if (state.returnToReview) {
+    return { state: visit(state, 'review', { answers, focus: { kind: 'reviewQuestion', index } }) };
+  }
   const next = index + 1;
-  return { state: visit(state, next < state.questions.length ? next : 'review', answers) };
+  return { state: visit(state, next < state.questions.length ? next : 'review', { answers }) };
 }
 
 function activate(state: AskState): Transition {
@@ -325,7 +348,9 @@ function activate(state: AskState): Transition {
   const index = state.activeQuestion;
   if (index === 'review') {
     if (focus.kind === 'submit') return submit(state);
-    if (focus.kind === 'reviewQuestion') return { state: visit(state, focus.index) };
+    if (focus.kind === 'reviewQuestion') {
+      return { state: visit(state, focus.index, { returnToReview: true }) };
+    }
     return { state };
   }
   switch (focus.kind) {
@@ -338,10 +363,7 @@ function activate(state: AskState): Transition {
       const { other: _removed, ...answer } = state.answers[index]!;
       return { state: changeSelection(state, replaceAnswer(state, index, answer), { kind: 'other' }) };
     }
-    case 'note': return { state: beginNote(state, index, focus.index) };
     case 'text': return { state: beginEdit(state, { kind: 'text' }, state.answers[index]!.text ?? '', focus) };
-    case 'questionTab': return { state: visit(state, focus.index) };
-    case 'reviewTab': return { state: visit(state, 'review') };
     case 'next':
     case 'submit': return confirmQuestion(state, index);
     default: return { state };
@@ -377,7 +399,11 @@ export function reduceAsk(state: AskState, action: AskAction): Transition {
         if (state.focus.kind === 'other') return activate(state);
       }
       return { state };
-    case 'note': return { state: index !== 'review' && state.focus.kind === 'option' ? beginNote(state, index, state.focus.index) : state };
+    case 'note': {
+      if (index === 'review' || state.focus.kind !== 'option') return { state };
+      if (!state.answers[index]!.selected.includes(state.focus.index)) return { state };
+      return { state: beginNote(state, index, state.focus.index) };
+    }
     default: return { state };
   }
 }

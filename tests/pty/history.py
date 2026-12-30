@@ -47,7 +47,7 @@ def interact(case, fd, output):
             os.write(fd, b'\r')
             time.sleep(0.03)
         read_until(fd, output, b'Review')
-        os.write(fd, b'\t' * 8 + b'\r')
+        os.write(fd, b'\t\r')
     elif case == 'discuss':
         read_until(fd, output, b'ASK_HIST_DISCUSS')
         os.write(fd, b'?')

@@ -39,13 +39,40 @@ function submitted(state) {
   return JSON.parse(effect.result.content[0].text).answers;
 }
 
-// 只通过键盘循序聚焦，验证每个显式操作都可达。
+// 只通过 Tab 到达组目标（主操作、Remove Other、Review Submit）。
 function focus(state, kind, index) {
   for (let i = 0; i < 40; i++) {
-    if (state.focus.kind === kind && state.focus.index === index) return state;
+    if (state.focus.kind === kind && (!('index' in state.focus) || state.focus.index === index)) return state;
     state = step(state, tab());
   }
   assert.fail(`Tab 未到达 ${kind}:${index}`);
+}
+
+// 用 Tab 进入答案组后以 ↑↓ 移动，模拟真实键盘聚焦。
+function answer(state, kind, index) {
+  for (let i = 0; i < 3 && state.focus.kind !== 'option' && state.focus.kind !== 'other'; i++) {
+    state = step(state, tab());
+  }
+  assert.ok(state.focus.kind === 'option' || state.focus.kind === 'other', `无法进入答案组：${state.focus.kind}`);
+  const options = state.questions[state.activeQuestion].options.length;
+  const target = kind === 'other' ? options : index;
+  for (let i = 0; i < 20; i++) {
+    const current = state.focus.kind === 'other' ? options : state.focus.index;
+    if (current === target) return state;
+    state = step(state, move(current < target ? 'down' : 'up'));
+  }
+  assert.fail(`↑↓ 未到达 ${kind}:${index}`);
+}
+
+// 在 Review 中用 ↑↓ 移动题干焦点。
+function reviewAt(state, index) {
+  assert.equal(state.activeQuestion, 'review');
+  for (let i = 0; i < 20; i++) {
+    if (state.focus.kind === 'reviewQuestion' && state.focus.index === index) return state;
+    const current = state.focus.kind === 'reviewQuestion' ? state.focus.index : state.questions.length;
+    state = step(state, move(current < index ? 'down' : 'up'));
+  }
+  assert.fail(`Review 未到达题干 ${index}`);
 }
 
 test('A01 单题推荐不预选，数字选择、Space 切换，普通选项 Enter 显式确认', () => {
@@ -76,10 +103,10 @@ test('A02/A05 多选 Enter 不改集合，Other 独立编辑及移除，取消�
   assert.equal(state.focus.kind, 'submit');
   state = step(state, select(0), select(3), insert('自定义'), enter);
   assert.equal(state.focus.kind, 'submit');
-  state = step(focus(state, 'other'), toggle, insert('不保存'), cancel);
+  state = step(answer(state, 'other'), toggle, insert('不保存'), cancel);
   assert.equal(state.focus.kind, 'other');
   assert.equal(state.answers[0].other, '自定义');
-  assert.deepEqual(submitted(focus(state, 'option', 1)), {
+  assert.deepEqual(submitted(answer(state, 'option', 1)), {
     multi: { selected: ['普通', '日志'], other: '自定义', notes: [{ option: '日志', text: '旧备注' }] },
   });
   state = step(focus(state, 'removeOther'), enter, select(2));
@@ -91,7 +118,7 @@ test('A02/A05 多选 Enter 不改集合，Other 独立编辑及移除，取消�
 test('A05 单选 Other 替换选择，移除后未答；空白备注仅清除原备注', () => {
   let state = start(choice('one'));
   state = step(state, toggle, note, insert('记'), enter);
-  state = step(focus(state, 'note', 1), enter, del('backward'), insert('  '), enter);
+  state = step(answer(state, 'option', 1), note, del('backward'), insert('  '), enter);
   assert.deepEqual(submitted(state), { one: { selected: ['Other'] } });
   state = step(state, select(3), insert('仅自定义'), enter);
   assert.deepEqual(submitted(state), { one: { other: '仅自定义' } });
@@ -106,41 +133,71 @@ test('A03/A04 左右与 Tab 导航保留草稿，Review 显式提交并定位首
   const initial = start(choice('one'), choice('two', 'multi'), free('three'));
   let state = step(initial, select(0), move('right'), move('right'), move('right'));
   assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 1 });
   state = step(focus(state, 'submit'), enter);
   assert.equal(state.activeQuestion, 1);
   assert.equal(state.error.code, 'required');
   assert.equal(state.error.question, 1);
   assert.deepEqual(state.answers[0].selected, [0]);
+  assert.equal(state.returnToReview, true);
   state = step(state, select(2), enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 1 });
+  assert.equal(state.returnToReview, undefined);
+  state = step(state, move('down'), enter);
   assert.equal(state.activeQuestion, 2);
+  assert.equal(state.returnToReview, true);
   state = step(state, enter, insert('原文'), tab(), enter);
   assert.equal(state.focus.kind, 'next');
   state = step(state, enter);
   assert.equal(state.activeQuestion, 'review');
-  assert.equal(step(state, move('left')).activeQuestion, 2);
-  state = step(focus(state, 'reviewQuestion', 0), enter, select(2));
-  state = step(focus(state, 'reviewTab'), enter);
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 2 });
+  assert.equal(state.returnToReview, undefined);
+  state = step(state, move('left'));
+  assert.equal(state.activeQuestion, 2);
+  state = step(state, move('right'));
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 0 });
+  state = step(state, enter);
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  state = step(state, select(2), enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 0 });
+  assert.equal(state.returnToReview, undefined);
   assert.deepEqual(submitted(focus(state, 'submit')), {
     one: { selected: ['日志'] }, two: { selected: ['日志'] }, three: { text: '原文' },
   });
-  state = step(initial, tab(true));
-  assert.equal(state.focus.kind, 'option');
-  state = step(focus(state, 'questionTab', 2), enter);
-  assert.equal(state.activeQuestion, 2);
+  const reverse = step(initial, tab(true));
+  assert.equal(reverse.focus.kind, 'next');
+  assert.equal(step(reverse, tab()).focus.kind, 'option');
+  const third = step(initial, move('right'), move('right'));
+  assert.equal(third.activeQuestion, 2);
 });
 
 test('A03 重访已答单选题后直接确认，不用推荐项覆盖答案', () => {
   const visit = step(start(choice('one'), choice('two')), select(2), move('right'), move('left'));
   const confirmed = step(visit, enter, enter);
+  assert.equal(confirmed.activeQuestion, 'review');
+  assert.deepEqual(confirmed.focus, { kind: 'reviewQuestion', index: 0 });
   assert.deepEqual(submitted(focus(confirmed, 'submit')).one, { selected: ['日志'] });
-  const revisited = step(focus(confirmed, 'reviewQuestion', 0), enter, enter, enter);
-  assert.deepEqual(submitted(focus(revisited, 'submit')).one, { selected: ['日志'] });
+  const revisited = step(confirmed, enter);
+  assert.equal(revisited.activeQuestion, 0);
+  assert.equal(revisited.returnToReview, true);
+  assert.deepEqual(revisited.focus, { kind: 'option', index: 2 });
+  const returned = step(revisited, enter);
+  assert.equal(returned.activeQuestion, 'review');
+  assert.equal(returned.returnToReview, undefined);
+  assert.deepEqual(returned.answers, confirmed.answers);
+  assert.deepEqual(submitted(focus(returned, 'submit')).one, { selected: ['日志'] });
   const other = step(start(choice('one'), choice('two')), select(3), insert('自定义'), save, move('right'), move('left'));
   assert.equal(step(other, enter).editing.text, '自定义');
 });
 
 test('A06 Discuss 保存与发送分离；从 Review 返回原焦点且不污染答案', () => {
-  const origin = focus(step(start(choice('one'), free('two')), select(2), move('right'), move('right')), 'reviewQuestion', 1);
+  const origin = step(start(choice('one'), free('two')), select(2), move('right'), move('right'));
+  assert.equal(origin.activeQuestion, 'review');
+  assert.deepEqual(origin.focus, { kind: 'reviewQuestion', index: 1 });
   let state = step(origin, discuss, insert('中文\r\n123?n'), save);
   assert.equal(state.focus.kind, 'sendDiscuss');
   assert.equal(step(state, move('left')), state);
@@ -255,7 +312,7 @@ test('A07 候选选项超预算不改选择，删减旧草稿后同一选项可�
   let state = start(...Object.keys(texts).map(free), tail);
   for (const { text } of Object.values(texts)) state = step(state, enter, insert(text), save, enter);
   state = step(state, select(0), select(2), insert(saved.other), enter);
-  state = step(focus(state, 'note', 0), enter, insert(saved.notes[0].text), enter);
+  state = step(answer(state, 'option', 0), note, insert(saved.notes[0].text), enter);
   const answers = state.answers;
   state = step(state, select(1));
   assert.equal(state.error.code, 'result_too_large');
@@ -264,6 +321,204 @@ test('A07 候选选项超预算不改选择，删减旧草稿后同一选项可�
   state = step(focus(state, 'removeOther'), enter, select(1));
   assert.ok(state.answers[7].selected.includes(1));
   assert.equal(state.error, undefined);
+});
+
+test('U01 精简焦点组：Tab 直达主操作，组环含 Remove Other，Tab 不执行动作', () => {
+  const single = start(choice('one'));
+  assert.deepEqual(single.focus, { kind: 'option', index: 1 });
+  const toSubmit = step(single, tab());
+  assert.equal(toSubmit.focus.kind, 'submit');
+  assert.equal(toSubmit.contentRevision, single.contentRevision);
+  assert.equal(toSubmit.revision, single.revision + 1);
+  assert.deepEqual(step(toSubmit, tab(true)).focus, single.focus);
+  assert.deepEqual(step(single, tab(true)).focus, { kind: 'submit' });
+  assert.deepEqual(single.answers[0], { selected: [] });
+
+  const multi = start(choice('one'), choice('two', 'multi'));
+  const primary = step(multi, tab());
+  assert.equal(primary.focus.kind, 'next');
+  assert.equal(primary.contentRevision, multi.contentRevision);
+  assert.equal(step(primary, tab(true)).focus.kind, multi.focus.kind);
+  assert.equal(step(answer(multi, 'other'), tab()).focus.kind, 'next');
+
+  const withOther = step(multi, select(3), insert('x'), enter);
+  assert.equal(withOther.focus.kind, 'next');
+  const removed = step(withOther, tab());
+  assert.equal(removed.focus.kind, 'removeOther');
+  const backToAnswer = step(removed, tab());
+  assert.equal(backToAnswer.focus.kind, 'other');
+  assert.equal(step(backToAnswer, tab()).focus.kind, 'next');
+  assert.equal(step(backToAnswer, tab(true)).focus.kind, 'removeOther');
+  assert.equal(step(removed, tab(true)).focus.kind, 'next');
+
+  const text = start(free('one'), choice('two'));
+  assert.equal(text.focus.kind, 'text');
+  const textPrimary = step(text, tab());
+  assert.equal(textPrimary.focus.kind, 'next');
+  assert.equal(step(textPrimary, tab(true)).focus.kind, 'text');
+});
+
+test('U01/U05 Review 初始聚焦首个未答题，Tab 一步到 Submit，↑↓ 在题干与 Submit 间移动', () => {
+  const initial = start(choice('a'), choice('b'), choice('c'));
+  let state = step(initial, select(0), move('right'), move('right'), move('right'));
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 1 });
+  const submit = step(state, tab());
+  assert.equal(submit.focus.kind, 'submit');
+  assert.deepEqual(step(submit, tab(true)).focus, { kind: 'reviewQuestion', index: 1 });
+  const last = reviewAt(state, 2);
+  assert.equal(step(last, move('down')).focus.kind, 'submit');
+  assert.deepEqual(step(step(last, move('down')), move('up')).focus, { kind: 'reviewQuestion', index: 2 });
+  const left = step(last, move('left'));
+  assert.equal(left.activeQuestion, 2);
+  assert.equal(left.returnToReview, undefined);
+  assert.equal(left.focus.kind, 'option');
+  assert.equal(step(state, move('right')), state);
+});
+
+test('U01/U05 Review 缺答逐个定位且修改确认回到原题，只有全答显式提交才产生结果', () => {
+  const initial = start(...['q0', 'q1', 'q2', 'q3', 'q4'].map((id) => choice(id)));
+  let state = step(initial, select(0), enter);
+  state = step(state, move('right'));
+  state = step(state, select(0), enter);
+  state = step(state, select(0), enter);
+  state = step(state, move('right'));
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 1 });
+  let outcome = reduceAsk(step(state, tab()), enter);
+  assert.equal(outcome.effect, undefined);
+  assert.equal(outcome.state.activeQuestion, 1);
+  assert.equal(outcome.state.returnToReview, true);
+  assert.equal(outcome.state.error.code, 'required');
+  assert.deepEqual(outcome.state.focus, { kind: 'option', index: 1 });
+  state = step(outcome.state, select(0), enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 1 });
+  assert.equal(state.returnToReview, undefined);
+  outcome = reduceAsk(step(state, tab()), enter);
+  assert.equal(outcome.effect, undefined);
+  assert.equal(outcome.state.activeQuestion, 4);
+  assert.equal(outcome.state.returnToReview, true);
+  assert.equal(outcome.state.error.code, 'required');
+  state = step(outcome.state, select(0), enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 4 });
+  state = reviewAt(state, 0);
+  const before = state.answers;
+  state = step(state, enter);
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  state = step(state, select(2), enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 0 });
+  assert.equal(state.returnToReview, undefined);
+  assert.deepEqual(state.answers.slice(1), before.slice(1));
+  state = step(state, enter);
+  assert.equal(state.returnToReview, true);
+  const boundary = step(state, move('left'));
+  assert.equal(boundary, state);
+  const moved = step(state, move('right'));
+  assert.equal(moved.activeQuestion, 1);
+  assert.equal(moved.returnToReview, undefined);
+  state = step(moved, move('right'), move('right'), move('right'), move('right'));
+  assert.equal(state.activeQuestion, 'review');
+  const final = reduceAsk(focus(state, 'submit'), enter);
+  assert.equal(final.effect?.status, 'submitted');
+  assert.deepEqual(JSON.parse(final.effect.result.content[0].text).answers, {
+    q0: { selected: ['日志'] }, q1: { selected: ['普通'] }, q2: { selected: ['普通'] },
+    q3: { selected: ['普通'] }, q4: { selected: ['普通'] },
+  });
+});
+
+test('U01 修改模式保持返回标记：编辑取消/保存、Note、Other、Discuss 均不提前离开题目', () => {
+  let state = start(choice('a', 'multi'), free('b'));
+  state = step(state, select(0), enter);
+  state = step(state, enter, insert('text'), tab(), enter);
+  assert.equal(state.focus.kind, 'next');
+  state = step(state, enter);
+  assert.equal(state.activeQuestion, 'review');
+  state = step(reviewAt(state, 0), enter);
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  state = step(state, note, insert('memo'), enter);
+  assert.equal(state.focus.kind, 'next');
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  assert.deepEqual(state.answers[0].notes, [{ option: 0, text: 'memo' }]);
+  state = step(state, tab(), note, insert('scratch'), cancel);
+  assert.equal(state.focus.kind, 'option');
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  assert.deepEqual(state.answers[0].notes, [{ option: 0, text: 'memo' }]);
+  state = step(state, select(3), insert('custom'), enter);
+  assert.equal(state.focus.kind, 'next');
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  assert.equal(state.answers[0].other, 'custom');
+  state = step(state, discuss, insert('讨论'), save);
+  assert.equal(state.focus.kind, 'sendDiscuss');
+  assert.equal(state.returnToReview, true);
+  state = step(state, cancel);
+  assert.equal(state.focus.kind, 'next');
+  assert.equal(state.activeQuestion, 0);
+  assert.equal(state.returnToReview, true);
+  state = step(state, enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 0 });
+  assert.equal(state.returnToReview, undefined);
+  assert.deepEqual(state.answers, [
+    { selected: [0], other: 'custom', notes: [{ option: 0, text: 'memo' }] },
+    { selected: [], text: 'text' },
+  ]);
+  state = step(reviewAt(state, 1), enter);
+  assert.equal(state.activeQuestion, 1);
+  assert.equal(state.returnToReview, true);
+  state = step(state, enter, insert('2'), tab(), enter);
+  assert.equal(state.focus.kind, 'next');
+  assert.equal(state.activeQuestion, 1);
+  assert.equal(state.returnToReview, true);
+  state = step(state, enter);
+  assert.equal(state.activeQuestion, 'review');
+  assert.deepEqual(state.focus, { kind: 'reviewQuestion', index: 1 });
+  assert.equal(state.returnToReview, undefined);
+  assert.deepEqual(submitted(focus(state, 'submit')), {
+    a: { selected: ['普通'], other: 'custom', notes: [{ option: '普通', text: 'memo' }] },
+    b: { text: 'text2' },
+  });
+});
+
+test('U02 n 仅对已选普通项生效；数字键进入 Other 编辑；Remove Other 仅在存在时可聚焦', () => {
+  let state = start(choice('one'));
+  assert.equal(step(state, note), state);
+  state = step(state, select(0));
+  state = step(state, note);
+  assert.equal(state.focus.kind, 'editor');
+  assert.equal(state.editing.target.kind, 'note');
+  assert.equal(state.editing.target.option, 0);
+  state = step(state, insert('memo'), enter);
+  assert.deepEqual(state.answers[0].notes, [{ option: 0, text: 'memo' }]);
+  state = step(state, select(1), toggle);
+  assert.deepEqual(state.answers[0], { selected: [] });
+  assert.equal(step(state, note), state);
+
+  const noOther = start(choice('one'), choice('two'));
+  const primary = step(noOther, tab());
+  assert.equal(primary.focus.kind, 'next');
+  assert.equal(step(primary, tab()).focus.kind, 'option');
+  assert.equal(step(primary, tab(true)).focus.kind, 'option');
+
+  let withOther = start(choice('one'));
+  const editing = step(withOther, select(3));
+  assert.equal(editing.focus.kind, 'editor');
+  assert.equal(editing.editing.target.kind, 'other');
+  withOther = step(editing, insert('custom'), enter);
+  assert.equal(withOther.answers[0].other, 'custom');
+  assert.equal(withOther.focus.kind, 'submit');
+  const cleared = step(withOther, tab(), enter);
+  assert.equal(cleared.focus.kind, 'other');
+  assert.equal(cleared.answers[0].other, undefined);
+  assert.equal(step(cleared, tab()).focus.kind, 'submit');
+  assert.equal(step(step(cleared, tab()), tab(true)).focus.kind, 'option');
 });
 
 test('A04/A08 确定性随机动作不会越界、隐式提交或污染旧快照', () => {
@@ -296,11 +551,23 @@ test('A04/A08 确定性随机动作不会越界、隐式提交或污染旧快照
     state = effect ? initial : changed;
     if (changed !== previous) assert.equal(changed.revision, previous.revision + 1);
     if (state.activeQuestion !== 'review') assert.ok(state.activeQuestion >= 0 && state.activeQuestion < 3);
-    if (state.focus.kind === 'option' || state.focus.kind === 'note') {
+    assert.ok(!['note', 'questionTab', 'reviewTab'].includes(state.focus.kind));
+    if (state.focus.kind === 'option') {
       assert.ok(state.focus.index >= 0 && state.focus.index < state.questions[state.activeQuestion].options.length);
     }
-    if (state.focus.kind === 'reviewQuestion' || state.focus.kind === 'questionTab') {
+    if (state.focus.kind === 'reviewQuestion') {
       assert.ok(state.focus.index >= 0 && state.focus.index < 3);
+    }
+    if (state.returnToReview !== undefined) {
+      assert.equal(state.returnToReview, true);
+      assert.ok(state.questions.length > 1);
+      assert.notEqual(state.activeQuestion, 'review');
+    }
+    if (action.type === 'enter' && previous.returnToReview === true
+      && (previous.focus.kind === 'next' || previous.focus.kind === 'submit')
+      && changed.activeQuestion === 'review') {
+      assert.equal(changed.answers, previous.answers);
+      assert.equal(effect, undefined);
     }
     if (state.editing) {
       assert.ok(state.editing.cursor >= 0 && state.editing.cursor <= [...segmenter.segment(state.editing.text)].length);

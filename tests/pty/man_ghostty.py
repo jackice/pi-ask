@@ -71,9 +71,8 @@ def run(entry, evidence, theme, opacity):
                 time.sleep(0.25)
             wait(session, 'Review')
             capture(tag, evidence / f'{tag}-review.png')
-            for _ in range(8):
-                subprocess.run(['tmux', 'send-keys', '-t', session, 'Tab'], check=True)
-                time.sleep(0.15)
+            subprocess.run(['tmux', 'send-keys', '-t', session, 'Tab'], check=True)
+            time.sleep(0.15)
             subprocess.run(['tmux', 'send-keys', '-t', session, 'Enter'], check=True)
             wait(session, 'MAN8_DONE', timeout=30)
             capture(tag, evidence / f'{tag}-done.png')

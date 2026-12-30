@@ -98,6 +98,24 @@ const CASES: Record<string, Case> = {
     ],
     expected: { status: 'submitted', answers: { q0: { selected: ['A'] }, q1: { selected: ['C', 'D'] }, q2: { text: '完成' } } },
   },
+  'review-edit': {
+    questions: [
+      { id: 'q1', question: 'ASK_ACCEPT_REVIEW_EDIT_1', options: [{ label: 'A' }, { label: 'B' }] },
+      { id: 'q2', question: 'ASK_ACCEPT_REVIEW_EDIT_2', options: [{ label: 'C' }, { label: 'D' }] },
+    ],
+    expected: { status: 'submitted', answers: { q1: { selected: ['B'] }, q2: { selected: ['C'] } } },
+  },
+  'review-missing': {
+    questions: [
+      { id: 'q1', question: 'ASK_ACCEPT_REVIEW_MISSING_1', options: [{ label: 'A' }, { label: 'B' }] },
+      { id: 'q2', question: 'ASK_ACCEPT_REVIEW_MISSING_2', options: [{ label: 'E' }, { label: 'F' }] },
+      { id: 'q3', question: 'ASK_ACCEPT_REVIEW_MISSING_3', options: [{ label: 'C' }, { label: 'D' }] },
+    ],
+    expected: {
+      status: 'submitted',
+      answers: { q1: { selected: ['A'] }, q2: { selected: ['F'] }, q3: { selected: ['C'] } },
+    },
+  },
 };
 
 export default function fixture(pi: ExtensionAPI): void {

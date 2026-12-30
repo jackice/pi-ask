@@ -30,7 +30,7 @@ SCENARIOS = {
                    'ids q1 q2 q3, questions B12_THREE_1 B12_THREE_2 B12_THREE_3, each with four options '
                    'One, Two, Three, Four and recommended [0]. Do not use any other tool. '
                    'After the tool returns, reply exactly B12_DONE.'),
-        'keys': [(0.0, b'\r'), (0.8, b'\r'), (1.6, b'\r'), (2.4, b'\t\t\t\r')],
+        'keys': [(0.0, b'\r'), (0.8, b'\r'), (1.6, b'\r'), (2.4, b'\t\r')],
         'expected': {'q1': {'selected': ['One']}, 'q2': {'selected': ['One']}, 'q3': {'selected': ['One']}},
     },
     'note': {

@@ -36,8 +36,19 @@ STEPS = {
                 ('send', paste('讨论内容') + CTRL_ENTER), ('wait', 'Send Discuss'), ('send', b'\r')],
     'three': [('wait', 'ASK_ACCEPT_THREE_1'), ('send', b'\r'), ('wait', 'ASK_ACCEPT_THREE_2'),
               ('send', b' ' + DOWN + b' ' + b'\r'), ('wait', 'ASK_ACCEPT_THREE_3'), ('send', b'\r'),
-              ('wait', 'Done'), ('send', paste('完成') + CTRL_ENTER + b'\r'), ('wait', 'Review'),
-              ('send', b'\t\t\t\r')],
+             ('wait', 'Done'), ('send', paste('完成') + CTRL_ENTER + b'\r'), ('wait', 'Review'),
+             ('send', b'\t\r')],
+    'review-edit': [('wait', 'ASK_ACCEPT_REVIEW_EDIT_1'), ('send', b'\r'),
+                    ('wait', 'ASK_ACCEPT_REVIEW_EDIT_2'), ('send', b'\r'),
+                    ('wait', 'Review'), ('send', b'\r'),
+                    ('wait_new', 'ASK_ACCEPT_REVIEW_EDIT_1'), ('send', DOWN), ('send', b'\r'),
+                    ('wait_new', 'Review'), ('send', b'\t'), ('wait_new', 'Submit answers'), ('send', b'\r')],
+    'review-missing': [('wait', 'ASK_ACCEPT_REVIEW_MISSING_1'), ('send', b'\r'),
+                       ('wait', 'ASK_ACCEPT_REVIEW_MISSING_2'), ('send', b'\x1b[C'),
+                       ('wait', 'ASK_ACCEPT_REVIEW_MISSING_3'), ('send', b'\r'),
+                       ('wait', 'Review'), ('send', b'\t'), ('wait_new', 'Submit answers'), ('send', b'\r'),
+                       ('wait', 'Answer this question first.'), ('send', b'2'), ('send', b'\r'),
+                       ('wait_new', 'Review'), ('send', b'\t'), ('wait_new', 'Submit answers'), ('send', b'\r')],
     'unanswered': [('wait', 'ASK_ACCEPT_UNANSWERED'), ('send', b'\r'),
                    ('wait', 'Answer this question first.'), ('send', ESC)],
     'blanktext': [('wait', 'ASK_ACCEPT_BLANKTEXT'), ('send', b'\r'), ('wait', 'Done'),
@@ -110,11 +121,15 @@ def run(case, entry, evidence):
             wait_for(b'ASK_ACCEPT_READY')
             os.write(fd, (case + '\r').encode())
             start = len(output)
+            sent_at = start
             for op, value in STEPS[case]:
                 if op == 'wait':
                     wait_for(value.encode())
+                elif op == 'wait_new':
+                    wait_for(value.encode(), sent_at)
                 elif op == 'send':
                     mark = len(output)
+                    sent_at = mark
                     os.write(fd, value)
                     time.sleep(0.05)
                 elif op == 'absent':

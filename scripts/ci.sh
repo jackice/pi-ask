@@ -12,8 +12,8 @@ case $phase in
   *) echo "Usage: bash scripts/ci.sh {check|coverage|test|typecheck|build|test:integration|test:pty|check:deps|bench}" >&2; exit 2 ;;
 esac
 
-candidate=$root/evidence/p6/0.11.6/artifacts/jackice-pi-ui-0.11.6.tgz
-printf '%s  %s\n' f609cf7c92cf4b4f46ea068d4037bdeef6747b5d01776346cabd10551aeaae6b "$candidate" | shasum -a 256 -c
+candidate=$root/evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.9.tgz
+printf '%s  %s\n' c31add03e12745172b71b16e86e4b7ca65774ee2d384e1915ef7eea537ea4587 "$candidate" | shasum -a 256 -c
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -22,7 +22,7 @@ mkdir "$work/ci" "$work/project"
 cp "$root"/ci/package{,-lock}.json "$root/ci/check-deps.mjs" "$work/ci/"
 cp "$candidate" "$work/ci/candidate.tgz"
 (cd "$work/ci" && npm ci --ignore-scripts --no-audit --no-fund)
-cp -R "$root"/{src,tests,package.json,tsconfig.json,README.md,LICENSE} "$work/project/"
+cp -R "$root"/{src,tests,package.json,tsconfig.json,README.md,CHANGELOG.md,LICENSE} "$work/project/"
 ln -s "$work/ci/node_modules" "$work/project/node_modules"
 cd "$work/project"
 

@@ -25,7 +25,7 @@ SCRIPTS = Path(__file__).resolve().parent
 BEGIN = b'\x1b[?2026h'
 END = b'\x1b[?2026l'
 DIAGNOSTIC = re.compile(rb'PERF_(?:INIT_NS=\d+|COUNTS=\d+,\d+,\d+;MESSAGES=\d+|RESOURCES=\{[^\r\n]+\})\r?\n')
-TITLE = re.compile(r'^(?:╭─\s*|)Ask\s+.*(?:\d/\d|Discuss|Review)(?:.*╮|(?: · \d+ selected)?\s*)$')
+TITLE = re.compile(r'^(?:╭─\s*|)Ask(?:\s|$).*$')
 
 
 def rank(values, quantile=.95):
@@ -172,8 +172,8 @@ def measure_cold(args):
 
 
 def region(lines):
-    first = next((i for i, line in enumerate(lines) if TITLE.fullmatch(line)), None)
     last = next((i for i, line in enumerate(lines) if line.strip() == 'PERF_HOST_BELOW'), None)
+    first = next((i for i in range(last - 1, -1, -1) if TITLE.fullmatch(lines[i])), None) if last is not None else None
     if first is None or last is None or first >= last:
         return None
     body = [line.rstrip() for line in lines[first:last]]

@@ -135,7 +135,7 @@ class AskComponent {
         case '[': case ']': this.scroll(live, state, width, rows, input === '[' ? -1 : 1); return;
         case ' ': if (!this.scroll(live, state, width, rows, 0)) interaction.dispatch(TOGGLE); return;
         case '?': interaction.dispatch(DISCUSS); return;
-        case 'n': interaction.dispatch(NOTE); return;
+        case 'n': if (!this.scroll(live, state, width, rows, 0)) interaction.dispatch(NOTE); return;
         default:
           if (input?.length === 1 && input >= '1' && input <= '9') {
             interaction.dispatch({ type: 'select', index: input.charCodeAt(0) - 49 });
@@ -376,7 +376,7 @@ function displayRows(state: AskState, focusKey: string): AskDisplayRow[] {
         add(`review:${i}:unanswered`, 'note', '(unanswered)');
       }
     });
-    add('submit', 'action', 'Submit');
+    add('submit', 'action', 'Submit answers');
     return rows;
   }
   const item = state.questions[index]!;
@@ -392,45 +392,64 @@ function displayRows(state: AskState, focusKey: string): AskDisplayRow[] {
       rows.push({ key, kind: 'choice', choiceMode, text: `${i + 1}. ${option.label}`, focused: key === focusKey,
         ...(option.description !== undefined && { description: option.description }), selected: answer.selected.includes(i),
         recommended: item.recommended?.includes(i) ?? false, hasNote: answer.notes?.some(note => note.option === i) ?? false });
+      const note = answer.notes?.find(entry => entry.option === i);
+      if (note) add(`optionNote:${i}`, 'note', `Note: ${note.text}`);
     });
     rows.push({ key: 'other', kind: 'choice', choiceMode, text: `${options.length + 1}. Other (custom)`, focused: focusKey === 'other',
       selected: answer.other !== undefined, ...(answer.other !== undefined && { description: answer.other }) });
     if (answer.other !== undefined) add('removeOther', 'action', 'Remove Other');
-    for (const option of answer.selected) {
-      add(`note:${option}`, 'action', `Note · ${options[option]!.label}`, answer.notes?.find(note => note.option === option)?.text);
-    }
   }
-  if (state.questions.length === 1) {
-    add('submit', 'action', 'Submit');
-  } else {
-    state.questions.forEach((question, i) => add(`questionTab:${i}`, 'action', `Go to ${question.header?.trim() || `Q${i + 1}`}`));
-    add('reviewTab', 'action', 'Go to Review');
-    add('next', 'action', index === state.questions.length - 1 ? 'Review' : 'Next');
-  }
+  if (state.questions.length === 1) add('submit', 'action', 'Submit');
+  else add('next', 'action', primaryLabel(state));
   return rows;
 }
 
+function primaryLabel(state: AskState): string {
+  if (state.questions.length === 1) return 'Submit';
+  return state.returnToReview || state.activeQuestion === state.questions.length - 1 ? 'Review' : 'Next';
+}
+
 function helpText(state: AskState): string {
-  const focus = state.focus.kind;
+  const focus = state.focus;
   if (state.editing) {
-    if (focus === 'done') return 'Enter save · Esc discard · Tab edit';
-    if (state.editing.multiline) return 'Tab → Done · Esc discard · Enter newline · Ctrl+Enter save';
-    if (state.editing.target.kind === 'note') return 'Enter save · Esc discard · Clear to delete';
-    return 'Enter save · Esc discard · Tab → Done';
+    if (focus.kind === 'done') return 'Enter save · Esc discard · Tab edit';
+    if (state.editing.multiline) return 'Ctrl+Enter save · Esc discard · Tab Done · Enter newline';
+    if (state.editing.target.kind === 'note') return 'Enter save · Esc discard · Tab Done · Clear to delete';
+    return 'Enter save · Esc discard · Tab Done';
   }
   if (state.discussion) return 'Enter send · Esc back · ? edit';
+  const questionNav = state.questions.length > 1 ? ['←→ question'] : [];
+  const page = ['[ ] page'];
   if (state.activeQuestion === 'review') {
-    return `${focus === 'submit' ? 'Enter submit' : 'Enter edit'} · Esc cancel · Tab focus · ← back · [ ] page · ? discuss`;
+    return (focus.kind === 'submit'
+      ? ['Enter submit', 'Esc cancel', 'Tab question', '↑ return', '← back', '? discuss', ...page]
+      : ['Enter edit', 'Esc cancel', 'Tab submit', '↑↓ move', '← back', '? discuss', ...page]).join(' · ');
   }
   const index = state.activeQuestion;
-  const count = state.questions.length;
-  const options = state.questions[index]!.options;
-  const confirm = count === 1 ? 'submit' : index === count - 1 ? 'review' : 'next';
-  const action = focus === 'option' || focus === 'next' || focus === 'submit' ? confirm
-    : focus === 'other' || focus === 'text' || focus === 'note' ? 'edit' : focus === 'removeOther' ? 'remove' : 'go';
-  const note = state.focus.kind === 'option' && state.answers[index]!.selected.includes(state.focus.index) ? ' · n note' : '';
-  const arrows = focus === 'option' || focus === 'other' ? ' · ↑↓ move' : '';
-  const space = focus === 'option' ? ' · Space select' : focus === 'other' ? ' · Space edit' : '';
-  return `Enter ${action} · Esc cancel · Tab focus · ? discuss${note}${arrows}${space}`
-    + (count > 1 ? ' · ←→ question' : '') + ' · [ ] page' + (options ? ` · 1–${options.length + 1} select` : '');
+  const question = state.questions[index]!;
+  const answer = state.answers[index]!;
+  const action = primaryLabel(state).toLowerCase();
+  if (focus.kind === 'option') {
+    const options = question.options!;
+    const selected = answer.selected.includes(focus.index);
+    const noted = answer.notes?.some((note) => note.option === focus.index) ?? false;
+    const noteHint = selected ? [noted ? 'n edit note' : 'n add note'] : [];
+    const numeric = [`1–${options.length + 1} select`];
+    return (question.type === 'multi'
+      ? ['Enter ' + action, 'Esc cancel', 'Space toggle', '↑↓ move', ...questionNav,
+        'Tab action', ...noteHint, ...numeric, '? discuss', ...page]
+      : ['Enter ' + action, 'Esc cancel', '↑↓ select', ...questionNav,
+        'Tab action', ...numeric, 'Space toggle', ...noteHint, '? discuss', ...page]).join(' · ');
+  }
+  if (focus.kind === 'other') {
+    return ['Enter edit', 'Esc cancel', 'Tab action', ...questionNav, '↑↓ move', 'Space edit', '? discuss', ...page].join(' · ');
+  }
+  if (focus.kind === 'text') {
+    return ['Enter edit', 'Esc cancel', 'Tab action', ...questionNav, '? discuss', ...page].join(' · ');
+  }
+  if (focus.kind === 'removeOther') {
+    return ['Enter remove', 'Esc cancel', 'Tab answer', 'Shift+Tab action', ...questionNav, '? discuss'].join(' · ');
+  }
+  const remove = answer.other !== undefined ? ['Tab remove'] : [];
+  return ['Enter ' + action, 'Esc cancel', 'Shift+Tab answer', ...questionNav, ...remove, '? discuss', ...page].join(' · ');
 }

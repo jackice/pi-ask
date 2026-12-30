@@ -11,7 +11,7 @@ node -e 'require("node:assert/strict").equal(require(process.argv[1]).version, "
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/build" "$work/install"
-cp -R src package.json tsconfig.json README.md LICENSE "$work/build/"
+cp -R src package.json tsconfig.json README.md CHANGELOG.md LICENSE "$work/build/"
 cd "$work/build"
 npm install --ignore-scripts --no-audit --no-fund --no-save "$ui"
 mkdir -p node_modules/@earendil-works
