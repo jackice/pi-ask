@@ -12,8 +12,8 @@ case $phase in
   *) echo "Usage: bash scripts/ci.sh {check|coverage|test|typecheck|build|test:integration|test:pty|check:deps|bench}" >&2; exit 2 ;;
 esac
 
-candidate=$root/evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.9.tgz
-printf '%s  %s\n' c31add03e12745172b71b16e86e4b7ca65774ee2d384e1915ef7eea537ea4587 "$candidate" | shasum -a 256 -c
+candidate=$root/evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.10.tgz
+printf '%s  %s\n' 268a7c80914ae2b1bdc989828cee188647db8b4328060d53af083844a9f4df33 "$candidate" | shasum -a 256 -c
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

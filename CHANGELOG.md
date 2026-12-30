@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 - 2026-12-30
+
+- Requires `@jackice/pi-ui` `^0.11.10` so two-line help displays primary actions first and secondary hints or errors second.
+- Update candidate verification to pi-ui `0.11.10`.
+
 ## 0.1.3 - 2026-12-30
 
 - Streamlined the Ask UI/UX: removed per-question `Go to`/`Go to Review` rows and the standalone Note focus rows, made the top progress bar read-only, and reduced Tab groups to the answer area, the single primary action, and `Remove Other` (only when present).

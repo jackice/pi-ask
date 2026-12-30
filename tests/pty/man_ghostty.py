@@ -43,6 +43,8 @@ def run(entry, evidence, theme, opacity):
     tag = f'MAN8-{theme or "default"}-{opacity}'.replace('/', '_')
     session = f'man8-{os.getpid()}-{abs(hash(tag)) % 1000}'
     with tempfile.TemporaryDirectory(prefix='ask-man8-') as home:
+        # Pi 1.9+ 在全新 agent-dir 首次进入交互界面会显示 Radius 引导层，测试预先标记已展示。
+        (Path(home) / 'settings.json').write_text('{"radiusIntroShown": true}\n')
         command = (f'cd {home} && exec pi --agent-dir {home} --no-session -ne '
                    f'-e {entry} -e {HERE / "man8-provider.ts"} --model faux')
         subprocess.run(['tmux', 'new-session', '-d', '-s', session, '-x', '100', '-y', '36', command], check=True)
@@ -64,6 +66,11 @@ def run(entry, evidence, theme, opacity):
             subprocess.run(['tmux', 'send-keys', '-t', session, 'man8', 'Enter'], check=True)
             wait(session, 'MAN_Q1')
             capture(tag, evidence / f'{tag}-q1.png')
+            subprocess.run(['tmux', 'resize-window', '-t', session, '-x', '60', '-y', '30'], check=True)
+            time.sleep(0.5)
+            capture(tag, evidence / f'{tag}-q1-narrow.png')
+            subprocess.run(['tmux', 'resize-window', '-t', session, '-x', '100', '-y', '36'], check=True)
+            time.sleep(0.5)
             for _ in range(8):
                 subprocess.run(['tmux', 'send-keys', '-t', session, '-l', '1'], check=True)
                 time.sleep(0.25)
