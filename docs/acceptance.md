@@ -119,7 +119,7 @@ A22 复现用 `uv run --no-project --with pyte==0.8.2 python scripts/test-instal
 
 # Pi Ask UI/UX V1.0 验收记录（2026-12-30）
 
-状态：本地候选 `@jackice/pi-ui@0.11.9` + `@jackice/pi-ask@0.1.3` 的单元、类型、边界、打包、真实 Pi 1.7.0/1.9.1 PTY、tmux 结构、ask-pad 0/1 与性能采样通过；独立评审 P0=0、P1=0（发现项已关闭）。**未执行真实 Ghostty GUI/IME/透明主题人工验收、供应商 B12 和本轮 B01/B02 cold/RSS 复采样；未 push、未发布 npm。** 上文 V1.1 记录保留为历史证据。
+状态：本地候选 `@jackice/pi-ui@0.11.9` + `@jackice/pi-ask@0.1.3` 的单元、类型、边界、打包、真实 Pi 1.7.0/1.9.1 PTY、tmux 结构、ask-pad 0/1 与性能采样通过；独立评审 P0=0、P1=0（发现项已关闭）。**2026-12-30 已推送 GitHub、发布 npm 并接入生产（见下方“发布与生产接入”）；未执行真实 Ghostty GUI/IME/透明主题人工验收、供应商 B12 和本轮 B01/B02 cold/RSS 复采样。** 上文 V1.1 记录保留为历史证据。
 
 ## 版本、候选与证据
 
@@ -197,6 +197,17 @@ A22 复现用 `uv run --no-project --with pyte==0.8.2 python scripts/test-instal
 - P3-2（Remove Other 用例未断言提交保留余项）：host U09 改为提交并断言 `{ selected: ['SQLite'] }`。
 - P3-3（验收文档缺口）：本节补齐 UX01–UX18 与证据索引；P0/P1 关闭证据为上述最终 `ci.sh` 日志、候选 tarball 安装日志与 pi-ui 391 测试。
 
+## 发布与生产接入（2026-12-30 UTC）
+
+- GitHub：`pi-ui` `develop` 推送至 `bd4b17364cc0dce01062dc62a3b0f87d316a7464`；`pi-ask` `main` 推送至 `83749e28d6e1476a05227077bcf38252374e73ab`（验收记录更新随后续 docs 提交推送）。
+- npm 发布（`--tag latest`，精确发布已验收候选 tarball；registry `dist.integrity` 与本地候选一致）：
+  - `@jackice/pi-ui@0.11.9`，发布时间 `2026-12-30T02:01:43.527Z`，tarball `https://registry.npmjs.org/@jackice/pi-ui/-/pi-ui-0.11.9.tgz`，integrity `sha512-FH4LI6DJXZmeyTwCCvZnGtm7p0zt+T7hu/IGwJznecCIXbr7pIrws/aUd6282A8Us+uRny66e5E/e+aau9/QrQ==`；`latest` 指向 0.11.9。
+  - `@jackice/pi-ask@0.1.3`，发布时间 `2026-12-30T02:02:42.198Z`，tarball `https://registry.npmjs.org/@jackice/pi-ask/-/pi-ask-0.1.3.tgz`，integrity `sha512-MxMynDFcfLqM8sYADXUw2Xbi581pEOuy/Cf8qmYx832QTi2muTe9qJKnrj03gXbi1K56dg3/z/czb/TCIxWFcg==`，依赖 `@jackice/pi-ui ^0.11.9`；`latest` 指向 0.1.3。
+- 生产接入：执行 `pi update npm:@jackice/pi-ask`（Pi 1.9.1，真实 `~/.pi/agent/npm` 配置），结果 `0.1.2 -> 0.1.3`，生产 `node_modules` 解析为 `@jackice/pi-ask@0.1.3` + `@jackice/pi-ui@0.11.9`；`pi list` 仍列出全部既有扩展，`npm ls --depth=0` 无 invalid/missing；生产锁记录两条 registry tarball。
+- 生产入口复验（`PI_ASK_TEST_ENTRY=~/.pi/agent/npm/node_modules/@jackice/pi-ask/dist/index.js`，Pi 1.9.1 隔离 PTY）：`product.py`（submit/cancel/20×8）PASS；`acceptance.py three other note text review-edit review-missing` PASS。
+- 回滚：先 `npm dist-tag add @jackice/pi-ui@0.11.8 latest` 与 `npm dist-tag add @jackice/pi-ask@0.1.2 latest`，再在 `~/.pi/agent/npm` 成对安装 `@jackice/pi-ui@0.11.8` + `@jackice/pi-ask@0.1.2`（并恢复 package.json 对应范围），避免 `^0.11.9` 单边回退失配。
+- 未随发布变化的 NOT RUN 项：真实 Ghostty GUI/IME/透明主题人工验收、供应商 B12、B01/B02 cold/RSS。
+
 ## 候选安装与回滚
 
 ```sh
@@ -207,4 +218,4 @@ npm install --ignore-scripts --no-audit --no-fund \
 shasum -a 256 jackice-pi-ui-0.11.9.tgz jackice-pi-ask-0.1.3.tgz
 ```
 
-回滚：记录当前生产解析版本后，成对恢复到已验证的上一发布组合 `@jackice/pi-ask@0.1.2` + `@jackice/pi-ui@0.11.8`；旧 Session 历史与 `details.version=1` 不变，无需迁移或清理配置。若只回退 pi-ask 会出现 `^0.11.9` 依赖不满足，禁止单边回滚新 pi-ask。尚未 push 或执行 npm 发布；发布需维护者另行授权。
+回滚：记录当前生产解析版本后，成对恢复到已验证的上一发布组合 `@jackice/pi-ask@0.1.2` + `@jackice/pi-ui@0.11.8`；旧 Session 历史与 `details.version=1` 不变，无需迁移或清理配置。若只回退 pi-ask 会出现 `^0.11.9` 依赖不满足，禁止单边回滚新 pi-ask。本次已在维护者授权下 push、发布 npm 并执行生产 `pi update`。
