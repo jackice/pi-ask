@@ -119,7 +119,7 @@ A22 复现用 `uv run --no-project --with pyte==0.8.2 python scripts/test-instal
 
 # Pi Ask UI/UX V1.0 验收记录（2026-12-30）
 
-状态：本地候选 `@jackice/pi-ui@0.11.9` + `@jackice/pi-ask@0.1.3` 的单元、类型、边界、打包、真实 Pi 1.7.0/1.9.1 PTY、tmux 结构、ask-pad 0/1 与性能采样通过；独立评审 P0=0、P1=0（发现项已关闭）。**2026-12-30 已推送 GitHub、发布 npm 并接入生产（见下方“发布与生产接入”）；未执行真实 Ghostty GUI/IME/透明主题人工验收、供应商 B12 和本轮 B01/B02 cold/RSS 复采样。** 上文 V1.1 记录保留为历史证据。
+状态：本地候选 `@jackice/pi-ui@0.11.9` + `@jackice/pi-ask@0.1.3` 的单元、类型、边界、打包、真实 Pi 1.7.0/1.9.1 PTY、tmux 结构、ask-pad 0/1 与性能采样通过；独立评审 P0=0、P1=0（发现项已关闭）。**2026-12-30 已推送 GitHub、发布 npm 并接入生产（见下方“发布与生产接入”）；未执行真实 Ghostty GUI/IME/透明主题人工验收、供应商 B12 和本轮 B01/B02 cold/RSS 复采样。** 上述未执行项中的真实 Ghostty 默认/Catppuccin 截图、B12、B01/B02 已由 0.1.4 章节补齐；真实 IME 候选窗仍未自动化（见文末“真实宿主反馈修复与补齐验收”）。上文 V1.1 记录保留为历史证据。
 
 ## 版本、候选与证据
 
@@ -219,3 +219,50 @@ shasum -a 256 jackice-pi-ui-0.11.9.tgz jackice-pi-ask-0.1.3.tgz
 ```
 
 回滚：记录当前生产解析版本后，成对恢复到已验证的上一发布组合 `@jackice/pi-ask@0.1.2` + `@jackice/pi-ui@0.11.8`；旧 Session 历史与 `details.version=1` 不变，无需迁移或清理配置。若只回退 pi-ask 会出现 `^0.11.9` 依赖不满足，禁止单边回滚新 pi-ask。本次已在维护者授权下 push、发布 npm 并执行生产 `pi update`。
+
+---
+
+# 真实宿主反馈修复与补齐验收（2026-12-30）
+
+触发：生产真实 Ghostty 截图确认两行帮助视觉顺序与规范相反（低优先级 `Space toggle · ? discuss` 显示在首行，主提示 `Enter next · Esc cancel ...` 在次行）。根因是 `AskView.paintFrame` 将主提示放在底栏、次级/错误行放在正文末行；40/窄窗及错误状态均受影响。
+
+## 修复与候选
+
+| 项目 | 记录 |
+|---|---|
+| 修复提交 | pi-ui `257eb60cad73858f70874848c0edda51ed0ee7d0`；pi-ask `7f927f69d49cad69e92bd32cbe5dc029f4bddf55` |
+| 行为 | 两行帮助首行显示主提示，次行显示次级提示；有错误时首行主提示保留、次行显示 `Error:`；仍固定两行 chrome |
+| pi-ui 候选 | `@jackice/pi-ui@0.11.10`，tarball SHA-256 `268a7c80914ae2b1bdc989828cee188647db8b4328060d53af083844a9f4df33`，integrity `sha512-H8cjtmPXwoiualsH9W143VBpnA+kqTYH3A8Ug6Aj90Rs+HpqzfYJGGMXe4bo8uJ0XpNQZ8K7UPyk+LsuMUXAKA==` |
+| pi-ask 候选 | `@jackice/pi-ask@0.1.4`，tarball SHA-256 `5310a97e5ebf3b12350bd43a43dda12b7d3083a607620ffec55103ec40a35008`，依赖 `@jackice/pi-ui ^0.11.10`，integrity `sha512-7SE5eLuOZ7RjOX7ksEr93HmTl/eQHGE+4tESkW0yBgveX2vlqQKC0ajk3s1x5eOCwALIB3tzSUaTx5oe7fO4wA==` |
+| npm 发布 | pi-ui `0.11.10` `2026-12-30T02:49:32.864Z`；pi-ask `0.1.4` `2026-12-30T02:53:02.268Z`；两者 `latest` 已更新（[`candidate-sha256-0.1.4.txt`](../evidence/ux-v1.0/candidate-sha256-0.1.4.txt)） |
+| 生产接入 | `pi update npm:@jackice/pi-ask`：`0.1.3 -> 0.1.4`，生产解析 `@jackice/pi-ask@0.1.4` + `@jackice/pi-ui@0.11.10`；`npm ls --depth=0` 无 invalid/missing |
+
+## 回归与证据
+
+| 项目 | 结果 | 证据 |
+|---|---|---|
+| pi-ui `typecheck` / `test` / `test:compat` / `build` | PASS；393 单测（新增两行顺序、错误第二行断言）、71 兼容 | 本轮执行输出 |
+| pi-ask `typecheck` / `test` / `ci.sh check` / `coverage` / `test:pty` | PASS；78 单测 + 候选 0.11.10 全门禁（Pi 1.7.0） | [`ci-check-0.1.4.txt`](../evidence/ux-v1.0/ci-check-0.1.4.txt)、[`ci-coverage-0.1.4.txt`](../evidence/ux-v1.0/ci-coverage-0.1.4.txt)、[`ci-test-pty-0.1.4.txt`](../evidence/ux-v1.0/ci-test-pty-0.1.4.txt) |
+| Pi 1.9.1 候选安装全 PTY | PASS；controller/headless/product/acceptance/history/session/duplicate/a11/a18/resume/a10 | [`pi-1.9.1-pty-0.1.4.txt`](../evidence/ux-v1.0/pi-1.9.1-pty-0.1.4.txt) |
+| 真实 Ghostty + tmux | PASS；8 题默认主题与 Catppuccin Mocha + `background-opacity=0.85`，Q1、活跃窄窗（60×30）、Review、Done、取消后焦点恢复截图；活跃窄窗两行帮助已为主提示在前、次行 `Tab action · 1–5 select · Space toggle · ? discuss` | [`man-ghostty-0.1.4/`](../evidence/ux-v1.0/man-ghostty-0.1.4/)（14 文件） |
+| 生产入口真实 Ghostty + PTY | PASS；`product.py`、`acceptance.py three/other/note/text/review-edit/review-missing`、`man_ghostty.py` 全部通过 | [`prod-entry-0.1.4.txt`](../evidence/ux-v1.0/prod-entry-0.1.4.txt)、[`man-ghostty-production-0.1.4.txt`](../evidence/ux-v1.0/man-ghostty-production-0.1.4.txt) |
+| B12 真实供应商 | PASS；`openai-codex/gpt-6-luna` 三形状各仅一次 `ask`，结果与期望一致；宿主 usage 见证据（single 1312/51 + 79/7，缓存 1309；three 1338/145 + 190/7，缓存 1335；note 1305/47 + 90/7，缓存 1302）；运行需保留系统代理环境变量 | [`b12-0.1.4/`](../evidence/ux-v1.0/b12-0.1.4/)（json + ansi） |
+| B01 冷启动 | PASS；50 对 A/B/Pi，ready P95 差 `-0.406 ms`（≤20 ms） | [`perf-cold-0.1.4.json`](../evidence/ux-v1.0/perf-cold-0.1.4.json) |
+| B02 空闲 RSS | PASS；50 对 + 10 参考，配对中位增量 `+2.797 MiB`（≤5 MiB），P95 `+7.922 MiB` | [`perf-rss-0.1.4.json`](../evidence/ux-v1.0/perf-rss-0.1.4.json) |
+| B03 布局 | PASS；76 fixtures / 0 failed | [`perf-component-layout-0.1.4.json`](../evidence/ux-v1.0/perf-component-layout-0.1.4.json) |
+| B04 复用 | PASS；268 组，worst P95 `1.518 ms`（limit 10 ms） | [`perf-reuse-b04-0.1.4.json.zst`](../evidence/ux-v1.0/perf-reuse-b04-0.1.4.json.zst) |
+| B05/B06/B09 PTY | PASS；键入 313 次 P95 `11.561 ms`，首帧 24 次 P95 `22.272 ms`，四尺寸高度固定 | [`perf-pty-keys-0.1.4.json`](../evidence/ux-v1.0/perf-pty-keys-0.1.4.json) |
+| B07 清理与堆 | PASS；10×100 后 delta `108,184 B`，末五批 `[5944,25424,-5360,2800]` | [`perf-component-gc-0.1.4.json`](../evidence/ux-v1.0/perf-component-gc-0.1.4.json) |
+| B08 空闲 | PASS；60 秒扩展资源归因零 | [`perf-pty-idle-0.1.4.json`](../evidence/ux-v1.0/perf-pty-idle-0.1.4.json) |
+
+`scripts/perf_pty.py` 的活跃区域识别已适配“主提示在首行”，`region()` 在最后两行查找 `Esc cancel/discard/back`；修复后 keys/idle 复跑通过。
+
+## 仍未自动化的真实人工项
+
+- 真实 macOS 中文输入法候选窗上屏（CJK/emoji/组合符通过现有真实字符输入与粘贴/PTY 覆盖，但候选窗视觉与硬件光标未在 Ghostty 自动脚本中驱动）。
+- 真实 Ghostty 中同时开启 pi-approval-gate 等全部生产扩展的审批拒绝/恢复路径（`a18`/`a21`/旧 MAN-01 证据与本次生产 PTY 已覆盖授权隔离；本轮未在 Ghostty GUI 自动重跑全部扩展面板）。
+- 静态截图无法判定“无持续闪动”。
+
+## 回滚
+
+成对恢复 `@jackice/pi-ask@0.1.3` + `@jackice/pi-ui@0.11.9`（或更早已验证的 `0.1.2` + `0.11.8`）；先更新 `latest` dist-tag，再在生产 `~/.pi/agent/npm` 重新安装配对版本并恢复依赖范围，避免 `^0.11.10` 单边回退失配。

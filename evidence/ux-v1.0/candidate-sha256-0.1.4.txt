@@ -1,0 +1,2 @@
+5310a97e5ebf3b12350bd43a43dda12b7d3083a607620ffec55103ec40a35008  evidence/ux-v1.0/artifacts/jackice-pi-ask-0.1.4.tgz
+268a7c80914ae2b1bdc989828cee188647db8b4328060d53af083844a9f4df33  evidence/ux-v1.0/artifacts/jackice-pi-ui-0.11.10.tgz

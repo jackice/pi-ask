@@ -1,0 +1,52 @@
+{
+ "model": "openai-codex/gpt-6-luna",
+ "response_models": [
+  [
+   "openai-codex",
+   "gpt-6-luna"
+  ]
+ ],
+ "call_names": [
+  "ask"
+ ],
+ "arguments": {
+  "questions": [
+   {
+    "id": "tags",
+    "question": "B12_NOTE",
+    "type": "multi",
+    "options": [
+     {
+      "label": "Alpha"
+     },
+     {
+      "label": "Beta"
+     },
+     {
+      "label": "Gamma"
+     }
+    ]
+   }
+  ]
+ },
+ "result": [
+  {
+   "type": "text",
+   "text": "{\"status\":\"submitted\",\"answers\":{\"tags\":{\"selected\":[\"Alpha\",\"Beta\"],\"notes\":[{\"option\":\"Beta\",\"text\":\"note\"}]}}}"
+  }
+ ],
+ "usage": [
+  {
+   "input": 1305,
+   "output": 47,
+   "cacheRead": 0,
+   "cacheWrite": 0
+  },
+  {
+   "input": 90,
+   "output": 7,
+   "cacheRead": 1302,
+   "cacheWrite": 0
+  }
+ ]
+}

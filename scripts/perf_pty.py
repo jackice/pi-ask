@@ -177,7 +177,7 @@ def region(lines):
     if first is None or last is None or first >= last:
         return None
     body = [line.rstrip() for line in lines[first:last]]
-    if not re.search(r'Esc (?:cancel|discard|back)', body[-1]):
+    if not any(re.search(r'Esc (?:cancel|discard|back)', line) for line in body[-2:]):
         return None
     return first, last, body
 
